@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>K-MUSIC 보관함</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;margin:0;background:#111;color:#eee}
+  main{max-width:640px;margin:auto;padding:16px}
+  h1{font-size:20px} .card{background:#1c1c1c;border-radius:12px;padding:14px;margin:12px 0}
+  .t{font-weight:700;font-size:17px} .s{color:#aaa;font-size:13px}
+  audio{width:100%;margin:8px 0}
+  a.btn,button{display:inline-block;background:#2b6cff;color:#fff;border:0;border-radius:10px;padding:12px 14px;margin:4px 4px 0 0;font-size:15px;text-decoration:none}
+  button.sub{background:#333} input{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #444;background:#000;color:#fff;box-sizing:border-box}
+  .ok{color:#5c5} .bad{color:#f66}
+</style>
+</head>
+<body><main>
+<h1>K-MUSIC 보관함</h1>
+<div id="pair" class="card" hidden>
+  <div class="t">이 휴대폰 등록 (최초 1회)</div>
+  <p class="s">소유자 암호를 한 번만 입력하면 이 브라우저에서 400일 동안 다시 묻지 않습니다.
+  카카오톡·문자 안의 미리보기 브라우저가 아니라 <b>Chrome(또는 삼성 인터넷)에서 직접</b> 여세요. 등록 후 메뉴의 "홈 화면에 추가"를 누르면 아이콘 한 번으로 열립니다.</p>
+  <input id="pass" type="password" autocomplete="current-password" placeholder="소유자 암호">
+  <button id="pairBtn">등록</button> <span id="pairMsg" class="s"></span>
+</div>
+<div id="status" class="s"></div>
+<div id="list"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n / 1048576).toFixed(1) + "MB";
+async function api(path, opt) {
+  const r = await fetch(path, { credentials: "same-origin", ...opt });
+  return { status: r.status, body: await r.json().catch(() => ({})) };
+}
+async function saveInApp(url, name, el) {
+  // 대안: 페이지 안에서 받아 저장 (기본 다운로드 관리자가 실패할 때)
+  el.textContent = "받는 중…";
+  const r = await fetch(url);
+  if (!r.ok) { el.textContent = "실패 HTTP " + r.status; return; }
+  const blob = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  el.textContent = "저장 요청 완료 (" + fmt(blob.size) + ")";
+}
+async function check(song, file, el) {
+  el.textContent = "서버에서 SHA-256 재계산 중…";
+  const r = await api(`/api/vault/check?song=${encodeURIComponent(song)}&file=${encodeURIComponent(file)}`);
+  el.innerHTML = r.body.ok ? '<span class="ok">무결성 일치</span>' : '<span class="bad">불일치 또는 오류</span>';
+}
+async function load() {
+  const me = await api("/api/me");
+  if (!me.body.paired) { $("pair").hidden = false; return; }
+  const r = await api("/api/vault/list");
+  if (r.status === 401) { $("pair").hidden = false; return; }
+  const w = r.body.watchdog;
+  $("status").textContent = w ? `GPU 감시 마지막 실행: ${new Date(w.at).toLocaleString("ko-KR")} · ` +
+    (w.error ? "오류: " + w.error : w.pods.map(p => `${p.name || p.id}=${p.status}`).join(", ") || "Pod 없음") : "GPU 감시 기록 없음";
+  const box = $("list"); box.innerHTML = "";
+  for (const s of r.body.songs) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<div class="t"></div><div class="s">${new Date(s.createdAt).toLocaleString("ko-KR")}</div>`;
+    c.querySelector(".t").textContent = s.title;
+    const playable = s.files.find(f => f.mime === "audio/mpeg") || s.files.find(f => f.mime.startsWith("audio/"));
+    if (playable) { const au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = playable.play; c.appendChild(au); }
+    for (const f of s.files) {
+      const row = document.createElement("div");
+      const msg = document.createElement("div"); msg.className = "s";
+      const a = document.createElement("a"); a.className = "btn"; a.href = f.download; a.textContent = `${f.name} 받기 (${fmt(f.size)})`;
+      const b1 = document.createElement("button"); b1.className = "sub"; b1.textContent = "앱 내 저장";
+      b1.onclick = () => saveInApp(f.play, f.name, msg);
+      const b2 = document.createElement("button"); b2.className = "sub"; b2.textContent = "무결성";
+      b2.onclick = () => check(s.song, f.name, msg);
+      row.append(a, b1, b2, msg); c.appendChild(row);
+    }
+    box.appendChild(c);
+  }
+  if (!r.body.songs.length) box.innerHTML = '<p class="s">보관된 곡이 없습니다.</p>';
+}
+$("pairBtn").onclick = async () => {
+  const r = await api("/api/pair", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ passphrase: $("pass").value, label: navigator.userAgent.slice(0, 40) }) });
+  $("pairMsg").textContent = r.body.ok ? "등록 완료" : (r.body.error === "too_many_attempts" ? "시도 초과, 1시간 후 재시도" : "암호가 맞지 않습니다");
+  if (r.body.ok) { $("pass").value = ""; $("pair").hidden = true; load(); }
+};
+load();
+</script>
+</main></body></html>

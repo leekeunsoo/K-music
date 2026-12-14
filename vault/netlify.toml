@@ -1,0 +1,12 @@
+# K-MUSIC 보관함 (기존 Netlify 사이트에 병합할 때는 [functions]/[build] 항목만 맞춰 주세요)
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"

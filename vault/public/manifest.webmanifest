@@ -1,0 +1,9 @@
+{
+  "name": "K-MUSIC 보관함",
+  "short_name": "K-MUSIC",
+  "start_url": "/vault.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "ko"
+}
