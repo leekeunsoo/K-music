@@ -79,7 +79,6 @@ def main():
     ap.add_argument("files", nargs="+")
     ap.add_argument("--song", required=True, help="영문·숫자·.-_ 만, 곡마다 고유 (확정 후 덮어쓰기 불가)")
     ap.add_argument("--title", default="")
-    ap.add_argument("--skip-download-check", action="store_true", help="(비권장) 3단계 실제 다운로드 검증 생략")
     a = ap.parse_args()
 
     base = os.environ.get("VAULT_URL", "").rstrip("/")
@@ -126,7 +125,7 @@ def main():
     log("보관함 확정 완료")
 
     checks = {}
-    if not a.skip_download_check:
+    if True:  # 다운로드 검증은 생략 불가 (생략 시 성공 영수증을 남기지 않는 원칙)
         for m in metas:
             n, sha = download_sha(base + body["check"][m["name"]])
             checks[m["name"]] = {"size": n, "sha256": sha, "ok": n == m["size"] and sha == m["sha256"]}
@@ -136,7 +135,7 @@ def main():
 
     os.makedirs(RECEIPTS, exist_ok=True)
     rec = {"song": a.song, "title": a.title, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-           "files": files, "downloadCheck": checks or "skipped", "vault": base}
+           "files": files, "downloadCheck": checks, "vault": base}
     tmp = os.path.join(RECEIPTS, f".{a.song}.tmp")
     with open(tmp, "w") as f:
         json.dump(rec, f, ensure_ascii=False, indent=2)
