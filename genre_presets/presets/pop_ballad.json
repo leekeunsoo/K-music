@@ -1,0 +1,69 @@
+{
+ "id": "pop_ballad",
+ "name_ko": "감성 팝 발라드",
+ "status": "independent_candidate",
+ "version": "cand-0.2",
+ "allowed_genders": [
+  "male",
+  "female"
+ ],
+ "default_gender": "male",
+ "bpm": 68,
+ "keyscale": "Eb major",
+ "keyscale_alternatives": [
+  "D major",
+  "F major",
+  "C minor"
+ ],
+ "timesignature": "4",
+ "caption_parts": {
+  "style": "Korean emotional pop ballad, piano-led, cinematic gradual build.",
+  "vocal": {
+   "male": "Single male solo vocalist, clean tenor, soft breathy verses and strong belted high notes.",
+   "female": "Single female solo vocalist, clear airy voice, soft breathy verses and strong belted high notes."
+  },
+  "delivery": "Close restrained verses, gradual build through the pre-chorus, emotional climax with powerful belting in the final chorus, natural vibrato at phrase ends, audible breaths, legato Korean diction.",
+  "instruments": "Grand piano, string ensemble swelling in the chorus, soft pad, bass, live drums entering at the chorus.",
+  "mix": "Polished modern mix, upfront close vocal with short hall reverb, no long echo."
+ },
+ "section_tags": {
+  "intro": "piano",
+  "verse": "low energy",
+  "pre-chorus": "building energy",
+  "chorus": "powerful",
+  "final chorus": "powerful belting",
+  "bridge": "building energy",
+  "outro": "soft"
+ },
+ "qc_targets": {
+  "basis": "[추정] 팝 발라드 기준 음원 없음. 기준곡 측정 후 교체 필요.",
+  "drone_frac_of_voiced": [
+   0.0,
+   0.01
+  ],
+  "vib_extent_cents": [
+   20,
+   60
+  ],
+  "flat_note_frac": [
+   0.15,
+   0.45
+  ],
+  "nasal_250_vs_1k_db": [
+   -4.0,
+   3.0
+  ],
+  "breath_hf_peak_rel_db_med": [
+   -10.0,
+   0.0
+  ],
+  "presence_vs_body_db": [
+   -4.0,
+   4.0
+  ]
+ },
+ "evidence": {
+  "bpm_keyscale": "[추정] 장르 일반 관행. 실측 근거 없음.",
+  "caption": "[추정] 생성 결과 미검증."
+ }
+}

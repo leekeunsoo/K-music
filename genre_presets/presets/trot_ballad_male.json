@@ -1,0 +1,66 @@
+{
+ "id": "trot_ballad_male",
+ "name_ko": "남성 감성 트롯 발라드",
+ "status": "independent_candidate",
+ "version": "cand-0.2",
+ "allowed_genders": [
+  "male"
+ ],
+ "default_gender": "male",
+ "bpm": 76,
+ "keyscale": "A minor",
+ "keyscale_alternatives": [
+  "A major",
+  "G minor",
+  "E minor"
+ ],
+ "timesignature": "4",
+ "caption_parts": {
+  "style": "Korean trot ballad, slow and heartfelt, nostalgic longing.",
+  "vocal": {
+   "male": "Single adult male solo vocalist, warm resonant baritone chest voice, slightly husky natural texture, open vowels."
+  },
+  "delivery": "Restrained intimate verses rising to a powerful open-throated chorus. Trot vocal bends and turns on phrase endings, natural vibrato only on long held notes, audible natural breaths between phrases, clear Korean diction, sung not spoken.",
+  "instruments": "Acoustic guitar, piano, soft strings, warm bass, light drums, gentle electric guitar fills, trot rhythm."
+ },
+ "section_tags": {
+  "intro": "",
+  "verse": "low energy",
+  "pre-chorus": "building energy",
+  "chorus": "powerful",
+  "final chorus": "explosive",
+  "bridge": "melancholic",
+  "outro": "soft"
+ },
+ "qc_targets": {
+  "basis": "K01 30~77초 실측값(vocal_realism_metrics.py) 주변 범위. 범위 폭은 추정이며 자동 합격 기준 아님.",
+  "drone_frac_of_voiced": [
+   0.0,
+   0.01
+  ],
+  "vib_extent_cents": [
+   25,
+   60
+  ],
+  "flat_note_frac": [
+   0.15,
+   0.4
+  ],
+  "nasal_250_vs_1k_db": [
+   -3.0,
+   4.0
+  ],
+  "breath_hf_peak_rel_db_med": [
+   -10.0,
+   0.0
+  ],
+  "presence_vs_body_db": [
+   -5.0,
+   2.0
+  ]
+ },
+ "evidence": {
+  "bpm_keyscale": "[확인] 사용자가 전달한 K01 생성 설정: 77초, 76 BPM, A minor, 4/4, seed 518244, XL SFT + LM 4B, steps 50, CFG 4.5, shift 1, ODE. (이전 cand-0.1의 A major는 측정 추정이었고 틀렸음)",
+  "caption": "[추정] K04 cover 시험 캡션을 ACE-Step 튜토리얼 권장(구체 서술, 메타정보는 캡션에서 제외)에 맞춰 재구성. 생성 결과 미검증."
+ }
+}

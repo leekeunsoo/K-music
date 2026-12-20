@@ -1,0 +1,67 @@
+{
+ "preset": "trot_ballad_male",
+ "name_ko": "남성 감성 트롯 발라드",
+ "gender": "male",
+ "model": "acestep-v15-xl-sft",
+ "status": "independent_candidate",
+ "version": "cand-0.2",
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_backend": "vllm",
+ "token_check": [
+  {
+   "tokens": 202,
+   "exact": true,
+   "budget": 256
+  }
+ ],
+ "warnings": [
+  "10행: 괄호 제거 '보고 싶다 (보고 싶다)' -> '보고 싶다 보고 싶다' (겹창 방지)",
+  "20행: 괄호 제거 '보고 싶다 (보고 싶다)' -> '보고 싶다 보고 싶다' (겹창 방지)"
+ ],
+ "evidence": {
+  "bpm_keyscale": "[확인] 사용자가 전달한 K01 생성 설정: 77초, 76 BPM, A minor, 4/4, seed 518244, XL SFT + LM 4B, steps 50, CFG 4.5, shift 1, ODE. (이전 cand-0.1의 A major는 측정 추정이었고 틀렸음)",
+  "caption": "[추정] K04 cover 시험 캡션을 ACE-Step 튜토리얼 권장(구체 서술, 메타정보는 캡션에서 제외)에 맞춰 재구성. 생성 결과 미검증."
+ },
+ "runs": [
+  {
+   "task_type": "text2music",
+   "caption": "Korean trot ballad, slow and heartfelt, nostalgic longing. Single adult male solo vocalist, warm resonant baritone chest voice, slightly husky natural texture, open vowels. Restrained intimate verses rising to a powerful open-throated chorus. Trot vocal bends and turns on phrase endings, natural vibrato only on long held notes, audible natural breaths between phrases, clear Korean diction, sung not spoken. Acoustic guitar, piano, soft strings, warm bass, light drums, gentle electric guitar fills, trot rhythm. Dry close-miked lead vocal with short subtle plate reverb, no long echo, vocal clearly above the band. One voice throughout, no backing vocals, no choir, no harmony vocals, no vocal doubling.",
+   "lyrics": "[Intro]\n\n[Verse 1 - low energy]\n창가에 남은 햇살 한 줌\n식어 버린 찻잔 위에\n그대 이름 불러 보면\n대답 없는 바람 소리\n\n[Chorus - powerful]\n보고 싶다 보고 싶다\n그 한마디를 못 해서\n오늘도 이 자리에서\n그대만 기다리네\n\n[Bridge - melancholic]\n세월이 흘러가도\n이 마음은 그대로요\n\n[Final Chorus - explosive]\n보고 싶다 보고 싶다\n그 한마디를 못 해서\n오늘도 이 자리에서\n그대만 기다리네\n\n[Outro - soft]\n그대만 기다리네",
+   "vocal_language": "ko",
+   "bpm": 76,
+   "keyscale": "A minor",
+   "timesignature": "4",
+   "duration": 77.0,
+   "inference_steps": 50,
+   "guidance_scale": 4.5,
+   "shift": 1.0,
+   "infer_method": "ode",
+   "thinking": true,
+   "use_cot_caption": false,
+   "use_cot_metas": false,
+   "use_cot_language": false,
+   "normalization_db": -1.0,
+   "seed": 518244
+  },
+  {
+   "task_type": "text2music",
+   "caption": "Korean trot ballad, slow and heartfelt, nostalgic longing. Single adult male solo vocalist, warm resonant baritone chest voice, slightly husky natural texture, open vowels. Restrained intimate verses rising to a powerful open-throated chorus. Trot vocal bends and turns on phrase endings, natural vibrato only on long held notes, audible natural breaths between phrases, clear Korean diction, sung not spoken. Acoustic guitar, piano, soft strings, warm bass, light drums, gentle electric guitar fills, trot rhythm. Dry close-miked lead vocal with short subtle plate reverb, no long echo, vocal clearly above the band. One voice throughout, no backing vocals, no choir, no harmony vocals, no vocal doubling.",
+   "lyrics": "[Intro]\n\n[Verse 1 - low energy]\n창가에 남은 햇살 한 줌\n식어 버린 찻잔 위에\n그대 이름 불러 보면\n대답 없는 바람 소리\n\n[Chorus - powerful]\n보고 싶다 보고 싶다\n그 한마디를 못 해서\n오늘도 이 자리에서\n그대만 기다리네\n\n[Bridge - melancholic]\n세월이 흘러가도\n이 마음은 그대로요\n\n[Final Chorus - explosive]\n보고 싶다 보고 싶다\n그 한마디를 못 해서\n오늘도 이 자리에서\n그대만 기다리네\n\n[Outro - soft]\n그대만 기다리네",
+   "vocal_language": "ko",
+   "bpm": 76,
+   "keyscale": "A minor",
+   "timesignature": "4",
+   "duration": 77.0,
+   "inference_steps": 50,
+   "guidance_scale": 4.5,
+   "shift": 1.0,
+   "infer_method": "ode",
+   "thinking": true,
+   "use_cot_caption": false,
+   "use_cot_metas": false,
+   "use_cot_language": false,
+   "normalization_db": -1.0,
+   "seed": 20261220
+  }
+ ]
+}

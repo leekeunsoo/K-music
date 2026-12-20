@@ -1,0 +1,36 @@
+{
+ "_note": "모든 장르 공통값. 장르 파일 값이 우선함. text2music 기본값은 사용자가 전달한 K01 합격 설정(XL SFT + LM 4B, steps 50, CFG 4.5, shift 1, ODE, seed 518244). cover는 LM을 쓰지 않음(ACE-Step 소스 DIRECT_CONDITIONING_TASKS).",
+ "model": "acestep-v15-xl-sft",
+ "vocal_language": "ko",
+ "duration": 77.0,
+ "generation": {
+  "inference_steps": 50,
+  "guidance_scale": 4.5,
+  "shift": 1.0,
+  "infer_method": "ode",
+  "thinking": true,
+  "use_cot_caption": false,
+  "use_cot_metas": false,
+  "use_cot_language": false,
+  "normalization_db": -1.0,
+  "lm_model": "acestep-5Hz-lm-4B",
+  "lm_backend": "vllm"
+ },
+ "cover": {
+  "audio_cover_strength": 0.6,
+  "cover_noise_strength": 0.0,
+  "inference_steps": 32
+ },
+ "caption_guard": "One voice throughout, no backing vocals, no choir, no harmony vocals, no vocal doubling.",
+ "caption_mix_default": "Dry close-miked lead vocal with short subtle plate reverb, no long echo, vocal clearly above the band.",
+ "lyrics_rules": {
+  "parentheses": "merge",
+  "line_syllables_warn_min": 3,
+  "line_syllables_warn_max": 14
+ },
+ "seeds": [
+  518244,
+  20261220
+ ],
+ "token_budget": 256
+}
