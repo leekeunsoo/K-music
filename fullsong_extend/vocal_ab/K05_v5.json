@@ -1,0 +1,26 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Intro - acoustic guitar and piano]\n\n[Verse 1 - restrained, building]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - electric guitar]\n\n[Chorus - powerful, full band]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나",
+ "vocal_language": "ko",
+ "bpm": 72,
+ "keyscale": "C minor",
+ "timesignature": "4/4",
+ "duration": 95.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244
+ ],
+ "caption": "1980s Korean folk rock ballad, emotional and dramatic. Single male lead singer, tenor, strong natural chest voice with slight raspy edge on high notes, no falsetto. Restrained verses building to a powerful climactic chorus, expressive dynamics, breath pauses between lines, natural vibrato on held notes. Rich full band arrangement that grows each section: acoustic guitar and piano intro, bass guitar and drums join in the verse, chorus with lush string section, electric guitar fills answering the vocal, drum fills into the chorus. Warm analog mix, vocal upfront. One voice throughout, no backing vocals, no choir.",
+ "_what": "K05 v5: v4 청취(\"반주 단조·풍성함 부족, 보컬 임팩트·리얼함 부족\") 반영 — 섹션마다 쌓이는 풀밴드 편곡·현악·일렉 응답, 벌스 절제→후렴 클라이맥스, 테너·허스키 고음, 키 C minor(+3), 길게 이어 부르기 지시 제거"
+}
