@@ -42,7 +42,7 @@ done
 # 6) 생성 (seed 바깥 반복 → 시간 초과 시에도 첫 seed 4후보가 먼저 나옴)
 JOBS="$KG/vocal_ab/A0_control.json $KG/vocal_ab/A1_chest.json $KG/vocal_ab/A3_chest_lowkey.json"
 [ -f "$IN/ref_K01_30-77_vocal.wav" ] && JOBS="$KG/vocal_ab/A0_control.json $KG/vocal_ab/A1_chest.json $KG/vocal_ab/A2_chest_ref.json $KG/vocal_ab/A3_chest_lowkey.json"
-cd "$ACE_DIR" && timeout $((GEN_MIN * 60))s "$PY" "$KG/run_vocal_ab.py" $JOBS --inputs "$IN" --out "$OUT" 2>&1 | tee "$OUT/run.log"
+cd "$ACE_DIR" && timeout $((GEN_MIN * 60))s "$PY" "$KG/run_vocal_ab.py" $JOBS --inputs "$IN" --out "$OUT" < /dev/null 2>&1 | tee "$OUT/run.log"
 cp -r "$KG/vocal_ab" "$OUT/settings"
 ( cd "$OUT" && find . -name '*.wav' -o -name '*.mp3' | sort > FILES.txt; sha256sum $(cat FILES.txt) > SHA256SUMS.txt 2>/dev/null )
 rm -f "$RIKS/BUSY"
