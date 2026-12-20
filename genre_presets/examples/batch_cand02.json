@@ -1,0 +1,14 @@
+{
+ "_note": "장르 후보 cand-0.2 GPU 시험 (사용자 승인 2026-12-20: 5개 장르 전부). 7곡, 77초. 모델 1회 로딩.",
+ "lyrics": "sample_lyrics.txt",
+ "duration": 77,
+ "out": "/workspace/outputs/genre-cand02",
+ "items": [
+  {"preset": "blues_trot", "gender": "male", "seeds": [518244, 20261220]},
+  {"preset": "blues_trot", "gender": "female", "seeds": [518244]},
+  {"preset": "trot_ballad_male", "seeds": [518244]},
+  {"preset": "trot_ballad_female", "seeds": [518244]},
+  {"preset": "folk_7080", "gender": "male", "seeds": [518244]},
+  {"preset": "pop_ballad", "gender": "female", "seeds": [518244]}
+ ]
+}

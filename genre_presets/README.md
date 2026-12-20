@@ -23,10 +23,11 @@
 | `presets/pop_ballad.json` | 감성 팝 발라드 (남/여 선택) |
 | `presets/blues_trot.json` | 블루스 트롯 (남/여 선택) |
 | `kmusic_genre.py` | 설정 적용기: 목록, 실행 계획 만들기(CPU), 측정값 비교(CPU), GPU 생성 |
-| `tests/test_kmusic_genre.py` | CPU 시험 15개 |
+| `tests/test_kmusic_genre.py` | CPU 시험 16개 |
 | `examples/sample_lyrics.txt` | 시험용 짧은 가사 (새로 쓴 것, 기존 곡 아님) |
 | `examples/plan_trot_ballad_male.json`, `plan_blues_trot.json` | 실제 `build` 출력 예 |
-| `GPU_실행계획.md` | GPU 실행 전 제출용 계획과 예상 비용 (실행 안 함) |
+| `GPU_실행계획.md` | 5개 장르 7곡 GPU 시험 계획과 예상 비용 (승인됨, Runpod 실행 대기) |
+| `examples/batch_cand02.json` | 7곡 일괄 실행 파일 |
 
 ## 2. 장르별 핵심값
 
@@ -60,6 +61,10 @@ python3 genre_presets/kmusic_genre.py build trot_ballad_male --task cover \
 # 보컬 측정값(vocal_realism_metrics.py JSON)과 장르 목표 비교 (CPU, 참고용)
 python3 genre_presets/kmusic_genre.py qc trot_ballad_male metrics.json
 
+# 여러 장르 일괄 (모델 1회 로딩). --run 없으면 계획만 출력 (CPU)
+python3 genre_presets/kmusic_genre.py batch genre_presets/examples/batch_cand02.json
+python3 genre_presets/kmusic_genre.py batch genre_presets/examples/batch_cand02.json --run   # GPU [미검증]
+
 # GPU 생성 (ACE-Step 1.5 저장소 루트에서, 승인 후에만) [미검증]
 python3 /path/genre_presets/kmusic_genre.py run folk_7080 --lyrics 가사.txt \
     --out /workspace/outputs/genre-folk --seeds 518244
@@ -82,7 +87,7 @@ ACE-Step 1.5 main 커밋 `2e59c9d` (2026-12-14) 소스를 직접 읽고 확인:
 4. 유효값: 언어 `ko`, 조성 `A~G` + `#/b` + `major/minor`, 박자 2/3/4/6, BPM 30~300, 길이 10~600초 (`acestep/constants.py`). 적용기가 모두 검사함.
 5. 공식 튜토리얼(`docs/en/Tutorial.md`): BPM·조성은 캡션이 아니라 메타 파라미터로 넣을 것, 캡션과 가사 태그가 서로 맞아야 함, 괄호 안 가사는 배경 보컬로 처리됨, `[Chorus - powerful]`처럼 `-`로 태그 조합 가능. 이 권장을 설정에 반영함.
 6. `thinking=False`이고 LM 핸들러를 넘기지 않으면 캡션·메타가 LM에 의해 다시 쓰이지 않음 (`acestep/inference.py` 653~655행). 그래서 장르 캡션이 그대로 DiT에 들어감.
-7. CPU 시험 15개 통과 (토크나이저 있을 때와 없을 때 둘 다). 내용: 5개 장르 전부·성별 조합 생성 계획 생성, 트롯 성별 고정, 캡션에 BPM·조성 미포함, 괄호 제거, 태그 수식어, cover 시 장르 메타 제외, 잘못된 값 거부, ACE-Step 필드명 일치, 측정값 비교, `/workspace` 밖 출력 거부, 남성 트롯이 K01 설정과 일치, 전 장르 독립 후보 표기, 블루스 트롯 지시 문구 포함.
+7. CPU 시험 16개 통과 (토크나이저 있을 때와 없을 때 둘 다). 내용: 5개 장르 전부·성별 조합 생성 계획 생성, 트롯 성별 고정, 캡션에 BPM·조성 미포함, 괄호 제거, 태그 수식어, cover 시 장르 메타 제외, 잘못된 값 거부, ACE-Step 필드명 일치, 측정값 비교, `/workspace` 밖 출력 거부, 남성 트롯이 K01 설정과 일치, 전 장르 독립 후보 표기, 블루스 트롯 지시 문구 포함, 가짜 엔진으로 일괄 실행 흐름(모델 1회 로딩·LM vllm→pt 재시도·실패 후 계속·재실행 시 이어서) 확인. 실제 ACE-Step 소스의 GenerationParams·GenerationConfig 필드와 키 일치도 AST로 대조함.
 8. 측정값 비교 시험: K01 30~77초 실측값은 남성 트롯 목표 6개 항목 모두 "범위 안", K04 1절(20~60초)은 비브라토 "낮음", 코 울림 "높음", 명료도 "낮음"으로 나옴. 기존 연구 보고서의 청취·측정 판단과 같은 방향.
 
 ## 5. 추정 [추정]

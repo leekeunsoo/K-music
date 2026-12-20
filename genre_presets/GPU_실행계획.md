@@ -1,39 +1,46 @@
-# 장르 후보 GPU 생성 시험 계획 (승인 전, 실행 안 함)
+# 장르 후보 GPU 생성 시험 계획 (승인됨, Runpod 실행 대기)
 
-작성 2026-12-20 · 대상: 장르 후보 cand-0.2 · **이 문서는 계획만 담음. 사용자 승인 전에는 GPU를 켜지 않음.**
+작성 2026-12-20 · 대상: 장르 후보 cand-0.2 · 이 작성 환경에서는 GPU를 실행하지 않음. 일괄 실행 흐름은 가짜 엔진으로만 CPU 시험함 (모델 1회 로딩, 실패 후 계속, 재실행 시 이어서).
 
 ## 1. 무엇을 하나
 
-1단계(권장): **블루스 트롯만** 먼저 시험. 사용자가 이번에 방향을 정해 준 장르이고, 나머지 장르보다 확인할 것이 많음(셔플 느낌, 색소폰, 합창·고역음 억제).
+**사용자 승인 2026-12-20: "5개 장르 전부"** (7곡). 실행은 Runpod에서 (이 작성 환경에는 GPU 없음).
 
-| 단계 | 장르 | 성별 | 시드 | 곡 수 | 길이 |
-|---|---|---|---|---|---|
-| 1 | 블루스 트롯 | 남성 | 518244, 20261220 | 2 | 77초 |
-| 2 (1단계 결과 보고 결정) | 나머지 4장르 (+블루스 여성) | 기본 성별 | 518244 | 4~5 | 77초 |
+| 장르 | 성별 | 시드 | 곡 수 |
+|---|---|---|---|
+| 블루스 트롯 (느린 셔플) | 남성 | 518244, 20261220 | 2 |
+| 블루스 트롯 | 여성 | 518244 | 1 |
+| 남성 감성 트롯 발라드 | 남성 | 518244 | 1 |
+| 여성 감성 트롯 발라드 | 여성 | 518244 | 1 |
+| 7080 통기타 포크 | 남성 | 518244 | 1 |
+| 감성 팝 발라드 | 여성 | 518244 | 1 |
 
-- 가사: `examples/sample_lyrics.txt` (새로 쓴 시험용 가사). 기존 곡 가사를 쓰려면 지정해 주세요.
+- 일괄 실행 파일: `examples/batch_cand02.json`. **모델(XL SFT + LM 4B)은 한 번만 로딩**하고 7곡을 차례로 생성.
+- 한 곡이 실패해도 다음 곡으로 넘어가고, 같은 명령을 다시 실행하면 이미 만든 곡은 건너뜀.
+- 가사: `examples/sample_lyrics.txt` (새로 쓴 시험용 가사).
 - 설정: XL SFT + LM 4B, steps 50, CFG 4.5, shift 1, ODE (K01 합격 설정과 같음), 77초.
-- 결과는 `/workspace/outputs/genre-cand02/` 아래 새 폴더에만 저장. 기존 합격 음원·엔진 파일은 읽지도 쓰지도 않음.
-- Netlify 배포 없음.
+- 결과는 `/workspace/outputs/genre-cand02/` 아래 새 폴더에만 저장. 기존 합격 음원·엔진 파일은 읽지도 쓰지도 않음. Netlify 배포 없음.
 
-## 2. 실행 명령 (ACE-Step 1.5 저장소 루트에서)
+## 2. 실행 명령
 
 ```bash
 # 0) 종료 장치 먼저 (기존 절차와 동일)
-nohup python3 /workspace/riks/shutdown_gate.py --hard-min 40 --idle-min 10 --expect genre-cand02 \
+nohup python3 /workspace/riks/shutdown_gate.py --hard-min 45 --idle-min 10 --expect genre-cand02 \
   >> /workspace/riks/gate.log 2>&1 &
 
-# 1) 계획 확인 (GPU 안 씀)
-python3 /workspace/riks/genre_presets/kmusic_genre.py build blues_trot \
-  --lyrics /workspace/riks/genre_presets/examples/sample_lyrics.txt
+# 1) genre_presets_cand02.zip 을 /workspace/riks/ 에 올려 풀기
+cd /workspace/riks && unzip -o genre_presets_cand02.zip
 
-# 2) 생성
-python3 /workspace/riks/genre_presets/kmusic_genre.py run blues_trot \
-  --lyrics /workspace/riks/genre_presets/examples/sample_lyrics.txt \
-  --out /workspace/outputs/genre-cand02/blues_trot
+# 2) 계획 확인 (GPU 안 씀, 7곡 목록이 나와야 함)
+python3 /workspace/riks/genre_presets/kmusic_genre.py batch /workspace/riks/genre_presets/examples/batch_cand02.json
+
+# 3) 생성 (ACE-Step 1.5 저장소 루트에서)
+cd <ACE-Step-1.5 저장소>
+python3 /workspace/riks/genre_presets/kmusic_genre.py batch \
+  /workspace/riks/genre_presets/examples/batch_cand02.json --run
 ```
 
-끝나면 MP3와 `run_log.json`, `plan.json`을 받은 뒤 **Stop (Terminate 아님)**.
+끝나면 `/workspace/outputs/genre-cand02/` 아래 MP3 7개와 `run_log.json`, `plan.json`을 받은 뒤 **Stop (Terminate 아님)**. MP3와 `run_log.json`을 구글 드라이브 공동 폴더나 이 프로젝트에 올려 주시면 CPU로 검수.
 
 ## 3. 예상 비용 [추정]
 
@@ -43,10 +50,9 @@ python3 /workspace/riks/genre_presets/kmusic_genre.py run blues_trot \
 |---|---|
 | Pod 시작 + XL SFT·LM 4B 로딩 | 약 5~8분 |
 | 77초 곡 1개 (LM 코드 생성 + 50단계) | 약 1.5~3분 |
-| 1단계 (2곡) | 약 10~15분 → **약 $0.10~0.15** |
-| 1+2단계 (7곡) | 약 20~30분 → **약 $0.20~0.30** |
+| 7곡 전체 | 약 20~30분 → **약 $0.20~0.30** |
 
-종료 장치 하드 한도 40분 → 최악의 경우에도 약 $0.40.
+종료 장치 하드 한도 45분 → 최악의 경우에도 약 $0.45.
 
 ## 4. 받은 뒤 CPU 검수
 

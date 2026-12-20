@@ -133,5 +133,92 @@ class PresetTests(unittest.TestCase):
             kg.run_plan(plan, "/tmp/out")
 
 
+FAKE_ACESTEP = {
+    "acestep/__init__.py": "",
+    "acestep/handler.py": (
+        "class AceStepHandler:\n"
+        "    def initialize_service(self, **kw):\n"
+        "        LOAD.append(('dit', kw['config_path']))\n"
+        "        return 'ok', True\n"
+        "from acestep.state import LOAD\n"
+    ),
+    "acestep/state.py": "LOAD = []\nGEN = []\n",
+    "acestep/model_downloader.py": "def get_checkpoints_dir():\n    return '/ckpt'\n",
+    "acestep/llm_inference.py": (
+        "from acestep.state import LOAD\n"
+        "class LLMHandler:\n"
+        "    def initialize(self, **kw):\n"
+        "        LOAD.append(('lm', kw['lm_model_path'], kw['backend']))\n"
+        "        return ('vllm 없음', False) if kw['backend'] == 'vllm' else ('ok', True)\n"
+    ),
+    "acestep/inference.py": (
+        "import os\n"
+        "from acestep.state import GEN\n"
+        "class GenerationParams:\n"
+        "    def __init__(self, **kw): self.__dict__.update(kw)\n"
+        "class GenerationConfig:\n"
+        "    def __init__(self, **kw): self.__dict__.update(kw)\n"
+        "class R:\n"
+        "    def __init__(self, a, ok): self.audios, self.success, self.status_message = a, ok, ''\n"
+        "def generate_music(dit, llm, params, config, save_dir):\n"
+        "    GEN.append((params.caption[:20], params.seed, llm is not None))\n"
+        "    if 'folk' in save_dir: raise RuntimeError('일부러 실패')\n"
+        "    p = os.path.join(save_dir, 'out.wav'); open(p, 'wb').write(b'RIFF')\n"
+        "    return R([{'path': p}], True)\n"
+    ),
+}
+
+
+class BatchRunWithFakeEngineTests(unittest.TestCase):
+    """GPU 없이 가짜 acestep 모듈로 일괄 실행 흐름만 확인 (생성 품질과 무관)."""
+
+    def test_batch_loads_models_once_continues_on_failure_and_resumes(self):
+        import importlib
+        import shutil
+        import tempfile
+        try:
+            os.makedirs("/workspace", exist_ok=True)
+            out = tempfile.mkdtemp(prefix="kmusic-test-", dir="/workspace")
+        except OSError:
+            self.skipTest("/workspace를 만들 수 없음")
+        root = tempfile.mkdtemp()
+        for rel, body in FAKE_ACESTEP.items():
+            os.makedirs(os.path.join(root, os.path.dirname(rel)), exist_ok=True)
+            with open(os.path.join(root, rel), "w", encoding="utf-8") as f:
+                f.write(body)
+        cwd = os.getcwd()
+        os.chdir(root)
+        try:
+            for m in [m for m in sys.modules if m == "acestep" or m.startswith("acestep.")]:
+                del sys.modules[m]
+            ex = os.path.join(os.path.dirname(HERE), "examples")
+            with open(os.path.join(ex, "batch_cand02.json"), encoding="utf-8") as f:
+                batch = json.load(f)
+            plans = kg.build_batch(batch, ex)
+            self.assertEqual(sum(len(p["runs"]) for p in plans), 7)
+            self.assertEqual({p["preset"] for p in plans}, set(GENRES))
+            log = kg.run_plans(plans, out)
+            state = importlib.import_module("acestep.state")
+            self.assertEqual(state.LOAD, [("dit", "acestep-v15-xl-sft"),
+                                          ("lm", "acestep-5Hz-lm-4B", "vllm"),
+                                          ("lm", "acestep-5Hz-lm-4B", "pt")])
+            self.assertEqual(len(state.GEN), 7)
+            self.assertTrue(all(g[2] for g in state.GEN))  # LM 전달됨
+            bad = [r["run"] for r in log if not r["ok"]]
+            self.assertEqual(bad, ["folk_7080-male-518244"])
+            self.assertEqual(len(json.load(open(os.path.join(out, "run_log.json"), encoding="utf-8"))), 7)
+            # 재실행: 성공한 6곡은 건너뛰고 실패한 1곡만 다시 시도
+            log2 = kg.run_plans(plans, out)
+            self.assertEqual(sum(1 for r in log2 if r.get("skipped")), 6)
+            self.assertEqual(len(state.GEN), 8)
+        finally:
+            os.chdir(cwd)
+            for m in [m for m in sys.modules if m == "acestep" or m.startswith("acestep.")]:
+                del sys.modules[m]
+            sys.path[:] = [p for p in sys.path if p != root]
+            shutil.rmtree(out, ignore_errors=True)
+            shutil.rmtree(root, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -354,63 +354,116 @@ def compare_qc(preset_id: str, metrics: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 # --------------------------------------------------------------------------- GPU 실행
 
-def run_plan(plan: Dict[str, Any], out_dir: str, only_seeds: Optional[List[int]] = None) -> List[Dict[str, Any]]:
-    """ACE-Step 1.5 저장소 루트에서 실행. 이 함수는 작성 환경에서 실행해 보지 않았음 (GPU 없음)."""
+def run_plans(plans: List[Dict[str, Any]], out_dir: str, only_seeds: Optional[List[int]] = None) -> List[Dict[str, Any]]:
+    """여러 계획을 모델 1회 로딩으로 생성. ACE-Step 1.5 저장소 루트에서 실행.
+    이 함수는 작성 환경에서 실행해 보지 않았음 (GPU 없음).
+    - 한 곡이 실패해도 다음 곡으로 넘어감 (GPU 시간 낭비 방지)
+    - 이미 결과 WAV가 있는 곡은 건너뜀 (중단 후 재실행 시 이어서)
+    """
     import random
     import subprocess
     import time
+    import traceback
 
     if not os.path.abspath(out_dir).startswith("/workspace"):
         raise PresetError("결과 경로는 /workspace 아래여야 함 (Runpod Stop 시 다른 경로는 삭제됨)")
+    models = {p["model"] for p in plans}
+    lms = {p.get("lm_model") for p in plans if p.get("lm_model")}
+    if len(models) != 1 or len(lms) > 1:
+        raise PresetError(f"한 번에 한 모델 조합만 가능: DiT {models}, LM {lms}")
     os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "plan.json"), "w", encoding="utf-8") as f:
+        json.dump(plans, f, ensure_ascii=False, indent=1)
+
     sys.path.insert(0, os.getcwd())
     from acestep.handler import AceStepHandler  # type: ignore
     from acestep.inference import GenerationConfig, GenerationParams, generate_music  # type: ignore
 
+    t_load = time.time()
     dit = AceStepHandler()
-    msg, ok = dit.initialize_service(project_root=os.getcwd(), config_path=plan["model"],
+    msg, ok = dit.initialize_service(project_root=os.getcwd(), config_path=models.pop(),
                                      device="auto", offload_to_cpu=False)
     if not ok:
         raise RuntimeError(f"모델 로딩 실패: {msg}")
     llm = None
-    if plan.get("lm_model"):
+    if lms:
         # K01 합격 설정: XL SFT + LM 4B. LM이 오디오 코드를 만들고, 캡션·메타는 다시 쓰지 않음(use_cot_* False)
         from acestep.llm_inference import LLMHandler  # type: ignore
         from acestep.model_downloader import get_checkpoints_dir  # type: ignore
+        lm_name = lms.pop()
+        backend0 = next((p.get("lm_backend") for p in plans if p.get("lm_model")), None) or "vllm"
         llm = LLMHandler()
         ok = False
-        for backend in dict.fromkeys([plan.get("lm_backend") or "vllm", "pt"]):
-            msg, ok = llm.initialize(checkpoint_dir=str(get_checkpoints_dir()), lm_model_path=plan["lm_model"],
+        for backend in dict.fromkeys([backend0, "pt"]):
+            msg, ok = llm.initialize(checkpoint_dir=str(get_checkpoints_dir()), lm_model_path=lm_name,
                                      backend=backend, device="auto", offload_to_cpu=False, dtype=None)
             if ok:
+                print(json.dumps({"lm": lm_name, "backend": backend}, ensure_ascii=False), flush=True)
                 break
         if not ok:
             raise RuntimeError(f"LM 로딩 실패: {msg}")
-    with open(os.path.join(out_dir, "plan.json"), "w", encoding="utf-8") as f:
-        json.dump(plan, f, ensure_ascii=False, indent=1)
-    log = []
-    for r in plan["runs"]:
-        if only_seeds and r["seed"] not in only_seeds:
-            continue
-        sub = os.path.join(out_dir, f"{plan['preset']}-{plan['gender']}-{r['seed']}")
-        os.makedirs(sub, exist_ok=True)
-        random.seed(r["seed"])  # reference_audio 구간 선택이 random 사용
-        params = GenerationParams(**r)
-        cfg = GenerationConfig(batch_size=1, use_random_seed=False, seeds=[r["seed"]], audio_format="wav")
-        t0 = time.time()
-        res = generate_music(dit, llm, params=params, config=cfg, save_dir=sub)
-        files = [a.get("path") for a in (res.audios or [])]
-        for w in files:
-            if w and w.endswith(".wav"):
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-b:a", "320k", w[:-4] + ".mp3"], check=False)
-        row = dict(preset=plan["preset"], seed=r["seed"], ok=bool(res.success),
-                   sec=round(time.time() - t0, 1), files=files,
-                   status=str(getattr(res, "status_message", "")))
-        print(json.dumps(row, ensure_ascii=False), flush=True)
-        log.append(row)
-    with open(os.path.join(out_dir, "run_log.json"), "w", encoding="utf-8") as f:
-        json.dump(log, f, ensure_ascii=False, indent=1)
+    print(json.dumps({"model_load_sec": round(time.time() - t_load, 1)}), flush=True)
+
+    log_path = os.path.join(out_dir, "run_log.json")
+    log: List[Dict[str, Any]] = []
+
+    def save_log():
+        with open(log_path, "w", encoding="utf-8") as f:
+            json.dump(log, f, ensure_ascii=False, indent=1)
+
+    for plan in plans:
+        for r in plan["runs"]:
+            if only_seeds and r["seed"] not in only_seeds:
+                continue
+            name = f"{plan['preset']}-{plan['gender']}-{r['seed']}"
+            sub = os.path.join(out_dir, name)
+            if os.path.isdir(sub) and any(f.endswith(".wav") for f in os.listdir(sub)):
+                log.append(dict(run=name, ok=True, skipped="이미 있음"))
+                save_log()
+                continue
+            os.makedirs(sub, exist_ok=True)
+            random.seed(r["seed"])  # reference_audio 구간 선택이 random 사용
+            t0 = time.time()
+            try:
+                params = GenerationParams(**r)
+                cfg = GenerationConfig(batch_size=1, use_random_seed=False, seeds=[r["seed"]], audio_format="wav")
+                res = generate_music(dit, llm, params=params, config=cfg, save_dir=sub)
+                files = [a.get("path") for a in (res.audios or [])]
+                for w in files:
+                    if w and w.endswith(".wav"):
+                        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-b:a", "320k", w[:-4] + ".mp3"],
+                                       check=False)
+                row = dict(run=name, preset=plan["preset"], version=plan.get("version"), seed=r["seed"],
+                           ok=bool(res.success), sec=round(time.time() - t0, 1), files=files,
+                           status=str(getattr(res, "status_message", "")))
+            except Exception as e:  # 한 곡 실패가 전체를 멈추지 않게
+                row = dict(run=name, ok=False, sec=round(time.time() - t0, 1), error=repr(e),
+                           trace=traceback.format_exc()[-2000:])
+            print(json.dumps(row, ensure_ascii=False), flush=True)
+            log.append(row)
+            save_log()
     return log
+
+
+def run_plan(plan: Dict[str, Any], out_dir: str, only_seeds: Optional[List[int]] = None) -> List[Dict[str, Any]]:
+    return run_plans([plan], out_dir, only_seeds)
+
+
+def build_batch(batch: Dict[str, Any], base_dir: str, tokenizer_dir: Optional[str] = None) -> List[Dict[str, Any]]:
+    """일괄 실행 파일(JSON) -> 계획 목록. 가사 경로는 batch 파일 기준 상대경로 허용."""
+    def path(x):
+        return x if os.path.isabs(x) else os.path.join(base_dir, x)
+    plans = []
+    default_lyrics = batch.get("lyrics")
+    for item in batch["items"]:
+        lyr = item.get("lyrics", default_lyrics)
+        if not lyr:
+            raise PresetError(f"{item['preset']}: 가사 파일 없음")
+        with open(path(lyr), encoding="utf-8") as f:
+            text = f.read()
+        plans.append(build_plan(item["preset"], text, gender=item.get("gender"), seeds=item.get("seeds"),
+                                duration=item.get("duration", batch.get("duration")), tokenizer_dir=tokenizer_dir))
+    return plans
 
 
 # --------------------------------------------------------------------------- CLI
@@ -437,6 +490,11 @@ def _cli(argv=None) -> int:
             sp.add_argument("--out-json")
         else:
             sp.add_argument("--out", required=True)
+    bp = sub.add_parser("batch", help="일괄 실행 파일로 여러 장르 계획(CPU) 또는 생성(GPU, --run)")
+    bp.add_argument("batch_json")
+    bp.add_argument("--run", action="store_true", help="GPU 생성 실행 (없으면 계획만 출력)")
+    bp.add_argument("--out")
+    bp.add_argument("--tokenizer-dir", default=os.environ.get("KMUSIC_TOKENIZER_DIR"))
     q = sub.add_parser("qc", help="vocal_realism_metrics.py 결과와 장르 목표 비교")
     q.add_argument("preset")
     q.add_argument("metrics_json")
@@ -452,6 +510,25 @@ def _cli(argv=None) -> int:
             m = json.load(f)
         print(json.dumps(compare_qc(a.preset, m), ensure_ascii=False, indent=1))
         return 0
+
+    if a.cmd == "batch":
+        with open(a.batch_json, encoding="utf-8") as f:
+            batch = json.load(f)
+        plans = build_batch(batch, os.path.dirname(os.path.abspath(a.batch_json)), a.tokenizer_dir)
+        n = sum(len(p["runs"]) for p in plans)
+        if not a.run:
+            for p in plans:
+                print(f"{p['preset']:20s} {p['gender']:6s} seeds={[r['seed'] for r in p['runs']]} "
+                      f"tokens={[t['tokens'] for t in p['token_check']]} 경고={len(p['warnings'])}")
+            print(f"총 {n}곡. GPU 실행은 --run --out /workspace/...")
+            return 0
+        out = a.out or batch.get("out")
+        if not out:
+            raise PresetError("--out 필요")
+        log = run_plans(plans, out)
+        bad = [r["run"] for r in log if not r.get("ok")]
+        print(f"완료 {len(log) - len(bad)}/{len(log)}" + (f", 실패: {bad}" if bad else ""))
+        return 1 if bad else 0
 
     with open(a.lyrics, encoding="utf-8") as f:
         lyrics = f.read()
