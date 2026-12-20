@@ -42,8 +42,10 @@ def main():
         if not ok: sys.exit(f"LM 로딩 실패: {msg}")
     fields = set(GenerationParams.__dataclass_fields__)
     log = []
-    for j in jobs:
-        for seed in j.get("seeds", [518244]):
+    # seed를 바깥 반복으로: 시간 상한에 걸려 중간에 멈춰도 같은 seed의 4개 후보는 먼저 모두 나옴
+    all_seeds = sorted({s for j in jobs for s in j.get("seeds", [518244])}, key=lambda s: [s2 for j in jobs for s2 in j.get("seeds", [518244])].index(s))
+    for seed in all_seeds:
+        for j in [j for j in jobs if seed in j.get("seeds", [518244])]:
             random.seed(seed)
             p = GenerationParams(**{k: v for k, v in j.items() if k in fields and k != "seed"}, seed=seed)
             sub = os.path.join(a.out, j["_name"], f"seed{seed}"); os.makedirs(sub, exist_ok=True)
@@ -57,6 +59,7 @@ def main():
             row = dict(job=j["_name"], seed=seed, ok=bool(res.success), sec=round(time.time() - t0, 1), files=files,
                        status=str(res.status_message))
             print(json.dumps(row, ensure_ascii=False), flush=True); log.append(row)
+            json.dump(log, open(os.path.join(a.out, "run_log.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(log, open(os.path.join(a.out, "run_log.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
