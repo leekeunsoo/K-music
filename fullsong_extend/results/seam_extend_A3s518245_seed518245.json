@@ -1,0 +1,34 @@
+{
+ "junction": 73.259,
+ "pcm_identity": {
+  "status": "PASS",
+  "samples": 3514032,
+  "seconds": 73.209,
+  "exact_ratio": 1.0,
+  "within_1lsb_ratio": 1.0,
+  "max_diff_lsb": 0.0,
+  "gain_vs_src_db": 0.0,
+  "hint": null
+ },
+ "timbre": {
+  "status": "PASS",
+  "seam_distance": 20.12,
+  "baseline_median": 31.83,
+  "baseline_p90": 60.74,
+  "percentile_in_baseline": 0.09,
+  "source": "mix"
+ },
+ "beat": {
+  "status": "REVIEW",
+  "bpm_before": 76.0,
+  "bpm_after": 76.0,
+  "phase_shift_ms": 1578.9,
+  "bar_pattern_similarity": 0.64
+ },
+ "level": {
+  "status": "PASS",
+  "change_db": 1.7,
+  "max_step_db": 3.9
+ },
+ "overall": "REVIEW"
+}
