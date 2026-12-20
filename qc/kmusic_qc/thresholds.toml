@@ -141,6 +141,13 @@ validated = false
 unit = "%"
 source = "잠정. 음성 인식 결과가 가사 음절을 맞힌 비율"
 
+[rules.asr_cer_max]
+value = 0.3
+direction = "max"
+validated = false
+unit = "비율"
+source = "잠정. 가사 전체 대비 한글 문자오류율. 기존 기록: Lyria 전곡 0.488 BLOCK, 4행 시험 0.000. 노래 인식 오차가 커서 확정 기준 아님"
+
 # ---------- 측정 설정 (판정 기준 아님) ----------
 
 [clipping_loudness]

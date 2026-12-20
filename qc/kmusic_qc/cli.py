@@ -4,6 +4,7 @@
   python -m kmusic_qc check K04.wav --separate --reference K01.mp3 --out reports/
   python -m kmusic_qc check K04.wav --vocals v.wav --inst i.wav --lyrics lyrics.txt
   python -m kmusic_qc compare reports/K01_qc.json reports/K04_qc.json
+  python -m kmusic_qc fix K04.wav --separate --tone-base 880.4 --check --out fix_out/
   python -m kmusic_qc calibrate --good reports/K01_qc.json --bad reports/K04_qc.json
 """
 from __future__ import annotations
@@ -21,7 +22,7 @@ EXIT = {"PASS": 0, "REVIEW": 1, "FAIL": 2}
 
 def _cmd_check(a) -> int:
     res = check(a.target, vocals=a.vocals, inst=a.inst, reference=a.reference, ref_vocals=a.ref_vocals,
-                lyrics_path=a.lyrics, asr_model=a.asr_model, separate_stems=a.separate,
+                lyrics_path=a.lyrics, asr_model=a.asr_model, asr_json=a.asr_json, separate_stems=a.separate,
                 work_dir=a.work_dir, thresholds=a.thresholds,
                 only=a.only.split(",") if a.only else None,
                 log=(lambda *_: None) if a.quiet else (lambda m: print(m, file=sys.stderr)))
@@ -74,6 +75,34 @@ def _cmd_compare(a) -> int:
     return 0
 
 
+def _cmd_fix(a) -> int:
+    """보정 A/B/C 만들기 → (선택) 각 파일을 다시 검사해 비교표."""
+    from .fix import FixParams, fix
+    p = FixParams(tone_base_hz=a.tone_base, target_lufs=a.target_lufs,
+                  inst_cut_db=a.inst_cut_db, vocal_boost_db=a.vocal_boost_db)
+    log = (lambda *_: None) if a.quiet else (lambda m: print(m, file=sys.stderr))
+    rep = fix(a.target, a.out, vocals=a.vocals, inst=a.inst, separate_stems=a.separate, params=p,
+              prefix=a.name, log=log)
+    print(f"배음 기본음 {rep.tone_base_hz}Hz ({rep.tone_base_source}), 보정 작동 프레임 {rep.frames_touched_pct:.0f}%, "
+          f"작동 시 평균 {rep.mean_cut_db_when_active:.1f}dB 감쇠")
+    for k, f in rep.files.items():
+        print(f"  {k}: {f.get('wav')}  {f.get('mp3', '')}  ({rep.loudness[k]})")
+    if a.check:
+        reports = []
+        for k, f in rep.files.items():
+            stems = {}
+            if a.separate or (a.vocals and a.inst):
+                stems = {"separate_stems": True, "work_dir": Path(a.out) / f"qc_{k}"}
+            res = check(f["wav"], reference=a.reference, only=a.only.split(",") if a.only else None,
+                        log=log, **stems)
+            j, _ = save(res, Path(a.out) / "qc")
+            reports.append(str(j))
+            print(f"  검사 {k}: {ICON[res['overall']]} {res['overall_ko']}")
+        print()
+        _cmd_compare(argparse.Namespace(reports=reports))
+    return 0
+
+
 def _cmd_calibrate(a) -> int:
     """청취 판정으로 나눈 보고서들(합격/불합격)의 실측값을 규칙별로 모아 기준값 후보를 보여 준다.
 
@@ -122,7 +151,8 @@ def main(argv=None) -> int:
     c.add_argument("--reference", help="선율 비교용 기준 음원 (예: K01)")
     c.add_argument("--ref-vocals", help="기준 음원의 분리 보컬")
     c.add_argument("--lyrics", help="가사 텍스트 파일 (UTF-8)")
-    c.add_argument("--asr-model", help="faster-whisper 모델 이름 또는 경로 (선택)")
+    c.add_argument("--asr-json", help="기존 Whisper large-v3 가사 검사기가 만든 받아쓰기 JSON (asr.py 형식)")
+    c.add_argument("--asr-model", help="transformers:openai/whisper-large-v3 | faster-whisper:large-v3 (로컬 모델)")
     c.add_argument("--thresholds", help="기준값 TOML (기본: 내장 thresholds.toml)")
     c.add_argument("--only", help=f"쉼표로 고른 검사만: {','.join(ALL_CHECKS)}")
     c.add_argument("--out", default="qc_reports")
@@ -133,6 +163,22 @@ def main(argv=None) -> int:
     m = sub.add_parser("compare", help="여러 JSON 보고서의 주요 수치를 표로 비교")
     m.add_argument("reports", nargs="+")
     m.set_defaults(fn=_cmd_compare)
+    f = sub.add_parser("fix", help="보정 A(음량만)/B(고정 고역 노치)/C(B+믹싱 개선) 만들고 선택적으로 재검사")
+    f.add_argument("target")
+    f.add_argument("--vocals")
+    f.add_argument("--inst")
+    f.add_argument("--separate", action="store_true", help="분리 음원이 없으면 자동 분리 (C 에 필요)")
+    f.add_argument("--tone-base", type=float, help="고정 배음 기본음 Hz (예: 880.4). 없으면 자동 추정")
+    f.add_argument("--target-lufs", type=float, default=-14.0)
+    f.add_argument("--inst-cut-db", type=float, default=2.5)
+    f.add_argument("--vocal-boost-db", type=float, default=1.5)
+    f.add_argument("--check", action="store_true", help="만든 A/B/C 를 다시 검사하고 비교표 출력")
+    f.add_argument("--reference", help="재검사 때 선율 비교 기준 음원")
+    f.add_argument("--only", help="재검사 항목 제한")
+    f.add_argument("--out", default="fix_out")
+    f.add_argument("--name", help="출력 파일 이름 앞부분")
+    f.add_argument("--quiet", action="store_true")
+    f.set_defaults(fn=_cmd_fix)
     k = sub.add_parser("calibrate", help="청취 합격/불합격 보고서로 기준값 후보 계산 (파일은 안 고침)")
     k.add_argument("--good", nargs="+", required=True, help="청취 합격 곡의 JSON 보고서")
     k.add_argument("--bad", nargs="*", help="청취 불합격 곡의 JSON 보고서")

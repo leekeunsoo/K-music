@@ -29,6 +29,7 @@ def load_config(path: str | Path | None = None) -> tuple[dict, dict[str, Rule]]:
 def check(target: str | Path, *, vocals: str | Path | None = None, inst: str | Path | None = None,
           reference: str | Path | None = None, ref_vocals: str | Path | None = None,
           lyrics_path: str | Path | None = None, asr_model: str | None = None,
+          asr_json: str | Path | None = None,
           separate_stems: bool = False, work_dir: str | Path | None = None,
           thresholds: str | Path | None = None, only: list[str] | None = None,
           log=print) -> dict[str, Any]:
@@ -72,7 +73,9 @@ def check(target: str | Path, *, vocals: str | Path | None = None, inst: str | P
     do("reverb", lambda: reverb.run(A, cfg, rules, V))
     do("vocal_doubling", lambda: doubling.run(A, cfg, rules, V))
     do("melody_similarity", lambda: melody.run(A, cfg, rules, V, R, RV))
-    do("korean_lyrics", lambda: lyrics.run(A, cfg, rules, V, str(lyrics_path) if lyrics_path else None, asr_model))
+    from .asr import make_backend
+    backend = make_backend(asr_model, str(asr_json) if asr_json else None)
+    do("korean_lyrics", lambda: lyrics.run(A, cfg, rules, V, str(lyrics_path) if lyrics_path else None, backend))
 
     ov = overall(results)
     return {
@@ -84,7 +87,8 @@ def check(target: str | Path, *, vocals: str | Path | None = None, inst: str | P
         "inputs": {"vocals": str(vocals) if vocals else None, "inst": str(inst) if inst else None,
                    "reference": str(reference) if reference else None,
                    "ref_vocals": str(ref_vocals) if ref_vocals else None,
-                   "lyrics": str(lyrics_path) if lyrics_path else None, "asr_model": asr_model},
+                   "lyrics": str(lyrics_path) if lyrics_path else None, "asr_model": asr_model,
+                   "asr_json": str(asr_json) if asr_json else None},
         "overall": ov,
         "overall_ko": LABEL_KO[ov],
         "checks": [r.to_dict() for r in results],

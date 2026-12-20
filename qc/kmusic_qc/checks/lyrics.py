@@ -7,7 +7,7 @@ A. 음향만 (항상 실행, 분리 보컬 필요)
    - 가사 파일(--lyrics)이 있으면 가사 한글 음절 수와 검출 음절 수의 비율을 본다.
      크게 모자라면 누락 의심, 크게 넘치면 반복 의심.
    - 연달아 나오는 두 프레이즈가 소리상 거의 같으면 반복 의심으로 표시한다.
-B. 음성 인식 (faster-whisper 가 설치되고 모델이 있을 때만)
+B. 음성 인식 (kmusic_qc.asr 백엔드: 기존 Whisper large-v3 받아쓰기 JSON, transformers, faster-whisper)
    - 분리 보컬을 한국어로 받아 적고, 가사와 줄 단위로 맞춰 누락 줄·추가 반복 줄을 찾는다.
    - 받아 적은 단어 시각으로 초당 음절 수를 다시 잰다.
 음성 인식 없이는 가사 내용을 알 수 없으므로 A의 결과는 모두 '사람 확인 필요' 수준이다.
@@ -93,26 +93,15 @@ def phrase_similarity(v: np.ndarray, sr: int, a: tuple[float, float], b: tuple[f
 
 # ---------- 음성 인식 (선택) ----------
 
-def try_asr(v: np.ndarray, sr: int, model_name: str | None):
-    """faster-whisper 로 받아 적기. 없거나 모델을 못 받으면 (None, 이유)."""
-    if not model_name:
-        return None, "음성 인식 모델을 지정하지 않음 (--asr-model)"
+def try_asr(v: np.ndarray, sr: int, backend):
+    """음성 인식 백엔드(kmusic_qc.asr)로 받아 적기. 실패하면 (None, 이유)."""
+    if backend is None:
+        return None, "음성 인식 미지정 (--asr-json 또는 --asr-model)"
     try:
-        from faster_whisper import WhisperModel  # noqa
-    except Exception:
-        return None, "faster-whisper 미설치"
-    try:
-        model = WhisperModel(model_name, device="cpu", compute_type="int8")
-        y16 = librosa.resample(v, orig_sr=sr, target_sr=16000) if sr != 16000 else v
-        segs, _ = model.transcribe(y16.astype(np.float32), language="ko", word_timestamps=True,
-                                   vad_filter=False, condition_on_previous_text=False)
-        out = []
-        for s in segs:
-            words = [(w.start, w.end, w.word) for w in (s.words or [])]
-            out.append({"start": s.start, "end": s.end, "text": s.text.strip(), "words": words})
-        return out, None
-    except Exception as e:  # 모델 다운로드 실패 등
-        return None, f"음성 인식 실행 실패: {type(e).__name__}: {str(e)[:120]}"
+        segs = backend.transcribe(v, sr)
+        return [s.as_dict() for s in segs], None
+    except Exception as e:  # 모델 없음, 패키지 없음 등
+        return None, f"음성 인식 실행 실패 ({backend.name}): {type(e).__name__}: {str(e)[:120]}"
 
 
 def align_asr_to_lyrics(asr: list[dict], lyr: list[dict], c: dict) -> dict:
@@ -156,7 +145,7 @@ def align_asr_to_lyrics(asr: list[dict], lyr: list[dict], c: dict) -> dict:
 
 
 def run(audio: Audio, cfg: dict, rules, vocals: Audio | None, lyrics_path: str | None,
-        asr_model: str | None) -> CheckResult:
+        asr_backend=None) -> CheckResult:
     r = CheckResult("korean_lyrics", "한국어 가사 누락·반복·음절 밀집")
     if vocals is None:
         return r.skip("분리 보컬이 없어 검사하지 못함.")
@@ -215,7 +204,7 @@ def run(audio: Audio, cfg: dict, rules, vocals: Audio | None, lyrics_path: str |
     else:
         r.notes.append("가사 파일이 없어 누락·반복은 소리 패턴으로만 추정함.")
 
-    asr, why = try_asr(v, sr, asr_model)
+    asr, why = try_asr(v, sr, asr_backend)
     if asr is None:
         r.metrics["asr"] = why
         r.notes.append(f"음성 인식 미실행 ({why}). 가사 내용 대조는 하지 않음.")
@@ -224,9 +213,13 @@ def run(audio: Audio, cfg: dict, rules, vocals: Audio | None, lyrics_path: str |
         asr_rates = []
         for seg in asr:
             n = len(HANGUL.findall(seg["text"]))
+            if seg["start"] is None or seg["end"] is None:
+                continue
             d = seg["end"] - seg["start"]
             if d >= 1.0 and n:
                 asr_rates.append(n / d)
+        from ..asr import cer
+        r.metrics["asr_backend"] = asr_backend.name
         r.metrics["asr_segments"] = len(asr)
         r.metrics["asr_text"] = " / ".join(s["text"] for s in asr)[:2000]
         if asr_rates:
@@ -235,6 +228,10 @@ def run(audio: Audio, cfg: dict, rules, vocals: Audio | None, lyrics_path: str |
             al = align_asr_to_lyrics(asr, lyr, c)
             r.metrics["asr_alignment"] = al
             r.apply(rules["asr_lyric_recall_min"], al["lyric_syllable_recall_pct"])
+            # 기존 가사 게이트와 같은 문자오류율 (괄호 코러스 포함 가사 전체 기준)
+            full = "".join(l["hangul"] for l in lyr)
+            al["cer"] = round(cer(full, " ".join(s["text"] for s in asr)), 3)
+            r.apply(rules["asr_cer_max"], al["cer"])
             for line in al["missing_lines"]:
                 r.segments.append({"start": None, "end": None, "reason": f"가사 줄 누락 의심: {line}"})
             for x in al["extra_repeats"]:

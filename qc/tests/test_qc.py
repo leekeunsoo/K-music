@@ -192,3 +192,61 @@ def test_end_to_end_cli(tmp_path):
     assert code in (0, 1, 2)
     assert (tmp_path / "rep" / "mix_qc.json").exists()
     assert (tmp_path / "rep" / "mix_qc.md").exists()
+
+
+# ---------- 음성 인식 연동 인터페이스 (모델 실행 없음) ----------
+
+def test_cer_ignores_spacing_and_punctuation():
+    from kmusic_qc.asr import cer
+    assert cer("나 여기 있소 (여기 있소)", "나여기있소, 여기있소!") == 0.0
+    assert abs(cer("가나다라", "가나다") - 0.25) < 1e-9
+
+
+def test_json_transcript_backend_drives_lyrics_check(tmp_path):
+    import json
+    from kmusic_qc.asr import JsonTranscriptBackend
+    (tmp_path / "t.json").write_text(json.dumps({
+        "model": "openai/whisper-large-v3", "language": "ko",
+        "segments": [{"start": 1.0, "end": 4.0, "text": "바람도 나를 비켜 가고"},
+                     {"start": 4.0, "end": 7.0, "text": "바람도 나를 비켜 가고"},
+                     {"start": 7.0, "end": 10.0, "text": "햇살도 나를 몰라보네"}]}, ensure_ascii=False),
+        encoding="utf-8")
+    (tmp_path / "l.txt").write_text("[Verse]\n바람도 나를 비켜 가고\n햇살도 나를 몰라보네\n나 혼자만 비어 있네\n",
+                                    encoding="utf-8")
+    voc = sung(MEL, note_s=0.4)
+    r = lyrics.run(A(voc), CFG, RULES, A(voc), str(tmp_path / "l.txt"), JsonTranscriptBackend(tmp_path / "t.json"))
+    al = r.metrics["asr_alignment"]
+    assert al["missing_lines"] == ["나 혼자만 비어 있네"]
+    assert al["extra_repeats"][0]["heard"] == 2
+    assert "whisper-large-v3" in r.metrics["asr_backend"]
+    assert r.status == REVIEW
+
+
+def test_text_only_transcript(tmp_path):
+    import json
+    from kmusic_qc.asr import JsonTranscriptBackend
+    (tmp_path / "t.json").write_text(json.dumps({"text": "나 여기 있소"}, ensure_ascii=False), encoding="utf-8")
+    segs = JsonTranscriptBackend(tmp_path / "t.json").transcribe()
+    assert segs[0].text == "나 여기 있소" and segs[0].start is None
+
+
+# ---------- 보정기 ----------
+
+def test_fix_notches_stationary_tone_but_keeps_low_band():
+    from kmusic_qc.fix import FixParams, process
+    sr = 48000
+    n = 6 * sr
+    low = sung([45, 47, 49, 50] * 4, note_s=1.5, sr=sr, amp=0.3)[:n]  # 저역 '악기'
+    hiss = 0.003 * RNG.standard_normal(n)
+    t = np.arange(n) / sr
+    ring = 0.02 * np.sin(2 * np.pi * 880.0 * 5 * t)  # 4400Hz 고정음
+    x = np.stack([low + hiss + ring] * 2)
+    b, c, st = process(x, sr, FixParams(), 880.0)
+    assert c is None and st["frames_touched_pct"] > 50
+
+    def band(y, lo, hi):
+        Y = np.abs(np.fft.rfft(y[0])) ** 2
+        f = np.fft.rfftfreq(len(y[0]), 1 / sr)
+        return 10 * np.log10(Y[(f > lo) & (f < hi)].sum())
+    assert band(x, 4390, 4410) - band(b, 4390, 4410) > 6   # 고정음은 6dB 넘게 줄어듦
+    assert abs(band(x, 50, 1000) - band(b, 50, 1000)) < 0.1  # 저역은 그대로
