@@ -1,0 +1,4 @@
+# 선택 기능
+audio-separator[cpu]>=0.30   # --separate: 보컬·반주 자동 분리 (UVR MDX-NET Inst HQ3, CPU). 시험: 0.49.1
+faster-whisper>=1.0          # --asr-model: 한국어 가사 받아 적기. 설치만 확인, 모델 미실행 (TEST_RESULTS.md 참고)
+pytest>=7                    # 자동 테스트
