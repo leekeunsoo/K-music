@@ -1,0 +1,27 @@
+{
+ "caption": "1970s-80s Korean acoustic folk song, warm nostalgic analog recording. Single male folk singer, soft warm natural voice, plain unpolished tone, natural chest voice, no falsetto. Unhurried storytelling phrasing with short pauses and guitar fills between lines, audible breath intake before each phrase, intimate and human, slightly imperfect, minimal vibrato, clear Korean diction, chorus fuller and warmer without shouting. Fingerpicked steel-string acoustic guitar leading, harmonica fills, soft bass, sparse light percussion. Dry close-miked vocal, vintage tape warmth, no long echo. One single male voice only from start to end, no duet, no second singer, no female voice, no backing vocals, no choir, no harmony vocals, no vocal doubling.",
+ "lyrics": "[Intro - acoustic guitar]\n\n[Verse 1 - low energy]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n\n불 켜진 창 하나 없이\n세상은 나를 모르네\n\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - harmonica]\n\n[Chorus - warm]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n\n그렇게 걸어온 길을\n누가 알아주려나\n",
+ "vocal_language": "ko",
+ "bpm": 80,
+ "keyscale": "G major",
+ "timesignature": "4/4",
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "model": "acestep-v15-xl-sft",
+ "duration": 95.0,
+ "thinking": false,
+ "task_type": "repaint",
+ "src_audio": "/workspace/outputs/K05folkv2-95s-20261220-1217/K05_folk7080_v2/seed518244/2455e59e-dcf8-be50-bfe5-aa806ee1316c.wav",
+ "repainting_start": 47.0,
+ "repainting_end": 95.0,
+ "chunk_mask_mode": "explicit",
+ "repaint_mode": "conservative",
+ "enable_normalization": false,
+ "require_pcm_identity": true,
+ "seeds": [
+  518244
+ ],
+ "_what": "K05 포크 v2 s518244 듀엣 수정: 간주 쉼(44~51s) 안 47.0s 박에서 끝까지 후렴 repaint, 솔로 지시 강화. 사용자 \"하나만 생성해\""
+}
