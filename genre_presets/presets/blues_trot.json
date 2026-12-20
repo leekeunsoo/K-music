@@ -1,0 +1,42 @@
+{
+ "id": "blues_trot",
+ "name_ko": "블루스 트롯",
+ "allowed_genders": ["male", "female"],
+ "default_gender": "male",
+ "bpm": 72,
+ "keyscale": "A minor",
+ "keyscale_alternatives": ["E minor", "D minor", "G minor"],
+ "timesignature": "4",
+ "caption_parts": {
+  "style": "Korean blues trot, slow sultry shuffle groove, smoky late-night lounge mood.",
+  "vocal": {
+   "male": "Single male solo vocalist, deep husky baritone with slight natural grit.",
+   "female": "Single female solo vocalist, low smoky alto with slight natural grit."
+  },
+  "delivery": "Laid-back phrasing behind the beat, bluesy bends and trot turns on phrase endings, relaxed natural vibrato, audible breaths, restrained verses and a fuller soulful chorus, clear Korean diction.",
+  "instruments": "Clean electric blues guitar licks, tenor saxophone, organ, walking bass, brushed shuffle drums, piano.",
+  "mix": "Warm vintage mix, dry close vocal with short plate reverb, no long echo."
+ },
+ "section_tags": {
+  "intro": "saxophone",
+  "verse": "low energy",
+  "pre-chorus": "building energy",
+  "chorus": "soulful",
+  "final chorus": "powerful",
+  "bridge": "melancholic",
+  "outro": "soft"
+ },
+ "qc_targets": {
+  "basis": "[추정] 블루스 트롯 기준 음원 없음. 비브라토·꺾기 폭을 트롯보다 넓게 허용. 기준곡 측정 후 교체 필요.",
+  "drone_frac_of_voiced": [0.0, 0.01],
+  "vib_extent_cents": [30, 70],
+  "flat_note_frac": [0.10, 0.40],
+  "nasal_250_vs_1k_db": [-3.0, 4.0],
+  "breath_hf_peak_rel_db_med": [-10.0, 0.0],
+  "presence_vs_body_db": [-5.0, 2.0]
+ },
+ "evidence": {
+  "bpm_keyscale": "[추정] '블루스'를 느린 셔플/블루스 리듬의 트롯으로 해석. 사교댄스 블루스 리듬(느린 4/4) 의미라면 셔플 표현을 빼야 함. 사용자 확인 필요.",
+  "caption": "[추정] 생성 결과 미검증."
+ }
+}

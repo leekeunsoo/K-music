@@ -1,0 +1,40 @@
+{
+ "id": "trot_ballad_female",
+ "name_ko": "여성 감성 트롯 발라드",
+ "allowed_genders": ["female"],
+ "default_gender": "female",
+ "bpm": 72,
+ "keyscale": "D minor",
+ "keyscale_alternatives": ["E minor", "C major", "F major"],
+ "timesignature": "4",
+ "caption_parts": {
+  "style": "Korean trot ballad, slow and tender, bittersweet longing.",
+  "vocal": {
+   "female": "Single adult female solo vocalist, clear warm mid-range voice, smooth chest and head voice blend, soft breathy tone on quiet lines."
+  },
+  "delivery": "Restrained intimate verses rising to a strong emotional chorus. Delicate trot vocal bends and turns on phrase endings, natural vibrato only on long held notes, audible natural breaths between phrases, clear Korean diction, sung not spoken.",
+  "instruments": "Piano, acoustic guitar, lush strings, warm bass, light drums, soft electric guitar fills, trot rhythm."
+ },
+ "section_tags": {
+  "intro": "",
+  "verse": "low energy",
+  "pre-chorus": "building energy",
+  "chorus": "powerful",
+  "final chorus": "powerful",
+  "bridge": "melancholic",
+  "outro": "soft"
+ },
+ "qc_targets": {
+  "basis": "[추정] 여성 트롯 기준 음원 없음. 남성 트롯(K01) 범위를 공유하되 비브라토 상한만 약간 높임. 여성 기준곡 측정 후 교체 필요.",
+  "drone_frac_of_voiced": [0.0, 0.01],
+  "vib_extent_cents": [25, 65],
+  "flat_note_frac": [0.15, 0.40],
+  "nasal_250_vs_1k_db": [-3.0, 4.0],
+  "breath_hf_peak_rel_db_med": [-10.0, 0.0],
+  "presence_vs_body_db": [-5.0, 3.0]
+ },
+ "evidence": {
+  "bpm_keyscale": "[추정] 장르 일반 관행 기준. 실측 근거 없음.",
+  "caption": "[추정] 남성 트롯 캡션의 보컬 서술만 여성용으로 교체. 생성 결과 미검증."
+ }
+}
