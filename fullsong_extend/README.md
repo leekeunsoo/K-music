@@ -1,3 +1,13 @@
+# kmusic_gen v0.3 — 보컬 생성 단계 개선 (2026-12-20 청취 평가 반영)
+
+- `register_check.py`: 가성·흉성 경향(H1-H2, E4 이상 비율) 측정
+- `vocal_ab/`: 비교 시험 설정 4종(A0 대조, A1 흉성 캡션, A2 +K01 참조, A3 +2반음 낮춤) + 77초용 가사
+- `run_vocal_ab.py` [GPU, 미실행], `ab_report.py` [CPU, K04·R1·K02로 실행 확인]
+- `jobs/K04_fullsong_extend_from_K01.json` 캡션을 A1으로 교체
+- 원인·설정·시험·비용: **`보컬생성_비교시험계획.md`**
+
+---
+
 # K-MUSIC 생성 안정화 (kmusic_gen v0.2) — repaint 연장 개발
 
 ## v0.2 변경 요약 (2026-12-20, K01 생성 설정 반영)

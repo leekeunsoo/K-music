@@ -1,0 +1,27 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Verse 1 - restrained]\n바람도 나를 비켜 가고\n햇살도 나를 몰라보네\n수많은 사람 틈에 서서\n나 혼자만 비어 있네\n\n손을 뻗어 불러 봐도\n돌아오는 건 메아리뿐\n아무도 없는 이 길 위에\n그림자도 날 떠났네\n\n[Chorus - powerful belting]\n나 여기 있소 여기 있소\n들리시오? 들리시오\n목이 메도록 불러 봐도\n아무도 돌아보지 않네\n울어도 소리 없고\n아파도 티가 안 나\n이렇게 사라지는 게\n사람의 끝이던가\n",
+ "vocal_language": "ko",
+ "bpm": 76,
+ "keyscale": "A minor",
+ "timesignature": "4/4",
+ "duration": 77.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244,
+  518245
+ ],
+ "caption": "Korean trot ballad, single male solo vocalist only, one voice throughout, no backing vocals, no choir, no harmony vocals, no echo vocal doubling. Warm natural chest voice with open vowels, audible natural breaths between phrases, gentle natural vibrato on sustained notes, not overly wide, expressive trot ornaments, clear Korean diction with smooth legato syllable connection. Not nasal, not muffled. Dry close-miked lead vocal with short subtle plate reverb, no long echo. Vocal sits clearly above the band. No sustained synth drone, no high pitched ringing tone. Acoustic guitar, piano, soft strings, warm bass, light drums, trot rhythm. Keep original melody and structure.",
+ "_what": "대조군: 기존 캡션(K04 계열), K01 설정"
+}
