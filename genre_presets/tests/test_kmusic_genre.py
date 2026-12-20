@@ -72,6 +72,30 @@ class PresetTests(unittest.TestCase):
         self.assertEqual(r["cover_noise_strength"], 0.0)
         self.assertEqual(r["audio_cover_strength"], 0.6)
         self.assertEqual(r["duration"], 220.0)
+        self.assertFalse(r["thinking"])
+        self.assertEqual(r["inference_steps"], 32)
+
+    def test_k01_recipe_for_male_trot(self):
+        # 사용자 전달 K01 설정: 76 BPM / A minor / 4/4 / seed 518244 / XL SFT + LM 4B / steps 50 / CFG 4.5 / shift 1 / ODE
+        plan = kg.build_plan("trot_ballad_male", SAMPLE)
+        r = plan["runs"][0]
+        self.assertEqual((r["bpm"], r["keyscale"], r["timesignature"], r["seed"]), (76, "A minor", "4", 518244))
+        self.assertEqual((r["inference_steps"], r["guidance_scale"], r["shift"], r["infer_method"]), (50, 4.5, 1.0, "ode"))
+        self.assertTrue(r["thinking"])
+        self.assertFalse(r["use_cot_caption"])
+        self.assertEqual(plan["model"], "acestep-v15-xl-sft")
+        self.assertEqual(plan["lm_model"], "acestep-5Hz-lm-4B")
+
+    def test_all_presets_are_independent_candidates(self):
+        for pid in GENRES:
+            self.assertEqual(kg.load_preset(pid)["status"], "independent_candidate")
+
+    def test_blues_trot_user_direction(self):
+        cap = kg.build_caption(kg.load_preset("blues_trot"), "male").lower()
+        for w in ("shuffle", "deep round bass", "blues guitar", "saxophone", "solo vocalist", "no choir",
+                  "no high pitched ringing tone"):
+            self.assertIn(w, cap)
+        self.assertNotIn("organ", cap)
 
     def test_invalid_meta_rejected(self):
         with self.assertRaises(kg.PresetError):

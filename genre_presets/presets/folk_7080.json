@@ -1,11 +1,20 @@
 {
  "id": "folk_7080",
  "name_ko": "7080 통기타 포크",
- "allowed_genders": ["male", "female"],
+ "status": "independent_candidate",
+ "version": "cand-0.2",
+ "allowed_genders": [
+  "male",
+  "female"
+ ],
  "default_gender": "male",
  "bpm": 84,
  "keyscale": "G major",
- "keyscale_alternatives": ["C major", "D major", "E minor"],
+ "keyscale_alternatives": [
+  "C major",
+  "D major",
+  "E minor"
+ ],
  "timesignature": "4",
  "caption_parts": {
   "style": "1970s-80s Korean acoustic folk song, simple and sincere, warm nostalgic analog recording.",
@@ -28,12 +37,30 @@
  },
  "qc_targets": {
   "basis": "[추정] 포크 기준 음원 없음. 비브라토는 트롯보다 적게, 호흡은 더 들리게 잡음. 기준곡 측정 후 교체 필요.",
-  "drone_frac_of_voiced": [0.0, 0.01],
-  "vib_extent_cents": [10, 40],
-  "flat_note_frac": [0.25, 0.60],
-  "nasal_250_vs_1k_db": [-3.0, 4.0],
-  "breath_hf_peak_rel_db_med": [-8.0, 2.0],
-  "presence_vs_body_db": [-5.0, 2.0]
+  "drone_frac_of_voiced": [
+   0.0,
+   0.01
+  ],
+  "vib_extent_cents": [
+   10,
+   40
+  ],
+  "flat_note_frac": [
+   0.25,
+   0.6
+  ],
+  "nasal_250_vs_1k_db": [
+   -3.0,
+   4.0
+  ],
+  "breath_hf_peak_rel_db_med": [
+   -8.0,
+   2.0
+  ],
+  "presence_vs_body_db": [
+   -5.0,
+   2.0
+  ]
  },
  "evidence": {
   "bpm_keyscale": "[추정] 통기타 포크 일반 관행(개방현 G·C·D 코드 위주). 실측 근거 없음.",

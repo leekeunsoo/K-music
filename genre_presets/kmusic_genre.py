@@ -294,11 +294,12 @@ def build_plan(
         keyscale=keyscale,
         timesignature=timesig,
         duration=duration,
-        inference_steps=g["inference_steps"],
+        inference_steps=int(p["cover"].get("inference_steps", g["inference_steps"]) if task == "cover" else g["inference_steps"]),
         guidance_scale=g["guidance_scale"],
         shift=g["shift"],
         infer_method=g["infer_method"],
-        thinking=g["thinking"],
+        # cover는 ACE-Step이 LM을 건너뜀(DIRECT_CONDITIONING_TASKS) -> 명시적으로 끔
+        thinking=bool(g["thinking"]) and task != "cover",
         use_cot_caption=g["use_cot_caption"],
         use_cot_metas=g["use_cot_metas"],
         use_cot_language=g["use_cot_language"],
@@ -321,6 +322,10 @@ def build_plan(
         "name_ko": p["name_ko"],
         "gender": gender,
         "model": p["model"],
+        "status": p.get("status", ""),
+        "version": p.get("version", ""),
+        "lm_model": g.get("lm_model") if (g["thinking"] and task != "cover") else None,
+        "lm_backend": g.get("lm_backend", "vllm"),
         "token_check": token_report,
         "warnings": warnings,
         "evidence": p.get("evidence", {}),
@@ -367,6 +372,20 @@ def run_plan(plan: Dict[str, Any], out_dir: str, only_seeds: Optional[List[int]]
                                      device="auto", offload_to_cpu=False)
     if not ok:
         raise RuntimeError(f"모델 로딩 실패: {msg}")
+    llm = None
+    if plan.get("lm_model"):
+        # K01 합격 설정: XL SFT + LM 4B. LM이 오디오 코드를 만들고, 캡션·메타는 다시 쓰지 않음(use_cot_* False)
+        from acestep.llm_inference import LLMHandler  # type: ignore
+        from acestep.model_downloader import get_checkpoints_dir  # type: ignore
+        llm = LLMHandler()
+        ok = False
+        for backend in dict.fromkeys([plan.get("lm_backend") or "vllm", "pt"]):
+            msg, ok = llm.initialize(checkpoint_dir=str(get_checkpoints_dir()), lm_model_path=plan["lm_model"],
+                                     backend=backend, device="auto", offload_to_cpu=False, dtype=None)
+            if ok:
+                break
+        if not ok:
+            raise RuntimeError(f"LM 로딩 실패: {msg}")
     with open(os.path.join(out_dir, "plan.json"), "w", encoding="utf-8") as f:
         json.dump(plan, f, ensure_ascii=False, indent=1)
     log = []
@@ -379,7 +398,7 @@ def run_plan(plan: Dict[str, Any], out_dir: str, only_seeds: Optional[List[int]]
         params = GenerationParams(**r)
         cfg = GenerationConfig(batch_size=1, use_random_seed=False, seeds=[r["seed"]], audio_format="wav")
         t0 = time.time()
-        res = generate_music(dit, None, params=params, config=cfg, save_dir=sub)
+        res = generate_music(dit, llm, params=params, config=cfg, save_dir=sub)
         files = [a.get("path") for a in (res.audios or [])]
         for w in files:
             if w and w.endswith(".wav"):
@@ -426,7 +445,7 @@ def _cli(argv=None) -> int:
     if a.cmd == "list":
         for pid in list_presets():
             p = load_preset(pid)
-            print(f"{pid:20s} {p['name_ko']}  bpm={p['bpm']} key={p['keyscale']} 성별={'/'.join(p['allowed_genders'])}")
+            print(f"{pid:20s} {p['name_ko']} [{p.get('version','')}]  bpm={p['bpm']} key={p['keyscale']} 성별={'/'.join(p['allowed_genders'])}")
         return 0
     if a.cmd == "qc":
         with open(a.metrics_json, encoding="utf-8") as f:

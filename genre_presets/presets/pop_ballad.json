@@ -1,11 +1,20 @@
 {
  "id": "pop_ballad",
  "name_ko": "감성 팝 발라드",
- "allowed_genders": ["male", "female"],
+ "status": "independent_candidate",
+ "version": "cand-0.2",
+ "allowed_genders": [
+  "male",
+  "female"
+ ],
  "default_gender": "male",
  "bpm": 68,
  "keyscale": "Eb major",
- "keyscale_alternatives": ["D major", "F major", "C minor"],
+ "keyscale_alternatives": [
+  "D major",
+  "F major",
+  "C minor"
+ ],
  "timesignature": "4",
  "caption_parts": {
   "style": "Korean emotional pop ballad, piano-led, cinematic gradual build.",
@@ -28,12 +37,30 @@
  },
  "qc_targets": {
   "basis": "[추정] 팝 발라드 기준 음원 없음. 기준곡 측정 후 교체 필요.",
-  "drone_frac_of_voiced": [0.0, 0.01],
-  "vib_extent_cents": [20, 60],
-  "flat_note_frac": [0.15, 0.45],
-  "nasal_250_vs_1k_db": [-4.0, 3.0],
-  "breath_hf_peak_rel_db_med": [-10.0, 0.0],
-  "presence_vs_body_db": [-4.0, 4.0]
+  "drone_frac_of_voiced": [
+   0.0,
+   0.01
+  ],
+  "vib_extent_cents": [
+   20,
+   60
+  ],
+  "flat_note_frac": [
+   0.15,
+   0.45
+  ],
+  "nasal_250_vs_1k_db": [
+   -4.0,
+   3.0
+  ],
+  "breath_hf_peak_rel_db_med": [
+   -10.0,
+   0.0
+  ],
+  "presence_vs_body_db": [
+   -4.0,
+   4.0
+  ]
  },
  "evidence": {
   "bpm_keyscale": "[추정] 장르 일반 관행. 실측 근거 없음.",
