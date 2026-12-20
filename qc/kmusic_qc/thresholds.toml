@@ -1,0 +1,203 @@
+# K-MUSIC 자동 음질 검사기 기준값
+#
+# validated = true  : 기술적으로 확정됐거나 프로젝트 규칙으로 문서화된 기준. 넘으면 '불합격'.
+# validated = false : 아직 청취 결과로 검증하지 않은 잠정 기준. 넘어도 '사람 확인 필요'까지만.
+#
+# 잠정 기준은 K01(기준 음원)·K04(청취 불합격 판정) 두 곡의 실측값 사이에서 정했다.
+# 두 곡뿐이라 통계적 근거가 아니다. 청취 판정이 쌓이면 calibrate 명령으로 다시 정하고,
+# 충분히 맞는 것이 확인된 항목만 validated = true 로 바꾼다.
+# 기준 다시 정하기: python -m kmusic_qc calibrate --good 합격.json... --bad 불합격.json...
+
+[rules.clip_runs_max]
+value = 0
+direction = "max"
+validated = true
+unit = "개"
+source = "디지털 클리핑: 풀스케일 연속 3표본 이상은 기술적 결함"
+
+[rules.true_peak_hard_max]
+value = 0.0
+direction = "max"
+validated = true
+unit = "dBTP"
+source = "0 dBTP 초과는 변환·재생 시 클리핑 (ITU-R BS.1770)"
+
+[rules.true_peak_project_max]
+value = -1.0
+direction = "max"
+validated = false
+unit = "dBTP"
+source = "프로젝트 인계서 '피크 -1 dBFS 유지'. 기준음 K01(-0.7)도 넘으므로 확정 기준으로 쓰지 않음"
+
+[rules.integrated_lufs_max]
+value = -9.0
+direction = "max"
+validated = false
+unit = "LUFS"
+source = "잠정. 과도한 압축·증폭 의심선. K01 -13.7, K04 -13.5"
+
+[rules.integrated_lufs_min]
+value = -18.0
+direction = "min"
+validated = false
+unit = "LUFS"
+source = "잠정. 지나치게 작은 음량 의심선"
+
+[rules.lra_max]
+value = 15.0
+direction = "max"
+validated = false
+unit = "LU"
+source = "잠정. 큰·작은 구간 차이 과다 의심선"
+
+[rules.tonal_frame_fraction_max]
+value = 7.0
+direction = "max"
+validated = false
+unit = "% 시간"
+source = "잠정. K01 2.7% / K04 12.3% (이 도구 실측) 사이"
+
+[rules.tonal_top_occupancy_max]
+value = 3.0
+direction = "max"
+validated = false
+unit = "% 시간"
+source = "잠정. K01 1.9% / K04 3.8% 사이"
+
+[rules.masking_median_min]
+value = 11.5
+direction = "min"
+validated = false
+unit = "dB"
+source = "잠정. K01 +13.5dB / K04 +9.9dB 사이 (1~4kHz 보컬-반주 중앙값)"
+
+[rules.masking_frame_pct_max]
+value = 25.0
+direction = "max"
+validated = false
+unit = "% 프레임"
+source = "잠정. K01 17% / K04 37% 사이 (보컬 우위 3dB 미만 프레임)"
+
+[rules.reverb_tail_residual_max]
+value = -25.0
+direction = "max"
+validated = false
+unit = "dB"
+source = "잠정. K01 -28.4dB / K04 -22.4dB 사이 (프레이즈 끝 0.1~0.4초 잔류)"
+
+[rules.reverb_t60_max]
+value = 2.5
+direction = "max"
+validated = false
+unit = "초"
+source = "잠정. K01 1.6초 / K04 3.9초 사이 (보컬 추정 T60)"
+
+[rules.vocal_side_mid_max]
+value = -9.5
+direction = "max"
+validated = false
+unit = "dB"
+source = "잠정. K01 -11.6dB / K04 -10.2dB. 차이가 작아 여유를 둠"
+
+[rules.doubling_suspect_pct_max]
+value = 15.0
+direction = "max"
+validated = false
+unit = "% 창"
+source = "잠정. K01 5% / K04 31% 사이"
+
+[rules.melody_score_min]
+value = 0.6
+direction = "min"
+validated = false
+unit = "비율"
+source = "잠정. 자기 자신·조옮김+빠르기 변형 1.00 / K02 0.25 / K04 0.13"
+
+[rules.syllable_rate_max]
+value = 6.0
+direction = "max"
+validated = false
+unit = "음절/초"
+source = "잠정. K01 3.2 / K04 4.0 음절/초(상위 10%). 밀집 청취 판정 자료 없음"
+
+[rules.lyrics_ratio_min]
+value = 0.7
+direction = "min"
+validated = false
+unit = "배"
+source = "잠정. 검출 음절/가사 음절. 낮으면 누락 의심"
+
+[rules.lyrics_ratio_max]
+value = 1.4
+direction = "max"
+validated = false
+unit = "배"
+source = "잠정. 높으면 반복·추가 가창 의심"
+
+[rules.asr_lyric_recall_min]
+value = 60.0
+direction = "min"
+validated = false
+unit = "%"
+source = "잠정. 음성 인식 결과가 가사 음절을 맞힌 비율"
+
+# ---------- 측정 설정 (판정 기준 아님) ----------
+
+[clipping_loudness]
+clip_sample_level = 0.9999
+clip_min_run = 3
+
+[tonal_noise]
+n_fft = 8192
+hop = 2048
+f_lo = 2000.0
+f_hi = 8000.0
+neighborhood_hz = 250.0
+prominence_db = 18.0
+min_level_db = -70.0
+freq_tolerance_hz = 12.0
+min_duration_s = 1.0
+report_min_occupancy = 0.01
+max_tones_reported = 10
+
+[vocal_masking]
+band_hz = [1000.0, 4000.0]
+vocal_active_rel_db = -20.0
+masked_frame_db = 3.0
+window_s = 2.0
+segment_flag_db = 3.0
+detail_bands_hz = [[200.0, 500.0], [500.0, 1000.0], [1000.0, 2000.0], [2000.0, 4000.0], [4000.0, 8000.0]]
+
+[reverb]
+active_rel_db = -20.0
+min_phrase_s = 0.8
+tail_start_s = 0.1
+tail_end_s = 0.4
+decay_search_s = 1.5
+min_phrase_ends = 5
+
+[vocal_doubling]
+active_rel_db = -20.0
+loud_rel_db = -15.0
+band_hz = [150.0, 4000.0]
+harmonic_tol_cents = 40.0
+window_s = 1.0
+inharmonic_flag_db = -6.0
+side_mid_flag_db = -8.0
+unpitched_flag_pct = 40.0
+min_flags = 2
+
+[melody_similarity]
+segment_s = 8.0
+segment_hop_s = 4.0
+min_voiced_frac = 0.3
+
+[korean_lyrics]
+active_rel_db = -20.0
+phrase_gap_s = 0.35
+min_phrase_s = 0.6
+nucleus_prominence_db = 3.0
+min_syllable_gap_s = 0.1
+repeat_min_phrase_s = 1.5
+repeat_similarity = 0.92
+asr_line_match_min = 0.5

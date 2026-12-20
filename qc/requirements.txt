@@ -1,0 +1,6 @@
+# K-MUSIC 자동 음질 검사기 (CPU 전용). Python 3.11 이상 (tomllib 사용). 시험 환경: Python 3.13.
+numpy>=1.26        # 시험: 2.5.3
+scipy>=1.11        # 시험: 1.18.1
+librosa>=0.10      # 시험: 1.1.0
+soundfile>=0.12    # 시험: 0.14.0
+pyloudnorm>=0.1.1  # 시험: 0.2.0

@@ -1,0 +1,789 @@
+{
+  "tool": "kmusic_qc",
+  "version": "0.1.0",
+  "created": "2026-12-20T03:53:42+00:00",
+  "target": {
+    "path": "K02.mp3",
+    "sha256": "0ceb22567e8569f057448de94bff2a0247dbc8c65db386fa1851939c97b5d29f",
+    "duration_s": 77.0,
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "inputs": {
+    "vocals": "K02_(Vocals)_UVR-MDX-NET-Inst_HQ_3.wav",
+    "inst": "K02_(Instrumental)_UVR-MDX-NET-Inst_HQ_3.wav",
+    "reference": "K01.mp3",
+    "ref_vocals": "K01_(Vocals)_UVR-MDX-NET-Inst_HQ_3.wav",
+    "lyrics": null,
+    "asr_model": null
+  },
+  "overall": "REVIEW",
+  "overall_ko": "사람 확인 필요",
+  "checks": [
+    {
+      "name": "clipping_loudness",
+      "title": "클리핑 및 음량",
+      "status": "REVIEW",
+      "summary": "통합 -14.2 LUFS, 트루피크 -1.0 dBTP, 클리핑 구간 0개, 음량 범위 8.9 LU",
+      "metrics": {
+        "sample_peak_dbfs": -1.01,
+        "true_peak_dbtp": -0.97,
+        "clipped_runs": 0,
+        "integrated_lufs": -14.23,
+        "loudness_range_lu": 8.91,
+        "short_term_max_lufs": -10.18,
+        "duration_s": 77.0
+      },
+      "rules": [
+        {
+          "key": "clip_runs_max",
+          "measured": 0.0,
+          "threshold": 0.0,
+          "direction": "max",
+          "validated": true,
+          "violated": false,
+          "unit": "개",
+          "source": "디지털 클리핑: 풀스케일 연속 3표본 이상은 기술적 결함",
+          "outcome": "PASS"
+        },
+        {
+          "key": "true_peak_hard_max",
+          "measured": -0.972,
+          "threshold": 0.0,
+          "direction": "max",
+          "validated": true,
+          "violated": false,
+          "unit": "dBTP",
+          "source": "0 dBTP 초과는 변환·재생 시 클리핑 (ITU-R BS.1770)",
+          "outcome": "PASS"
+        },
+        {
+          "key": "true_peak_project_max",
+          "measured": -0.972,
+          "threshold": -1.0,
+          "direction": "max",
+          "validated": false,
+          "violated": true,
+          "unit": "dBTP",
+          "source": "프로젝트 인계서 '피크 -1 dBFS 유지'. 기준음 K01(-0.7)도 넘으므로 확정 기준으로 쓰지 않음",
+          "outcome": "REVIEW"
+        },
+        {
+          "key": "integrated_lufs_max",
+          "measured": -14.231,
+          "threshold": -9.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "LUFS",
+          "source": "잠정. 과도한 압축·증폭 의심선. K01 -13.7, K04 -13.5",
+          "outcome": "PASS"
+        },
+        {
+          "key": "integrated_lufs_min",
+          "measured": -14.231,
+          "threshold": -18.0,
+          "direction": "min",
+          "validated": false,
+          "violated": false,
+          "unit": "LUFS",
+          "source": "잠정. 지나치게 작은 음량 의심선",
+          "outcome": "PASS"
+        },
+        {
+          "key": "lra_max",
+          "measured": 8.909,
+          "threshold": 15.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "LU",
+          "source": "잠정. 큰·작은 구간 차이 과다 의심선",
+          "outcome": "PASS"
+        }
+      ],
+      "segments": [],
+      "notes": [
+        "트루피크는 4배 오버샘플링 근사치. MP3는 디코딩 후 값이라 WAV와 조금 다를 수 있음."
+      ],
+      "status_ko": "사람 확인 필요"
+    },
+    {
+      "name": "tonal_noise",
+      "title": "고정 고역 잡음",
+      "status": "PASS",
+      "summary": "고정 성분이 있는 시간 4.9%. 주요 주파수: 5560Hz(2.0%), 6440Hz(1.6%), 3300Hz(1.3%), 5120Hz(1.3%), 2638Hz(1.0%). 공통 기본음 약 222.0Hz(A3)",
+      "metrics": {
+        "frame_fraction_pct": 4.9,
+        "tones": [
+          {
+            "freq_hz": 5560.2,
+            "occupancy_pct": 2.0,
+            "median_prominence_db": 21.6
+          },
+          {
+            "freq_hz": 6439.7,
+            "occupancy_pct": 1.6,
+            "median_prominence_db": 26.4
+          },
+          {
+            "freq_hz": 3300.2,
+            "occupancy_pct": 1.3,
+            "median_prominence_db": 22.8
+          },
+          {
+            "freq_hz": 5119.5,
+            "occupancy_pct": 1.3,
+            "median_prominence_db": 24.2
+          },
+          {
+            "freq_hz": 2637.8,
+            "occupancy_pct": 1.0,
+            "median_prominence_db": 25.0
+          }
+        ],
+        "strong_times_s": [
+          11.9,
+          51.1
+        ],
+        "harmonic_base": {
+          "base_hz": 222.0,
+          "note": "A3",
+          "explained": 5,
+          "of": 5,
+          "multiples": [
+            12,
+            15,
+            23,
+            25,
+            29
+          ]
+        },
+        "top_tone_occupancy_pct": 2.0,
+        "stem_location": [
+          {
+            "freq_hz": 5560.2,
+            "vocal_occupancy_pct": 0.0,
+            "inst_occupancy_pct": 2.4,
+            "located": "반주 쪽"
+          },
+          {
+            "freq_hz": 6439.7,
+            "vocal_occupancy_pct": 0.0,
+            "inst_occupancy_pct": 2.0,
+            "located": "반주 쪽"
+          },
+          {
+            "freq_hz": 3300.2,
+            "vocal_occupancy_pct": 2.6,
+            "inst_occupancy_pct": 2.3,
+            "located": "양쪽(분리 누출 또는 섞인 성분)"
+          },
+          {
+            "freq_hz": 5119.5,
+            "vocal_occupancy_pct": 0.0,
+            "inst_occupancy_pct": 2.1,
+            "located": "반주 쪽"
+          },
+          {
+            "freq_hz": 2637.8,
+            "vocal_occupancy_pct": 2.8,
+            "inst_occupancy_pct": 1.7,
+            "located": "양쪽(분리 누출 또는 섞인 성분)"
+          }
+        ]
+      },
+      "rules": [
+        {
+          "key": "tonal_frame_fraction_max",
+          "measured": 4.943,
+          "threshold": 7.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "% 시간",
+          "source": "잠정. K01 2.7% / K04 12.3% (이 도구 실측) 사이",
+          "outcome": "PASS"
+        },
+        {
+          "key": "tonal_top_occupancy_max",
+          "measured": 2.0,
+          "threshold": 3.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "% 시간",
+          "source": "잠정. K01 1.9% / K04 3.8% 사이",
+          "outcome": "PASS"
+        }
+      ],
+      "segments": [
+        {
+          "start": 11.28,
+          "end": 13.37,
+          "reason": "고정 주파수 고역 성분 지속"
+        },
+        {
+          "start": 50.16,
+          "end": 52.01,
+          "reason": "고정 주파수 고역 성분 지속"
+        }
+      ],
+      "notes": [
+        "지속음 악기(패드·현·오르간)도 같은 모양이라 측정만으로 잡음이라고 단정할 수 없음. 의심 시점을 들어 보고 판정해야 함.",
+        "고정 성분들이 한 기본음의 정수배이면 조성의 으뜸음 배음(음악 성분)일 수도 있음."
+      ],
+      "status_ko": "합격"
+    },
+    {
+      "name": "vocal_masking",
+      "title": "보컬·반주 충돌",
+      "status": "PASS",
+      "summary": "노래 구간에서 1000.0~4000.0Hz 보컬이 반주보다 중앙값 +14.8dB 큼, 묻힘 프레임 16%",
+      "metrics": {
+        "band_hz": [
+          1000.0,
+          4000.0
+        ],
+        "median_vocal_minus_inst_db": 14.82,
+        "window_median_p10_db": 6.69,
+        "masked_frame_pct": 15.5,
+        "vocal_active_pct": 67.7,
+        "per_band_median_db": {
+          "200.0-500.0Hz": 6.9,
+          "500.0-1000.0Hz": 7.8,
+          "1000.0-2000.0Hz": 13.0,
+          "2000.0-4000.0Hz": 15.4,
+          "4000.0-8000.0Hz": 11.1
+        },
+        "worst_windows": [
+          {
+            "start": 64.0,
+            "end": 66.0,
+            "diff_db": 2.2
+          },
+          {
+            "start": 68.0,
+            "end": 70.0,
+            "diff_db": 3.2
+          },
+          {
+            "start": 58.0,
+            "end": 60.0,
+            "diff_db": 4.7
+          },
+          {
+            "start": 62.0,
+            "end": 64.0,
+            "diff_db": 7.2
+          },
+          {
+            "start": 36.0,
+            "end": 38.0,
+            "diff_db": 7.3
+          }
+        ]
+      },
+      "rules": [
+        {
+          "key": "masking_median_min",
+          "measured": 14.82,
+          "threshold": 11.5,
+          "direction": "min",
+          "validated": false,
+          "violated": false,
+          "unit": "dB",
+          "source": "잠정. K01 +13.5dB / K04 +9.9dB 사이 (1~4kHz 보컬-반주 중앙값)",
+          "outcome": "PASS"
+        },
+        {
+          "key": "masking_frame_pct_max",
+          "measured": 15.532,
+          "threshold": 25.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "% 프레임",
+          "source": "잠정. K01 17% / K04 37% 사이 (보컬 우위 3dB 미만 프레임)",
+          "outcome": "PASS"
+        }
+      ],
+      "segments": [
+        {
+          "start": 64.0,
+          "end": 66.0,
+          "reason": "1000.0~4000.0Hz 보컬 우위 3.0dB 미만"
+        }
+      ],
+      "notes": [
+        "분리 음원 기준 측정. 분리 누출이 있어 실제 믹스의 보컬 우위와 몇 dB 다를 수 있음."
+      ],
+      "status_ko": "합격"
+    },
+    {
+      "name": "reverb",
+      "title": "과도한 잔향",
+      "status": "REVIEW",
+      "summary": "프레이즈 끝 잔류 -25.65dB, 추정 T60 3.96초, 보컬 side/mid -13.3dB",
+      "metrics": {
+        "mix_side_mid_db": -9.18,
+        "vocal_side_mid_db": -13.3,
+        "phrase_ends_measured": 11,
+        "tail_residual_db": -25.65,
+        "t60_est_s": 3.96
+      },
+      "rules": [
+        {
+          "key": "reverb_tail_residual_max",
+          "measured": -25.655,
+          "threshold": -25.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "dB",
+          "source": "잠정. K01 -28.4dB / K04 -22.4dB 사이 (프레이즈 끝 0.1~0.4초 잔류)",
+          "outcome": "PASS"
+        },
+        {
+          "key": "reverb_t60_max",
+          "measured": 3.96,
+          "threshold": 2.5,
+          "direction": "max",
+          "validated": false,
+          "violated": true,
+          "unit": "초",
+          "source": "잠정. K01 1.6초 / K04 3.9초 사이 (보컬 추정 T60)",
+          "outcome": "REVIEW"
+        },
+        {
+          "key": "vocal_side_mid_max",
+          "measured": -13.301,
+          "threshold": -9.5,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "dB",
+          "source": "잠정. K01 -11.6dB / K04 -10.2dB. 차이가 작아 여유를 둠",
+          "outcome": "PASS"
+        }
+      ],
+      "segments": [
+        {
+          "start": 57.76,
+          "end": 58.16,
+          "reason": "프레이즈 끝 잔류 -24.1dB"
+        },
+        {
+          "start": 65.74,
+          "end": 66.14,
+          "reason": "프레이즈 끝 잔류 -20.9dB"
+        },
+        {
+          "start": 68.43,
+          "end": 68.83,
+          "reason": "프레이즈 끝 잔류 -21.8dB"
+        },
+        {
+          "start": 71.57,
+          "end": 71.97,
+          "reason": "프레이즈 끝 잔류 -20.5dB"
+        }
+      ],
+      "notes": [
+        "분리 보컬의 잔향에는 반주 누출도 섞여 있음. T60은 짧은 구간 기울기로 낸 추정치."
+      ],
+      "status_ko": "사람 확인 필요"
+    },
+    {
+      "name": "vocal_doubling",
+      "title": "중복 보컬 의심 구간",
+      "status": "REVIEW",
+      "summary": "보컬 구간 58개 창 중 9개(16%)가 중복 보컬 의심",
+      "metrics": {
+        "windows": 58,
+        "suspect_windows": 9,
+        "suspect_pct": 15.5,
+        "median_inharmonic_db": -1.61,
+        "median_side_mid_db": -14.69,
+        "median_unpitched_pct": 14.0
+      },
+      "rules": [
+        {
+          "key": "doubling_suspect_pct_max",
+          "measured": 15.517,
+          "threshold": 15.0,
+          "direction": "max",
+          "validated": false,
+          "violated": true,
+          "unit": "% 창",
+          "source": "잠정. K01 5% / K04 31% 사이",
+          "outcome": "REVIEW"
+        }
+      ],
+      "segments": [
+        {
+          "start": 19.0,
+          "end": 20.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 음높이 추적 실패"
+        },
+        {
+          "start": 25.0,
+          "end": 26.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 음높이 추적 실패"
+        },
+        {
+          "start": 38.0,
+          "end": 39.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 음높이 추적 실패"
+        },
+        {
+          "start": 47.0,
+          "end": 48.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 음높이 추적 실패"
+        },
+        {
+          "start": 55.0,
+          "end": 56.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 좌우 퍼짐"
+        },
+        {
+          "start": 57.0,
+          "end": 58.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 좌우 퍼짐"
+        },
+        {
+          "start": 64.0,
+          "end": 65.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 음높이 추적 실패"
+        },
+        {
+          "start": 71.0,
+          "end": 72.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 좌우 퍼짐"
+        },
+        {
+          "start": 73.0,
+          "end": 74.0,
+          "reason": "중복 보컬 의심: 배음 밖 에너지, 좌우 퍼짐"
+        }
+      ],
+      "notes": [
+        "측정 지표는 간접 신호임. 분리 누출된 반주, 숨소리, 자음도 지표를 올릴 수 있어 의심 구간은 반드시 들어서 확인해야 함."
+      ],
+      "status_ko": "사람 확인 필요"
+    },
+    {
+      "name": "melody_similarity",
+      "title": "기준 음원 대비 선율 유사도",
+      "status": "REVIEW",
+      "summary": "기준 보컬 8초 조각 18개의 선율 점수 중앙값 0.25 (1=같음, 0=우연 수준; 1반음 이내 76%, 대조 68%) (조옮김 +0반음 보정), 기준 이상 일치 조각 33%",
+      "metrics": {
+        "segments": 18,
+        "key_offset_semitones": 0,
+        "melody_score_median": 0.254,
+        "raw_within_1st_median": 0.762,
+        "null_within_1st_median": 0.683,
+        "melody_score_p25": 0.0,
+        "segments_matched_pct": 33.3,
+        "ref_pitch_p5_p95_midi": [
+          38.1,
+          65.7
+        ],
+        "target_pitch_p5_p95_midi": [
+          37.9,
+          71.0
+        ],
+        "per_segment": [
+          {
+            "ref_start": 0.0,
+            "ref_end": 8.0,
+            "target_start": 1.3,
+            "target_end": 6.6,
+            "raw": 0.938,
+            "null": 0.656,
+            "score": 0.818
+          },
+          {
+            "ref_start": 4.0,
+            "ref_end": 12.0,
+            "target_start": 4.0,
+            "target_end": 12.2,
+            "raw": 0.95,
+            "null": 0.769,
+            "score": 0.783
+          },
+          {
+            "ref_start": 8.0,
+            "ref_end": 16.0,
+            "target_start": 9.0,
+            "target_end": 14.6,
+            "raw": 0.897,
+            "null": 0.684,
+            "score": 0.675
+          },
+          {
+            "ref_start": 12.0,
+            "ref_end": 20.0,
+            "target_start": 10.2,
+            "target_end": 19.1,
+            "raw": 0.864,
+            "null": 0.783,
+            "score": 0.373
+          },
+          {
+            "ref_start": 16.0,
+            "ref_end": 24.0,
+            "target_start": 28.4,
+            "target_end": 34.0,
+            "raw": 0.821,
+            "null": 0.542,
+            "score": 0.61
+          },
+          {
+            "ref_start": 20.0,
+            "ref_end": 28.0,
+            "target_start": 54.2,
+            "target_end": 59.3,
+            "raw": 0.704,
+            "null": 0.771,
+            "score": 0.0
+          },
+          {
+            "ref_start": 24.0,
+            "ref_end": 32.0,
+            "target_start": 55.5,
+            "target_end": 59.8,
+            "raw": 0.731,
+            "null": 0.682,
+            "score": 0.154
+          },
+          {
+            "ref_start": 28.0,
+            "ref_end": 36.0,
+            "target_start": 28.0,
+            "target_end": 33.3,
+            "raw": 0.647,
+            "null": 0.652,
+            "score": 0.0
+          },
+          {
+            "ref_start": 32.0,
+            "ref_end": 40.0,
+            "target_start": 31.5,
+            "target_end": 39.2,
+            "raw": 0.795,
+            "null": 0.571,
+            "score": 0.521
+          },
+          {
+            "ref_start": 36.0,
+            "ref_end": 44.0,
+            "target_start": 35.2,
+            "target_end": 43.0,
+            "raw": 0.854,
+            "null": 0.462,
+            "score": 0.728
+          },
+          {
+            "ref_start": 40.0,
+            "ref_end": 48.0,
+            "target_start": 40.2,
+            "target_end": 46.1,
+            "raw": 0.774,
+            "null": 0.839,
+            "score": 0.0
+          },
+          {
+            "ref_start": 44.0,
+            "ref_end": 52.0,
+            "target_start": 37.8,
+            "target_end": 44.1,
+            "raw": 0.75,
+            "null": 0.613,
+            "score": 0.354
+          },
+          {
+            "ref_start": 48.0,
+            "ref_end": 56.0,
+            "target_start": 48.7,
+            "target_end": 53.6,
+            "raw": 0.703,
+            "null": 0.676,
+            "score": 0.083
+          },
+          {
+            "ref_start": 52.0,
+            "ref_end": 60.0,
+            "target_start": 51.1,
+            "target_end": 55.7,
+            "raw": 0.789,
+            "null": 0.0,
+            "score": 0.789
+          },
+          {
+            "ref_start": 56.0,
+            "ref_end": 64.0,
+            "target_start": 36.2,
+            "target_end": 40.7,
+            "raw": 0.667,
+            "null": 0.933,
+            "score": 0.0
+          },
+          {
+            "ref_start": 60.0,
+            "ref_end": 68.0,
+            "target_start": 38.4,
+            "target_end": 44.2,
+            "raw": 0.75,
+            "null": 0.839,
+            "score": 0.0
+          },
+          {
+            "ref_start": 64.0,
+            "ref_end": 72.0,
+            "target_start": 72.0,
+            "target_end": 76.4,
+            "raw": 0.688,
+            "null": 0.75,
+            "score": 0.0
+          },
+          {
+            "ref_start": 68.0,
+            "ref_end": 76.0,
+            "target_start": 42.3,
+            "target_end": 47.8,
+            "raw": 0.636,
+            "null": 0.762,
+            "score": 0.0
+          }
+        ]
+      },
+      "rules": [
+        {
+          "key": "melody_score_min",
+          "measured": 0.254,
+          "threshold": 0.6,
+          "direction": "min",
+          "validated": false,
+          "violated": true,
+          "unit": "비율",
+          "source": "잠정. 자기 자신·조옮김+빠르기 변형 1.00 / K02 0.25 / K04 0.13",
+          "outcome": "REVIEW"
+        }
+      ],
+      "segments": [
+        {
+          "start": 10.2,
+          "end": 19.1,
+          "reason": "기준 12.0~20.0초 선율과 일치 낮음 (점수 0.37)"
+        },
+        {
+          "start": 54.2,
+          "end": 59.3,
+          "reason": "기준 20.0~28.0초 선율과 일치 낮음 (점수 0.00)"
+        },
+        {
+          "start": 55.5,
+          "end": 59.8,
+          "reason": "기준 24.0~32.0초 선율과 일치 낮음 (점수 0.15)"
+        },
+        {
+          "start": 28.0,
+          "end": 33.3,
+          "reason": "기준 28.0~36.0초 선율과 일치 낮음 (점수 0.00)"
+        },
+        {
+          "start": 31.5,
+          "end": 39.2,
+          "reason": "기준 32.0~40.0초 선율과 일치 낮음 (점수 0.52)"
+        },
+        {
+          "start": 40.2,
+          "end": 46.1,
+          "reason": "기준 40.0~48.0초 선율과 일치 낮음 (점수 0.00)"
+        },
+        {
+          "start": 37.8,
+          "end": 44.1,
+          "reason": "기준 44.0~52.0초 선율과 일치 낮음 (점수 0.35)"
+        },
+        {
+          "start": 48.7,
+          "end": 53.6,
+          "reason": "기준 48.0~56.0초 선율과 일치 낮음 (점수 0.08)"
+        },
+        {
+          "start": 36.2,
+          "end": 40.7,
+          "reason": "기준 56.0~64.0초 선율과 일치 낮음 (점수 0.00)"
+        },
+        {
+          "start": 38.4,
+          "end": 44.2,
+          "reason": "기준 60.0~68.0초 선율과 일치 낮음 (점수 0.00)"
+        },
+        {
+          "start": 72.0,
+          "end": 76.4,
+          "reason": "기준 64.0~72.0초 선율과 일치 낮음 (점수 0.00)"
+        },
+        {
+          "start": 42.3,
+          "end": 47.8,
+          "reason": "기준 68.0~76.0초 선율과 일치 낮음 (점수 0.00)"
+        }
+      ],
+      "notes": [
+        "음높이 추적(pYIN)과 분리 품질에 따라 몇 %p 흔들림. 가사·리듬은 보지 않고 음높이 선만 비교."
+      ],
+      "status_ko": "사람 확인 필요"
+    },
+    {
+      "name": "korean_lyrics",
+      "title": "한국어 가사 누락·반복·음절 밀집",
+      "status": "REVIEW",
+      "summary": "프레이즈 10개, 검출 음절 약 133개, 초당 음절 중앙값 2.36 (상위 10% 3.47)",
+      "metrics": {
+        "phrases": 10,
+        "sung_time_s": 54.3,
+        "detected_syllables": 133,
+        "syllables_per_s_median": 2.36,
+        "syllables_per_s_p90": 3.47,
+        "dense_phrases": 0,
+        "consecutive_repeat_suspects": 0,
+        "asr": "음성 인식 모델을 지정하지 않음 (--asr-model)"
+      },
+      "rules": [
+        {
+          "key": "syllable_rate_max",
+          "measured": 3.474,
+          "threshold": 6.0,
+          "direction": "max",
+          "validated": false,
+          "violated": false,
+          "unit": "음절/초",
+          "source": "잠정. K01 3.2 / K04 4.0 음절/초(상위 10%). 밀집 청취 판정 자료 없음",
+          "outcome": "PASS"
+        }
+      ],
+      "segments": [],
+      "notes": [
+        "가사 파일이 없어 누락·반복은 소리 패턴으로만 추정함.",
+        "음성 인식 미실행 (음성 인식 모델을 지정하지 않음 (--asr-model)). 가사 내용 대조는 하지 않음.",
+        "음절 수는 소리 시작점 검출로 낸 추정치. 연음·긴 모음은 적게, 자음 파열은 많게 셀 수 있음."
+      ],
+      "status_ko": "사람 확인 필요"
+    }
+  ],
+  "timings_s": {
+    "clipping_loudness": 0.8,
+    "tonal_noise": 3.3,
+    "vocal_masking": 0.3,
+    "reverb": 0.1,
+    "vocal_doubling": 2.1,
+    "melody_similarity": 1.8,
+    "korean_lyrics": 0.1
+  },
+  "elapsed_s": 8.8,
+  "policy": "검증되지 않은 기준(validated=false)은 불합격 판정에 쓰지 않고 '사람 확인 필요'로만 표시함."
+}
