@@ -1,0 +1,28 @@
+{
+ "target": {
+  "label": "K01_30-77",
+  "start": 30.0,
+  "end": 77.0,
+  "sung_sec": 37.5,
+  "drone_frac_of_voiced": 0.0,
+  "vib_extent_cents_med": 38.2,
+  "flat_note_frac": 0.32,
+  "vib_period_cv_med": 0.205,
+  "vib_amp_cv_med": 0.575,
+  "vib_onset_ratio_med": 1.13,
+  "vib_notes": 5,
+  "sustained_ratio": 0.181,
+  "phrase_range_semitones_med": 10.9,
+  "voiced_run_ms_med": 340.0,
+  "phrases": 9,
+  "level_range_db_p90_p10": 5.5,
+  "brightness_per_db": 0.885,
+  "semitone_per_db": -0.309,
+  "windows": 30,
+  "nasal_250_vs_1k_db": 0.5,
+  "presence_1_4k_vs_150_600_db": -2.2,
+  "hf_flatness_5_10k": 0.315,
+  "breath_rel_db_med": -3.0,
+  "phrase_breaks_per_min": 10.2
+ }
+}

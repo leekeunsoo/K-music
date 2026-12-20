@@ -1,0 +1,42 @@
+{
+ "lines": 33,
+ "flagged": 4,
+ "details": [
+  {
+   "section": "Chorus",
+   "line_no": 1,
+   "text": "나 여기 있소 여기 있소",
+   "syllables": 9,
+   "issues": [
+    "괄호 제거(본문에 이어 붙임)"
+   ]
+  },
+  {
+   "section": "Chorus",
+   "line_no": 2,
+   "text": "들리시오? 들리시오",
+   "syllables": 8,
+   "issues": [
+    "괄호 제거(본문에 이어 붙임)"
+   ]
+  },
+  {
+   "section": "Final Chorus",
+   "line_no": 1,
+   "text": "나 여기 있소 여기 있소",
+   "syllables": 9,
+   "issues": [
+    "괄호 제거(본문에 이어 붙임)"
+   ]
+  },
+  {
+   "section": "Final Chorus",
+   "line_no": 2,
+   "text": "여기 있었소 여기 있었소",
+   "syllables": 10,
+   "issues": [
+    "괄호 제거(본문에 이어 붙임)"
+   ]
+  }
+ ]
+}

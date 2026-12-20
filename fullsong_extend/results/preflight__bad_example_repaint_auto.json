@@ -1,0 +1,30 @@
+{
+ "overall": "FAIL",
+ "checks": [
+  {
+   "item": "caption_tokens",
+   "status": "PASS",
+   "detail": "estimate 197/256"
+  },
+  {
+   "item": "lyrics_parentheses",
+   "status": "REVIEW",
+   "detail": "괄호 줄이 있음: 배경 코러스로 불릴 가능성 (lyrics_prep.py 권장)"
+  },
+  {
+   "item": "chunk_mask_mode",
+   "status": "FAIL",
+   "detail": "repaint인데 auto: 모델에 다시 그릴 구간이 전달되지 않음 (explicit로)"
+  },
+  {
+   "item": "enable_normalization",
+   "status": "FAIL",
+   "detail": "정규화가 켜져 있음: 파형 교체 뒤 전체 음량이 바뀌어 보존 구간 PCM 동일성이 깨짐 (inference.py 999행)"
+  },
+  {
+   "item": "src_format",
+   "status": "REVIEW",
+   "detail": "src가 MP3: 디코더마다 앞쪽 지연이 달라 PCM 비교가 어긋날 수 있음. 48kHz WAV로 변환해 넣을 것"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "M1_other_song": {
+  "junction": 70.751,
+  "pcm_identity": {
+   "status": "PASS",
+   "samples": 3393648,
+   "seconds": 70.701,
+   "exact_ratio": 1.0,
+   "within_1lsb_ratio": 1.0,
+   "max_diff_lsb": 0.0,
+   "gain_vs_src_db": 0.0,
+   "hint": null
+  },
+  "timbre": {
+   "status": "PASS",
+   "seam_distance": 35.95,
+   "baseline_median": 29.21,
+   "baseline_p90": 51.17,
+   "percentile_in_baseline": 0.71,
+   "source": "mix"
+  },
+  "beat": {
+   "status": "REVIEW",
+   "bpm_before": 76.56,
+   "bpm_after": 77.13,
+   "phase_shift_ms": -468.8,
+   "bar_pattern_similarity": 0.65
+  },
+  "level": {
+   "status": "REVIEW",
+   "change_db": -3.9,
+   "max_step_db": 2.9
+  },
+  "overall": "REVIEW",
+  "_what": "K01 70.701초까지 원본 + K04 80초 이후(다른 곡), float 저장"
+ },
+ "M2_normalized": {
+  "junction": 70.751,
+  "pcm_identity": {
+   "status": "FAIL",
+   "samples": 3393648,
+   "seconds": 70.701,
+   "exact_ratio": 0.00013,
+   "within_1lsb_ratio": 0.004966,
+   "max_diff_lsb": 1640.64,
+   "gain_vs_src_db": -0.5,
+   "hint": "전체 음량이 바뀜: enable_normalization=False로 다시"
+  },
+  "timbre": {
+   "status": "PASS",
+   "seam_distance": 35.95,
+   "baseline_median": 29.21,
+   "baseline_p90": 51.17,
+   "percentile_in_baseline": 0.71,
+   "source": "mix"
+  },
+  "beat": {
+   "status": "REVIEW",
+   "bpm_before": 76.56,
+   "bpm_after": 77.13,
+   "phase_shift_ms": -468.8,
+   "bar_pattern_similarity": 0.65
+  },
+  "level": {
+   "status": "REVIEW",
+   "change_db": -3.9,
+   "max_step_db": 2.9
+  },
+  "overall": "FAIL",
+  "_what": "M1에 -0.5dB 음량 변경(정규화 켜짐 모사)"
+ },
+ "M3_pcm16": {
+  "junction": 70.751,
+  "pcm_identity": {
+   "status": "PASS",
+   "samples": 3393648,
+   "seconds": 70.701,
+   "exact_ratio": 1.0,
+   "within_1lsb_ratio": 1.0,
+   "max_diff_lsb": 0.0,
+   "gain_vs_src_db": 0.0,
+   "hint": null
+  },
+  "timbre": {
+   "status": "PASS",
+   "seam_distance": 35.95,
+   "baseline_median": 29.21,
+   "baseline_p90": 51.17,
+   "percentile_in_baseline": 0.71,
+   "source": "mix"
+  },
+  "beat": {
+   "status": "REVIEW",
+   "bpm_before": 76.56,
+   "bpm_after": 77.13,
+   "phase_shift_ms": -468.8,
+   "bar_pattern_similarity": 0.65
+  },
+  "level": {
+   "status": "REVIEW",
+   "change_db": -3.9,
+   "max_step_db": 2.9
+  },
+  "overall": "REVIEW",
+  "_what": "M1을 16bit로 저장"
+ },
+ "M4_same_song": {
+  "junction": 70.751,
+  "pcm_identity": {
+   "status": "PASS",
+   "samples": 3393648,
+   "seconds": 70.701,
+   "exact_ratio": 1.0,
+   "within_1lsb_ratio": 1.0,
+   "max_diff_lsb": 0.0,
+   "gain_vs_src_db": 0.0,
+   "hint": null
+  },
+  "timbre": {
+   "status": "PASS",
+   "seam_distance": 38.99,
+   "baseline_median": 29.21,
+   "baseline_p90": 51.17,
+   "percentile_in_baseline": 0.79,
+   "source": "mix"
+  },
+  "beat": {
+   "status": "PASS",
+   "bpm_before": 76.56,
+   "bpm_after": 76.56,
+   "phase_shift_ms": 98.7,
+   "bar_pattern_similarity": 0.66
+  },
+  "level": {
+   "status": "PASS",
+   "change_db": -1.7,
+   "max_step_db": 3.0
+  },
+  "overall": "PASS",
+  "_what": "K01 70.751초 + K01 39.17초부터(정확히 10마디 앞) 이어 붙임 = 박·음색 이상 없는 이음"
+ },
+ "M5_beat_shift200": {
+  "junction": 70.751,
+  "pcm_identity": {
+   "status": "PASS",
+   "samples": 3393648,
+   "seconds": 70.701,
+   "exact_ratio": 1.0,
+   "within_1lsb_ratio": 1.0,
+   "max_diff_lsb": 0.0,
+   "gain_vs_src_db": 0.0,
+   "hint": null
+  },
+  "timbre": {
+   "status": "PASS",
+   "seam_distance": 37.79,
+   "baseline_median": 29.21,
+   "baseline_p90": 51.17,
+   "percentile_in_baseline": 0.77,
+   "source": "mix"
+  },
+  "beat": {
+   "status": "REVIEW",
+   "bpm_before": 76.56,
+   "bpm_after": 76.56,
+   "phase_shift_ms": 320.7,
+   "bar_pattern_similarity": 0.63
+  },
+  "level": {
+   "status": "REVIEW",
+   "change_db": -1.6,
+   "max_step_db": 153.6
+  },
+  "overall": "REVIEW",
+  "_what": "M4 이음 지점에 0.2초 무음 삽입(박 어긋남)"
+ },
+ "_note": "CPU 모의 시험. 실제 ACE-Step 출력 아님. src = K01을 ffmpeg로 48kHz 16bit WAV 변환한 파일"
+}

@@ -1,0 +1,81 @@
+{
+ "_note": "K-MUSIC 생성 설정 (보컬 리얼리티·완곡 안정화). ACE-Step 1.5 커밋 2e59c9d 코드 기준. GPU 미실행: 모든 값은 코드 근거 + 추정이며 청취 검증 전.",
+ "common": {
+  "model": "acestep-v15-xl-sft",
+  "inference_steps": 50,
+  "guidance_scale": 4.5,
+  "shift": 1.0,
+  "infer_method": "ode",
+  "vocal_language": "ko",
+  "normalization_db": -1.0,
+  "caption_token_budget": 256,
+  "_caption_budget_why": "conditioning_text.py에서 '# Instruction + # Caption + # Metas' 전체를 max_length=256 토큰으로 자름. Metas(bpm·조성·길이)가 맨 뒤라 캡션이 길면 메타가 먼저 잘림. 학습 코드(preprocess_text.py)도 256.",
+  "_steps_note": "K01 합격 설정이 50단계라 연장도 50으로 맞춤 (2026-12-20 전달값)"
+ },
+ "vocal_realism_caption_blocks": {
+  "_how": "캡션 = 장르 블록 1개 + 아래 블록들. 영어로 짧게. 전체 256토큰(메타 포함) 이내.",
+  "solo": "single solo lead vocalist, one voice only, no backing vocals, no choir, no doubled vocal",
+  "voice": "natural chest voice, open vowels, warm breathy texture, audible breaths between phrases",
+  "anti_reading_tone": "sung legato with sustained held notes, not spoken, not recited",
+  "anti_mechanical_vibrato": "subtle natural vibrato only on long notes, straight note onsets, no constant wobble",
+  "dynamics": "restrained soft verses, chorus opens into powerful belting with brighter tone",
+  "mix": "dry close-miked vocal, short plate reverb, vocal clearly above band, no sustained synth drone"
+ },
+ "section_tags": {
+  "_how": "가사 섹션 태그에 수식어 1개만 (문서 권고: 많이 쌓으면 가사로 불러버릴 위험). 괄호 () 줄은 배경 코러스로 해석되기 쉬워 lyrics_prep.py가 본문으로 이어 붙임.",
+  "Verse": "[Verse - restrained]",
+  "Verse 1": "[Verse 1 - restrained]",
+  "Verse 2": "[Verse 2 - restrained]",
+  "Pre-Chorus": "[Pre-Chorus - building energy]",
+  "Chorus": "[Chorus - powerful belting]",
+  "Final Chorus": "[Final Chorus - powerful belting]",
+  "Bridge": "[Bridge - melancholic]",
+  "Outro": "[Outro - whispered]"
+ },
+ "fullsong_from_accepted_short": {
+  "_what": "합격한 짧은 곡(예: K01 77초)을 그대로 앞부분으로 두고 나머지를 이어 그려 220초 완곡을 만든다. text2music으로 220초를 새로 뽑으면 선율·음색이 바뀌는 문제(원인은 보고서 2장)를 피하는 방법.",
+  "task_type": "repaint",
+  "src_audio": "<합격 짧은 곡을 ffmpeg로 48kHz 16bit WAV 변환한 파일. MP3를 직접 넣지 말 것(디코더마다 앞쪽 지연이 달라 PCM 비교 불가)>",
+  "repainting_start": "<find_junction.py --bpm 결과 best.bar_time, K01은 70.751>",
+  "repainting_end": 220.0,
+  "duration": 220.0,
+  "chunk_mask_mode": "explicit",
+  "_chunk_mask_why": "GenerationParams 기본값 'auto'는 마스크를 전부 2.0으로 채워 모델에 다시 그릴 구간을 알려주지 않음(conditioning_masks.py 74~76행). Gradio UI는 repaint일 때 explicit로 바꿈(generation_task_type.py). API·스크립트에서는 직접 지정해야 함.",
+  "repaint_mode": "conservative",
+  "_repaint_mode_why": "conservative = 매 단계 원곡 주입(injection 1.0), 경계 25프레임(1초) 잠재 교차, 0.05초 파형 교차. 이음 앞부분 원곡 보존 최대.",
+  "reference_audio": "<합격 곡 중 좋은 가창 구간만 잘라낸 파일, K01은 30~77초>",
+  "thinking": false,
+  "_thinking_why": "repaint는 DIRECT_CONDITIONING_TASKS라 LM을 건너뜀(inference.py 633행). thinking=true여도 무시됨.",
+  "lyrics": "<곡 전체 가사, lyrics_prep.py로 정리>",
+  "seeds": [
+   518244,
+   518245,
+   518246
+  ],
+  "_risk": "연장 구간 선율은 LM 계획 없이 DiT가 앞 문맥만 보고 만든다. 합격 레시피(thinking=true + 4B LM)보다 구성력이 약할 수 있음. 미검증.",
+  "enable_normalization": false,
+  "_normalization_why": "정규화는 repaint 파형 교체 뒤에 곡 전체 음량을 바꿈(inference.py 999행) → 보존 구간 PCM 동일성이 깨짐",
+  "audio_format": "wav32",
+  "_audio_format_why": "float WAV로 저장해야 원본 샘플과 비트 단위 비교 가능. 배포용 16bit/MP3는 검증 뒤 변환",
+  "inference_steps": 50
+ },
+ "cover_restyle": {
+  "_what": "이미 있는 완곡의 선율 골격은 두고 가창만 새로 만들기 (기존 cover시험 폴더와 같은 설정)",
+  "task_type": "cover",
+  "audio_cover_strength": [
+   0.5,
+   0.6,
+   0.7
+  ],
+  "cover_noise_strength": 0.0,
+  "chunk_mask_mode": "auto",
+  "thinking": false
+ },
+ "do_not": [
+  "같은 seed로 duration만 77→220으로 바꿔 text2music 재생성 (노이즈 모양·텍스트 조건·LM 코드가 모두 바뀜)",
+  "repaint에서 chunk_mask_mode를 기본값(auto)으로 두기",
+  "보컬 개선 목적 cover에서 cover_noise_strength > 0 또는 cover-nofsq (원곡 결함이 그대로 따라옴)",
+  "캡션에 한국어 장문 (토큰이 빨리 차서 메타가 잘림)",
+  "가사에 (여기 있소) 같은 괄호 줄"
+ ]
+}

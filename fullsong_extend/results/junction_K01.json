@@ -1,0 +1,47 @@
+{
+ "duration": 77.0,
+ "ending_starts_near": 74.62,
+ "search_window": [
+  32.0,
+  70.62
+ ],
+ "best": {
+  "time": 69.93,
+  "vocal_rel_db": -12.7
+ },
+ "min_gap_db": -10.0,
+ "candidates": [
+  {
+   "time": 69.93,
+   "vocal_rel_db": -12.7
+  },
+  {
+   "time": 68.83,
+   "vocal_rel_db": -7.4
+  },
+  {
+   "time": 67.48,
+   "vocal_rel_db": -4.1
+  },
+  {
+   "time": 66.88,
+   "vocal_rel_db": -7.4
+  },
+  {
+   "time": 65.74,
+   "vocal_rel_db": -2.9
+  },
+  {
+   "time": 65.31,
+   "vocal_rel_db": -2.2
+  },
+  {
+   "time": 64.35,
+   "vocal_rel_db": -3.4
+  },
+  {
+   "time": 63.48,
+   "vocal_rel_db": -12.0
+  }
+ ]
+}

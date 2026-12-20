@@ -1,0 +1,6 @@
+numpy
+scipy
+librosa
+praat-parselmouth
+# GPU 스크립트(run_fullsong_extend.py)만: ACE-Step 1.5 저장소 환경 + ffmpeg
+# preflight.py --tokenizer 사용 시: transformers

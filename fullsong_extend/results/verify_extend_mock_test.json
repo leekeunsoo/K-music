@@ -1,0 +1,33 @@
+{
+ "synth_extend": {
+  "prefix_seconds": 68.93,
+  "prefix_corr": 1.0,
+  "prefix_status": "PASS",
+  "align_lag_ms": 0.0,
+  "junction_level_change_db": -4.2,
+  "junction_max_step_db": 5.4,
+  "junction_status": "REVIEW",
+  "out_duration": 209.9
+ },
+ "synth_shift": {
+  "prefix_seconds": 68.9,
+  "prefix_corr": 0.9619,
+  "prefix_status": "REVIEW",
+  "align_lag_ms": 30.0,
+  "junction_level_change_db": -4.3,
+  "junction_max_step_db": 3.8,
+  "junction_status": "REVIEW",
+  "out_duration": 209.93
+ },
+ "synth_bad": {
+  "prefix_seconds": 68.93,
+  "prefix_corr": 0.0955,
+  "prefix_status": "FAIL",
+  "align_lag_ms": 0.0,
+  "junction_level_change_db": 2.9,
+  "junction_max_step_db": 2.4,
+  "junction_status": "PASS",
+  "out_duration": 220.0
+ },
+ "_what": "CPU 모의 시험: synth_extend=K01 앞 70.5초+K04 뒷부분(0.6초 교차), synth_shift=같은 것을 30ms 밀어 놓음, synth_bad=K04 전체(새로 생성된 다른 곡)"
+}

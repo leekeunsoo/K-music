@@ -1,0 +1,28 @@
+{
+ "target": {
+  "label": "K04_원본",
+  "start": 0.0,
+  "end": null,
+  "sung_sec": 122.8,
+  "drone_frac_of_voiced": 0.087,
+  "vib_extent_cents_med": 70.3,
+  "flat_note_frac": 0.165,
+  "vib_period_cv_med": 0.117,
+  "vib_amp_cv_med": 0.165,
+  "vib_onset_ratio_med": 1.03,
+  "vib_notes": 9,
+  "sustained_ratio": 0.208,
+  "phrase_range_semitones_med": 12.4,
+  "voiced_run_ms_med": 230.0,
+  "phrases": 80,
+  "level_range_db_p90_p10": 13.1,
+  "brightness_per_db": -0.247,
+  "semitone_per_db": 1.327,
+  "windows": 107,
+  "nasal_250_vs_1k_db": 6.1,
+  "presence_1_4k_vs_150_600_db": -2.3,
+  "hf_flatness_5_10k": 0.284,
+  "breath_rel_db_med": -14.3,
+  "phrase_breaks_per_min": 17.2
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "task_type": "cover",
+ "caption": "Korean trot ballad, single male solo vocalist only, one voice throughout, no backing vocals, no choir, no harmony vocals, no echo vocal doubling. Warm natural chest voice with open vowels, audible natural breaths between phrases, gentle natural vibrato on sustained notes, not overly wide, expressive trot ornaments, clear Korean diction with smooth legato syllable connection. Not nasal, not muffled. Dry close-miked lead vocal with short subtle plate reverb, no long echo. Vocal sits clearly above the band. No sustained synth drone, no high pitched ringing tone. Acoustic guitar, piano, soft strings, warm bass, light drums, trot rhythm. Keep original melody and structure.",
+ "lyrics": "[Verse 1]\n바람도 나를 비켜 가고\n햇살도 나를 몰라보네\n수많은 사람 틈에 서서\n나 혼자만 비어 있네\n\n손을 뻗어 불러 봐도\n돌아오는 건 메아리뿐\n아무도 없는 이 길 위에\n그림자도 날 떠났네\n\n[Chorus]\n나 여기 있소 여기 있소\n들리시오? 들리시오\n목이 메도록 불러 봐도\n아무도 돌아보지 않네\n울어도 소리 없고\n아파도 티가 안 나\n이렇게 사라지는 게\n사람의 끝이던가\n\n[Verse 2]\n빈 잔에 달을 띄워\n한 모금에 삼켜 보오\n차가운 건 술이 아니라\n이 밤인가 이 맘인가\n\n[Bridge]\n누구라도 좋으니\n내 이름 불러 주오\n나조차 잊어 가는\n내 이름을 불러 주오\n\n[Final Chorus]\n나 여기 있소 여기 있소\n여기 있었소 여기 있었소\n아무도 몰라줬어도\n분명 여기 있었소\n바람 되어 흩어지면\n그때는 알아주려나\n한 사람 여기 울다 갔다고\n기억이나 해 주오\n\n[Outro]\n나 여기... 있었소\n",
+ "duration": 220.0,
+ "audio_cover_strength": 0.6,
+ "cover_noise_strength": 0.0,
+ "src_audio": "riks-trot-K04-518244.wav",
+ "reference_audio": "ref_K01_30-77_mix.wav",
+ "vocal_language": "ko"
+}
