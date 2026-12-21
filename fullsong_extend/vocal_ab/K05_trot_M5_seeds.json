@@ -1,0 +1,28 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Intro - soft piano and strings]\n\n[Verse 1 - restrained, building]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - nylon guitar and strings]\n\n[Chorus - powerful, full band]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나",
+ "vocal_language": "ko",
+ "bpm": 80,
+ "keyscale": "E minor",
+ "timesignature": "4/4",
+ "duration": 95.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518245,
+  518246,
+  518247
+ ],
+ "caption": "Slow classic Korean trot ballad, 1980s style, deep and soulful. Single male lead singer, low bass-baritone, heavy dark mid-low chest voice with open throat and round mouth resonance, full chest tone, weighty and resonant, firm well-supported voice, clear crisp Korean diction, a short quiet natural inhale before each phrase, subtle natural grit on emotional peaks, expressive dynamics like a live recording, singing in a low register, calm and unhurried phrasing with lingering held endings and natural pauses between lines, clear kkeokki pitch turns and natural vibrato on long notes. Slow relaxed two-beat trot groove with space between the beats, deep warm electric bass guitar carrying the groove with a solid kick drum, strong low end, simple soft snare. Mellow warm arrangement: soft piano, nylon-string guitar, warm string section, gentle reverb tails. Bass-heavy, smooth, round, clean mix, vocal upfront. One voice throughout.",
+ "_what": "K05 트로트 v5: v3 설정 그대로, 새 시드 3개. v4(레퍼런스) \"음성겹침\" 불합격 후 사용자 선택 \"레퍼런스 없이 시드 3개\" (2026-12-21). 겹침·음절 길이 변화(nPVI)로 골라 1곡 전달."
+}
