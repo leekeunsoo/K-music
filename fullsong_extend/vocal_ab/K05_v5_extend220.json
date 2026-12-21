@@ -1,0 +1,27 @@
+{
+ "caption": "1980s Korean folk rock ballad, emotional and dramatic. Single male lead singer, tenor, strong natural chest voice with slight raspy edge on high notes, no falsetto. Restrained verses building to a powerful climactic chorus, expressive dynamics, breath pauses between lines, natural vibrato on held notes. Rich full band arrangement that grows each section: acoustic guitar and piano intro, bass guitar and drums join in the verse, chorus with lush string section, electric guitar fills answering the vocal, drum fills into the chorus. Warm analog mix, vocal upfront. One voice throughout, no backing vocals, no choir.",
+ "vocal_language": "ko",
+ "bpm": 72,
+ "keyscale": "C minor",
+ "timesignature": "4/4",
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "model": "acestep-v15-xl-sft",
+ "lyrics": "[Intro - acoustic guitar and piano]\n\n[Verse 1 - restrained, building]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - electric guitar]\n\n[Chorus - powerful, full band]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나\n\n[Verse 2 - restrained]\n젊은 날의 꿈 하나는\n어느 강에 흘려보냈나\n거울 속에 낯선 얼굴\n그게 바로 나였구나\n\n[Bridge - melancholic]\n한 번쯤은 돌아보오\n지나가는 그대여\n이름 없는 이 사람도\n뜨겁게 살았다오\n\n[Final Chorus - explosive, full band]\n나 여기 있소 이 자리에\n끝까지 서 있겠소\n아무도 몰라준대도\n후회는 없다 하오\n달이 지면 별을 보고\n꽃이 지면 봄을 믿고\n그렇게 살아갈 테니\n기억이나 해 주오\n\n[Outro - soft]\n나 여기 있었소\n",
+ "duration": 220.0,
+ "thinking": false,
+ "task_type": "repaint",
+ "src_audio": "/workspace/outputs/K05v5-20261220-2303/K05_v5/seed518244/a5ba11dd-2661-6a34-ac20-28c8a72a0f68.wav",
+ "repainting_start": 85.775,
+ "repainting_end": 220.0,
+ "chunk_mask_mode": "explicit",
+ "repaint_mode": "conservative",
+ "enable_normalization": false,
+ "require_pcm_identity": true,
+ "seeds": [
+  518244
+ ],
+ "_what": "K05 v5(합격) → 220초 repaint 연장. 이음점 85.775s 마디 경계(직전 0.5s 무성, 페이드 ~91s 전). 캡션·C minor·72 BPM 동일. 사용자 \"연장해봐\" 2026-12-21"
+}

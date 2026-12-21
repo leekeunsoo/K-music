@@ -1,0 +1,29 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Verse 1 - restrained]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Chorus - powerful belting]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나\n",
+ "vocal_language": "ko",
+ "bpm": 76,
+ "keyscale": "G minor",
+ "timesignature": "4/4",
+ "duration": 77.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244,
+  518245,
+  518246,
+  518247
+ ],
+ "caption": "Korean trot ballad, mature male baritone solo, deep rich full chest voice throughout, no falsetto, no head voice, no backing vocals, no choir. Verses quiet but full-voiced in low chest register, chorus powerful chest belting with brighter tone, natural audible breaths, expressive trot ornaments and pitch bends, natural phrase endings with gentle decay, subtle irregular vibrato only on held notes. Dry close-miked vocal. Acoustic guitar, piano, deep bass, light drums. No synth pad, no sustained drone, no high ringing tone.",
+ "_what": "K05 새 가사(Verse1+Chorus) × A3 설정(G minor·흉성 캡션), 사용자 승인 2026-12-20 \"좋아진행\""
+}

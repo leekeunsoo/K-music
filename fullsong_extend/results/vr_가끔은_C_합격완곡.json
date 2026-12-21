@@ -1,0 +1,28 @@
+{
+ "target": {
+  "label": "가끔은_C_합격완곡",
+  "start": 0.0,
+  "end": null,
+  "sung_sec": 155.5,
+  "drone_frac_of_voiced": 0.035,
+  "vib_extent_cents_med": 33.2,
+  "flat_note_frac": 0.157,
+  "vib_period_cv_med": 0.115,
+  "vib_amp_cv_med": 0.258,
+  "vib_onset_ratio_med": 0.81,
+  "vib_notes": 6,
+  "sustained_ratio": 0.323,
+  "phrase_range_semitones_med": 18.1,
+  "voiced_run_ms_med": 310.0,
+  "phrases": 51,
+  "level_range_db_p90_p10": 4.8,
+  "brightness_per_db": 0.364,
+  "semitone_per_db": 0.723,
+  "windows": 133,
+  "nasal_250_vs_1k_db": -9.1,
+  "presence_1_4k_vs_150_600_db": -3.4,
+  "hf_flatness_5_10k": 0.129,
+  "breath_rel_db_med": -9.6,
+  "phrase_breaks_per_min": 11.7
+ }
+}

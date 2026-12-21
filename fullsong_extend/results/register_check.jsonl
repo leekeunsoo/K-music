@@ -1,0 +1,4 @@
+{"label": "K01_30-77", "frames": 2515, "f0_median_hz": 259.7, "f0_p95_hz": 343.8, "high_note_ratio_E4": 0.093, "h1h2_db_median": -3.2, "h1h2_db_high_notes": -2.7, "h1h2_db_low_notes": -3.4}
+{"label": "K04_원본", "frames": 10594, "f0_median_hz": 294.3, "f0_p95_hz": 442.1, "high_note_ratio_E4": 0.337, "h1h2_db_median": 4.5, "h1h2_db_high_notes": -3.0, "h1h2_db_low_notes": 7.2}
+{"label": "K04-C-R1", "frames": 10368, "f0_median_hz": 294.6, "f0_p95_hz": 442.3, "high_note_ratio_E4": 0.347, "h1h2_db_median": 4.6, "h1h2_db_high_notes": -3.3, "h1h2_db_low_notes": 7.0}
+{"label": "가끔은C_여성_참고", "frames": 11489, "f0_median_hz": 312.9, "f0_p95_hz": 553.3, "high_note_ratio_E4": 0.458, "h1h2_db_median": 2.7, "h1h2_db_high_notes": 2.4, "h1h2_db_low_notes": 2.8}

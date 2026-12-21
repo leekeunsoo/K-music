@@ -1,0 +1,25 @@
+{
+ "overall": "PASS",
+ "checks": [
+  {
+   "item": "caption_tokens",
+   "status": "PASS",
+   "detail": "estimate 193/256"
+  },
+  {
+   "item": "lyrics_parentheses",
+   "status": "PASS",
+   "detail": "괄호 없음"
+  },
+  {
+   "item": "chunk_mask_mode",
+   "status": "PASS",
+   "detail": "explicit"
+  },
+  {
+   "item": "enable_normalization",
+   "status": "PASS",
+   "detail": "꺼짐"
+  }
+ ]
+}

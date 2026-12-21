@@ -1,0 +1,16 @@
+[
+ {
+  "file": "riks-trot-K01-518244.mp3",
+  "before_lufs": -13.78,
+  "after_lufs": -15.99,
+  "after_true_peak": -2.96,
+  "out": "riks-trot-K01-518244_청취용.wav/.mp3"
+ },
+ {
+  "file": "riks-trot-K02-518244.mp3",
+  "before_lufs": -14.14,
+  "after_lufs": -16.0,
+  "after_true_peak": -2.83,
+  "out": "riks-trot-K02-518244_청취용.wav/.mp3"
+ }
+]

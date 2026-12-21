@@ -1,0 +1,26 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Intro - soft piano and strings]\n\n[Verse 1 - restrained, building]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - nylon guitar and strings]\n\n[Chorus - powerful, full band]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나",
+ "vocal_language": "ko",
+ "bpm": 80,
+ "keyscale": "E minor",
+ "timesignature": "4/4",
+ "duration": 95.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244
+ ],
+ "caption": "Slow classic Korean trot ballad, 1980s style, deep and soulful. Single male lead singer, low bass-baritone, heavy dark mid-low chest voice with open throat and round mouth resonance, full chest tone, weighty and resonant, firm well-supported voice, clear crisp Korean diction, a short quiet natural inhale before each phrase, subtle natural grit on emotional peaks, expressive dynamics like a live recording, singing in a low register, calm and unhurried phrasing with lingering held endings and natural pauses between lines, clear kkeokki pitch turns and natural vibrato on long notes. Slow relaxed two-beat trot groove with space between the beats, deep warm electric bass guitar carrying the groove with a solid kick drum, strong low end, simple soft snare. Mellow warm arrangement: soft piano, nylon-string guitar, warm string section, gentle reverb tails. Bass-heavy, smooth, round, clean mix, vocal upfront. One voice throughout.",
+ "_what": "K05 트로트 v3: 사용자 \"콧소리 빼야된다 반주는 뭔가 쓸리는듯한 잡음빼고 베이스를 강화\" (2026-12-21) 반영. 브러시 드럼 제거(쓸리는 소리 원인 추정), 베이스 기타·킥 강화, 목소리는 열린 목·흉성 공명 지시. 나머지 v2와 동일. 추가 요청 \"리얼함을 더해 호흡과 발성도 좀손봐라\": 단단한 지지 발성, 또렷한 발음, 소절 앞 짧고 조용한 들숨(숨찬 소리 회피), 감정 정점 약한 거친 결, 라이브 같은 강약, 꺾기·비브라토 복원."
+}

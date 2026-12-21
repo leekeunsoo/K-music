@@ -1,0 +1,26 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Intro - soft piano and strings]\n\n[Verse 1 - restrained, building]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - nylon guitar and strings]\n\n[Chorus - powerful, full band]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나",
+ "vocal_language": "ko",
+ "bpm": 80,
+ "keyscale": "E minor",
+ "timesignature": "4/4",
+ "duration": 95.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244
+ ],
+ "caption": "Slow classic Korean trot ballad, 1980s style, deep and soulful. Single male lead singer, low bass-baritone, heavy dark mid-low chest voice, weighty and resonant, singing in a low register, calm and unhurried phrasing with lingering held endings and natural pauses between lines, gentle kkeokki pitch turns and slow wide vibrato on long notes. Slow relaxed two-beat trot groove with space between the beats, soft bass and brushed drums. Mellow warm arrangement: soft piano, nylon-string guitar, warm string section, gentle reverb tails. Dark, smooth, round, mellow mix, vocal upfront. One voice throughout.",
+ "_what": "K05 트로트 v2: 사용자 \"좀더 묵직한 목소리 사운드는 쟁쟁된다 중저음과 여운이 있는 리듬으로\" (2026-12-21) 반영. v1 측정: 보컬 중앙 D4(v5보다 높음), 쉼 0.02. 80 BPM 느린 2박, 저음 바리톤, E minor, 일렉 대신 나일론 기타·피아노·현악, 어두운 믹스, 여운."
+}

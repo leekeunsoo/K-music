@@ -1,0 +1,29 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Intro - acoustic guitar]\n\n[Verse 1 - low energy]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n\n불 켜진 창 하나 없이\n세상은 나를 모르네\n\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - harmonica]\n\n[Chorus - warm]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n\n그렇게 걸어온 길을\n누가 알아주려나\n",
+ "vocal_language": "ko",
+ "bpm": 80,
+ "keyscale": "G major",
+ "timesignature": "4/4",
+ "duration": 95.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244,
+  518245,
+  518246,
+  518247
+ ],
+ "caption": "1970s-80s Korean acoustic folk song, warm nostalgic analog recording. Single male folk singer, soft warm natural voice, plain unpolished tone, natural chest voice, no falsetto. Unhurried storytelling phrasing with short pauses and guitar fills between lines, audible breath intake before each phrase, intimate and human, slightly imperfect, minimal vibrato, clear Korean diction, chorus fuller and warmer without shouting. Fingerpicked steel-string acoustic guitar leading, harmonica fills, soft bass, sparse light percussion. Dry close-miked vocal, vintage tape warmth, no long echo. One voice throughout, no backing vocals, no choir, no harmony vocals, no vocal doubling.",
+ "_what": "K05 7080 포크 v2: 사용자 평가 \"쉼표 부족·리얼함 살짝 부족\" 반영 — 2줄마다 빈 줄, 전주·간주 태그, 80 BPM, 95초, 숨·쉼 캡션"
+}

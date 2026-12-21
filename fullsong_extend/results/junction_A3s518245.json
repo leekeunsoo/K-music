@@ -1,0 +1,50 @@
+{
+ "duration": 77.0,
+ "bpm_est": 76.0,
+ "bar_sec": 3.158,
+ "fade_starts_near": 75.26,
+ "best": {
+  "bar_time": 73.259,
+  "unvoiced_before": 1.0,
+  "vocal_rel_db": -12.6,
+  "score": 14.19
+ },
+ "last_bars": [
+  {
+   "bar_time": 57.469,
+   "unvoiced_before": 0.0,
+   "vocal_rel_db": -1.4,
+   "score": 0.48
+  },
+  {
+   "bar_time": 60.651,
+   "unvoiced_before": 0.0,
+   "vocal_rel_db": 0.6,
+   "score": -0.21
+  },
+  {
+   "bar_time": 63.808,
+   "unvoiced_before": 0.3,
+   "vocal_rel_db": -3.4,
+   "score": 4.12
+  },
+  {
+   "bar_time": 66.943,
+   "unvoiced_before": 0.1,
+   "vocal_rel_db": -1.9,
+   "score": 1.64
+  },
+  {
+   "bar_time": 70.101,
+   "unvoiced_before": 0.7,
+   "vocal_rel_db": -6.0,
+   "score": 8.99
+  },
+  {
+   "bar_time": 73.259,
+   "unvoiced_before": 1.0,
+   "vocal_rel_db": -12.6,
+   "score": 14.19
+  }
+ ]
+}
