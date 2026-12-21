@@ -1,0 +1,26 @@
+{
+ "model": "acestep-v15-xl-sft",
+ "task_type": "text2music",
+ "thinking": true,
+ "lm_model": "acestep-5Hz-lm-4B",
+ "lm_temperature": 0.7,
+ "lm_cfg_scale": 2.5,
+ "lm_top_p": 0.9,
+ "lyrics": "[Intro - piano and electric guitar trot lick]\n\n[Verse 1 - restrained, building]\n낡은 구두 끈을 매고\n새벽 골목 나서 보면\n불 켜진 창 하나 없이\n세상은 나를 모르네\n주머니 속 동전 몇 개\n손끝으로 세어 보다\n멈춰 선 정류장 앞에\n한숨만 길게 남기네\n\n[Interlude - electric guitar trot lick]\n\n[Chorus - powerful, full band]\n나 여기 있소 이 자리에\n한평생을 서 있었소\n눈길 한 번 주지 않아도\n묵묵히 살아왔소\n바람 불면 바람 맞고\n비가 오면 비를 맞고\n그렇게 걸어온 길을\n누가 알아주려나",
+ "vocal_language": "ko",
+ "bpm": 112,
+ "keyscale": "C minor",
+ "timesignature": "4/4",
+ "duration": 95.0,
+ "inference_steps": 50,
+ "guidance_scale": 4.5,
+ "shift": 1.0,
+ "infer_method": "ode",
+ "enable_normalization": true,
+ "normalization_db": -1.0,
+ "seeds": [
+  518244
+ ],
+ "caption": "Classic Korean trot, 1980s style, emotional and heartfelt. Single male lead singer, tenor, strong natural chest voice, clear and full, with traditional trot vocal ornaments: kkeokki pitch turns at the ends of phrases and controlled wide vibrato on held notes. Steady two-beat trot rhythm: bass on beats one and three, snare on two and four, bouncy kung-jjak groove throughout. Full band arrangement that grows each section: piano and acoustic guitar intro, electric guitar trot licks answering the vocal, lush string section in the chorus, drum fills into the chorus. Warm, clean, polished mix, vocal upfront. One voice throughout.",
+ "_what": "K05 v5 합격곡을 트로트로 (사용자 \"합격인데 노래리듬자체는 맘에안든다\" / \"트롯트로 해바\" 2026-12-21). 남성 테너 흉성, 쿵짝 2박 리듬, 꺾기. 블루스트로트 불합격 사유(숨찬 목소리·반주 분위기) 회피: 여성·숨소리·오르간·색소폰 지시 없음. 1곡."
+}
