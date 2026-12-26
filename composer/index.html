@@ -111,8 +111,12 @@ code{user-select:all;background:var(--bg);padding:2px 6px}
     <button class="main" id="make">새 노래 만들기</button>
     <button id="pick">내 곡의 멜로디로 다시 부르기</button>
   </div>
-  <p class="note" id="mkNote">한 번에 2곡이 나와요. 만들기 전에 크레딧을 한 번 더 확인해요.</p>
+  <p class="note" id="mkNote">3~4분 완곡으로 한 번에 2곡이 나와요. 만들기 전에 크레딧을 한 번 더 확인해요.</p>
   <div id="library" hidden></div>
+  <div class="box" id="short" style="background:var(--bg)" hidden>
+    <h3>지금 가사로는 짧은 노래가 돼요</h3><p id="shText"></p>
+    <div class="row"><button class="main" id="shYes">완곡 가사로 늘리기</button><button id="shNo">짧게 만들기</button><button id="shStop">취소</button></div>
+  </div>
   <div class="box" id="confirm" style="background:var(--bg)" hidden>
     <h3 id="cfTitle"></h3><p id="cfText"></p>
     <div class="row"><button class="main" id="cfYes">만들기</button><button id="cfNo">취소</button></div>
@@ -184,14 +188,20 @@ window.claude?.hot?.snapshot?.(()=>draft());
 /* ---- 가사 길이와 주의할 곳 ---- */
 const sections=t=>{const o=[];for(const r of t.split('\n')){const l=r.trim(),m=l.match(/^\[(.+)\]$/);if(m)o.push([m[1],[]]);else if(l){if(!o.length)o.push(['',[]]);o.at(-1)[1].push(l)}}return o};
 const syl=l=>(l.match(/[가-힣]/g)||[]).length;
+/* 노래 길이는 거의 가사 길이로 정해진다. 다섯 줄 가사는 1분 남짓, 스물여섯 줄 가사는 3분 50초가 나왔다 */
+const FULL=170;
+function seconds(){const s=sections($('lyrics').value);if(!s.some(x=>x[1].length))return 0;
+ const bars=s.reduce((a,[,L],i)=>a+(L.length?L.length*2:i?8:4),2)+(s[0][1].length?4:0);return Math.round(bars*240/(+$('bpm').value||80))}
+/* 3분 30초쯤 되는 줄 수. 간주와 앞뒤 연주 22마디를 뺀다 */
+const goal=()=>Math.min(48,Math.max(18,Math.round((210*(+$('bpm').value||80)/240-22)/2)));
 function check(){
- const s=sections($('lyrics').value),lines=s.flatMap(x=>x[1]),bar=240/(+$('bpm').value||80),out=[];
+ const s=sections($('lyrics').value),lines=s.flatMap(x=>x[1]),out=[];
  $('checks').replaceChildren();
  if(!lines.length){$('len').textContent='가사를 넣으면 길이를 계산해요';return}
- const bars=s.reduce((a,[,L],i)=>a+(L.length?L.length*2:i?8:4),2)+(s[0][1].length?4:0),t=Math.round(bars*bar);
+ const t=seconds();
  $('len').textContent=`예상 길이 약 ${Math.floor(t/60)}분 ${t%60}초`;
  if(t>300)out.push('5분이 넘을 것 같아요. 가사를 줄이거나 빠르기를 올려 보세요.');
- if(t<100)out.push('완곡으로는 짧아요. 2절이나 마지막 후렴을 더해 보세요.');
+ if(t<FULL)out.push('3~4분 완곡이 되기에는 가사가 짧아요. “새 노래 만들기”를 누르면 늘려 드려요.');
  if(!s.some(x=>/chorus|후렴/i.test(x[0])))out.push('[Chorus] 표시가 없어요. 후렴 앞줄에 넣어 주세요.');
  if(lines.some(l=>/[()（）]/.test(l)))out.push('괄호 안의 말은 합창으로 불릴 수 있어요. 괄호를 빼는 편이 좋아요.');
  const long=lines.filter(l=>syl(l)>14);if(long.length)out.push(`한 줄이 길어 급하게 불릴 수 있어요: “${long[0]}”`);
@@ -204,22 +214,24 @@ let sample=null,prev=null,mcp=null;
 const RULES=`한국어 대중가요 작사가로서 노래 가사를 쓴다.
 규칙:
 - 구성: [Verse 1], [Pre-Chorus](선택), [Chorus], [Instrumental Break], [Verse 2], [Chorus], [Bridge], [Final Chorus], [Outro]. 구간 표시는 영어 대괄호로 한 줄에 쓴다. [Instrumental Break]에는 가사를 넣지 않는다.
-- 절과 후렴은 4줄. 한 줄은 5~12음절, 같은 구간의 줄 길이를 비슷하게 맞춘다. 가사 줄은 모두 24~34줄.
+- 절과 후렴은 4줄. 한 줄은 5~12음절, 같은 구간의 줄 길이를 비슷하게 맞춘다. 가사 줄 수는 아래 “줄 수”를 지킨다. 3~4분 완곡이 되는 길이다.
 - 후렴 첫 줄은 제목과 이어지는, 한 번 들으면 따라 부를 말로 쓴다. 후렴은 되풀이한다.
 - 한 사람이 부르는 노래다. 괄호, 메아리, 주고받는 말, 추임새를 쓰지 않는다.
 - 부르기 쉬운 말, 받침이 몰리지 않는 말, 구체적인 장면을 쓴다. 흔한 문구와 설명조를 피한다. 기존 노래의 가사를 베끼지 않는다.
 - 구간 사이에만 빈 줄을 하나 둔다.`;
-const LYERR={rate_limited:'지금은 요청이 많아요. 잠시 뒤 다시 눌러 주세요.',not_granted:'Claude 사용이 허용되지 않아 가사를 쓸 수 없어요. 직접 쓴 가사는 그대로 노래로 만들 수 있어요.'};
-async function askLyrics(b,task,data){
+const LYERR={rate_limited:'지금은 요청이 많아요. 잠시 뒤 다시 눌러 주세요.',changed:'적어 주신 줄이 바뀌어서 쓰지 않았어요. 다시 눌러 주세요.',not_granted:'Claude 사용이 허용되지 않아 가사를 쓸 수 없어요. 직접 쓴 가사는 그대로 노래로 만들 수 있어요.'};
+async function askLyrics(b,task,data,keep){
  $('lyErr').textContent='';
  if(!sample){$('lyErr').textContent='이 화면에서는 가사 쓰기를 쓸 수 없어요. claude.ai에 로그인해 열어 주세요.';$('lyErr').scrollIntoView({block:'center'});return}
  const t=b.textContent;b.disabled=true;b.textContent='쓰고 있어요…';
  try{
-  const r=await sample.json(`${RULES}\n\n할 일: ${task}\n장르: ${GENRES[get('genre')].n}, ${$('bpm').value} BPM, ${VOICES[get('voice')].n} 독창\n\n자료(JSON): ${JSON.stringify(data)}\n\nJSON만 답한다: {"title":"제목","lyrics":"구간 표시와 줄바꿈이 들어간 가사 전체"}`);
+  const r=await sample.json(`${RULES}\n\n할 일: ${task}\n장르: ${GENRES[get('genre')].n}, ${$('bpm').value} BPM, ${VOICES[get('voice')].n} 독창\n줄 수: 구간 표시를 빼고 ${goal()-2}~${goal()+4}줄\n\n자료(JSON): ${JSON.stringify(data)}\n\nJSON만 답한다: {"title":"제목","lyrics":"구간 표시와 줄바꿈이 들어간 가사 전체"}`);
   if(typeof r?.lyrics!=='string'||!r.lyrics.trim())throw{code:'empty'};
+  if(keep){const has=new Set(r.lyrics.split('\n').map(l=>l.trim()));if(!keep.every(l=>has.has(l)))throw{code:'changed'};r.title=$('title').value||r.title}
   prev={title:$('title').value,lyrics:$('lyrics').value};$('undo').hidden=!prev.lyrics;
   $('title').value=String(r.title||'').slice(0,100);$('lyrics').value=r.lyrics.slice(0,5000);
   saveDraft();check();$('title').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  b.disabled=false;b.textContent=t;return true;
  }catch(e){$('lyErr').textContent=LYERR[e?.code]||'가사를 받지 못했어요. 다시 눌러 주세요.';$('lyErr').scrollIntoView({block:'center'})}
  b.disabled=false;b.textContent=t;
 }
@@ -269,23 +281,36 @@ const drop=s=>{songs=songs.filter(x=>x!==s);render();db?db.doc('songs/'+s.id).de
 /* ---- 만들기 ---- */
 let pending=null;
 const inputs=()=>({title:$('title').value.trim()||'제목 없음',lyrics:$('lyrics').value.trim(),style:$('style').value.trim(),negative_style:$('neg').value.trim(),vocal_gender:VOICES[get('voice')].g});
-async function ask(kind,src,plain){
- $('mkErr').textContent='';$('confirm').hidden=true;
+let short=null;
+async function ask(kind,src,plain,ok){
+ $('mkErr').textContent='';$('confirm').hidden=$('short').hidden=true;pending=null;
  if(!sections($('lyrics').value).some(x=>x[1].length)){$('mkErr').textContent='가사가 있어야 노래를 만들 수 있어요.';return}
+ const t=seconds();
+ if(t<FULL&&ok!=='short'&&ok!=='grown'){short={kind,src,plain};
+  $('shText').textContent=`약 ${mmss(t)}로 예상돼요. 적어 주신 줄은 한 글자도 바꾸지 않고, 2절과 후렴을 더해 3~4분 가사로 늘려 드릴까요?`;
+  $('short').hidden=false;$('short').scrollIntoView({block:'center'});$('shYes').focus();return}
  $('busy').textContent='Suno 크레딧을 확인하고 있어요.';
  try{await usage()}catch(e){$('busy').textContent='';$('mkErr').textContent=say(e);if(['server_not_connected','needs_reauth'].includes(e?.code))$('guide').open=true;return}
- $('busy').textContent='';pending={kind,src,plain};
+ $('busy').textContent='';pending={kind,src,plain,short:ok==='short'};
  $('cfTitle').textContent=`「${inputs().title}」 ${src?`${src.title||'고른 곡'}의 멜로디로 다시 부르기`:'새로 만들기'}`;
- $('cfText').textContent=`${VOICES[get('voice')].n}, ${GENRES[get('genre')].n}, ${model?'Suno '+model:'Suno 기본'} 모델. 두 곡이 나오고 Suno 크레딧을 써요. 한 번에 10크레딧쯤이고, 요금제나 모델에 따라 달라요.${credits!=null?` 지금 남은 크레딧은 ${credits}이에요.`:''}`;
- $('confirm').hidden=false;$('confirm').scrollIntoView({block:'center'});$('cfYes').focus();
+ $('cfText').textContent=`예상 길이 약 ${mmss(t)}. ${VOICES[get('voice')].n}, ${GENRES[get('genre')].n}, ${model?'Suno '+model:'Suno 기본'} 모델. 두 곡이 나오고 Suno 크레딧을 써요. 한 번에 10크레딧쯤이고, 요금제나 모델에 따라 달라요.${credits!=null?` 지금 남은 크레딧은 ${credits}이에요.`:''}`;
+ $('confirm').hidden=false;
+ if(ok==='grown'){$('mkErr').textContent='';$('checks').prepend(el('li',{textContent:'가사를 늘렸어요. 읽어 보고 마음에 들면 아래 “만들기”를 눌러 주세요.'}))}
+ else{$('confirm').scrollIntoView({block:'center'});$('cfYes').focus()}
 }
-$('make').onclick=()=>{$('library').hidden=true;ask('new')};
+$('shStop').onclick=()=>{$('short').hidden=true;short=null};
+$('shNo').onclick=()=>{const p=short;if(p)ask(p.kind,p.src,p.plain,'short')};
+$('shYes').onclick=async e=>{const p=short,keep=sections($('lyrics').value).flatMap(x=>x[1]);if(!p)return;
+ if(await askLyrics(e.currentTarget,'지금 가사를 3~4분 완곡 가사로 늘린다. 지금 가사의 줄은 한 글자도 바꾸거나 나누거나 합치지 않고 순서대로 1절에 모두 둔다. 1절이 4줄이 아니어도 된다. 같은 이야기와 말투로 후렴, 2절, 브리지, 마지막 후렴을 새로 쓴다.',{제목:$('title').value,가사:$('lyrics').value},keep))await ask(p.kind,p.src,p.plain,'grown')};
+$('make').onclick=()=>{$('library').hidden=true;ask('new',null)};
 $('cfNo').onclick=()=>{$('confirm').hidden=true;pending=null};
 $('cfYes').onclick=()=>{const p=pending;if(!p)return;pending=null;$('confirm').hidden=true;$('library').hidden=true;
  const id=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),args={...inputs(),idempotency_key:'kmusic-'+id};
  if(model&&!p.plain)args.model=model;
  /* 커버에는 vocal_gender 입력이 없다. 목소리는 스타일 문구로 정한다 */
  if(p.src){args.id=p.src.id;delete args.vocal_gender;args.controls={audio_influence:.8,style_influence:.6,weirdness:.35,variety:0}}
+ /* 새 노래는 완곡 길이를 목표로 알려 준다. 목표보다 길어져도 자르지 않는다 */
+ else if(!p.short)Object.assign(args,{duration:Math.min(300,Math.max(180,seconds())),duration_strict:false});
  /* 고급 설정이 없는 요금제에서는 이 셋을 보내면 거절된다 */
  if(p.plain)for(const k of['controls','negative_style','vocal_gender'])delete args[k];
  const s={id,at:Date.now(),plain:!!p.plain,tool:p.src?'audio-covers-create':'audio-create',args,set:{...draft(),fix:''},from:p.src?.title||'',state:'sending',takes:[]};
@@ -326,10 +351,16 @@ async function wait(s){
   await sleep(8000);
  }
  running.delete(s.id);
- if(s.takes.every(t=>t.ready||t.bad)){s.state='done';s.msg=''}else if(!s.msg)s.msg='아직 만드는 중이에요. 조금 뒤 다시 확인해 주세요.';
+ if(s.takes.every(t=>t.ready||t.bad)){s.state='done';s.msg='';measure(s)}else if(!s.msg)s.msg='아직 만드는 중이에요. 조금 뒤 다시 확인해 주세요.';
  put(s);
 }
 const NODOWN='이번 기간의 Suno 다운로드 횟수를 다 썼어요. 노래는 그대로 있으니 Suno에서 들을 수 있고, 횟수가 다시 채워지면 받을 수 있어요.';
+/* 재생은 곡이 끝나기 전부터 되므로 길이는 다 만들어진 뒤에 따로 읽는다 */
+async function measure(s){for(let n=0;n<6&&s.takes.some(t=>t.ready&&!t.sec);n++){
+ try{clips(await suno('audio-wait',{ids:s.takes.map(t=>t.id),until:'complete'})).forEach(c=>learn(s,c))}catch{return}
+ if(s.takes.some(t=>t.ready&&!t.sec))await sleep(8000)}
+ const now=songs.find(x=>x.id===s.id);if(!now)return;
+ now.takes.forEach(t=>{const m=s.takes.find(x=>x.id===t.id);if(m?.sec)t.sec=m.sec});put(now)}
 async function download(s,t,format,ok,b){
  const label=b.textContent;b.disabled=true;b.textContent='받는 중…';
  try{
@@ -377,7 +408,7 @@ async function page(cursor){const r=await suno('library-list',{limit:50,...(curs
  return{list:clips(r).filter(x=>x.status==='complete'),next:field(r,/^next_cursor$/,'string')||''}}
 const row=x=>el('div',{className:'take'},el('span',{style:'flex:1'},cleanName(x.title)||'제목 없는 곡',el('small',{className:'note',style:'display:block',textContent:[x.created_at&&new Date(x.created_at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}),secs(x)&&mmss(secs(x)),x.metadata?.type==='upload'&&'올린 음원'].filter(Boolean).join(' · ')})),
  link('듣기','https://suno.com/song/'+encodeURIComponent(x.id)),btn('이 곡으로',()=>cover(x)));
-$('pick').onclick=async e=>{const b=e.currentTarget,L=$('library');$('mkErr').textContent='';$('confirm').hidden=true;b.disabled=true;
+$('pick').onclick=async e=>{const b=e.currentTarget,L=$('library');$('mkErr').textContent='';$('confirm').hidden=$('short').hidden=true;b.disabled=true;
  const fail=x=>{$('mkErr').textContent=say(x);if(['server_not_connected','needs_reauth'].includes(x?.code))$('guide').open=true};
  try{let p=await page();L.hidden=false;
   const more=btn('더 보기',async()=>{more.disabled=true;try{p=await page(p.next);more.before(...p.list.map(row));more.hidden=!p.next}catch(x){fail(x)}more.disabled=false});
