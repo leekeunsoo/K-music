@@ -250,8 +250,11 @@ async function suno(tool,input){
  const p=schemas[tool];if(p)input=Object.fromEntries(Object.entries(input).filter(([k])=>k in p));
  return parts(await mcp.callTool(S,tool,input||{}));
 }
-let credits=null;
-async function usage(){try{const u=await suno('account-usage');credits=field(u,/credits?.*(left|remain|avail|balance)|(left|remain|avail|balance|total).*credits?|^credits$/i,'number')??null}catch(e){if(e?.code!=='tool_error')throw e}}
+let credits=null,model=null;
+/* 합격한 커버를 만든 모델. 요금제에 있을 때만 고르고, 없으면 Suno 기본 모델을 쓴다 */
+const MODEL='v6.1';
+async function usage(){try{const u=await suno('account-usage');credits=field(u,/^credits_remaining$/,'number')??null;
+ let m=[];walk(u,o=>{if(Array.isArray(o.allowed_models))m=o.allowed_models});model=m.includes(MODEL)?MODEL:null}catch(e){if(e?.code!=='tool_error')throw e}}
 
 /* ---- 보관함 ---- */
 let db=null,songs=[];
@@ -273,36 +276,51 @@ async function ask(kind,src,plain){
  try{await usage()}catch(e){$('busy').textContent='';$('mkErr').textContent=say(e);if(['server_not_connected','needs_reauth'].includes(e?.code))$('guide').open=true;return}
  $('busy').textContent='';pending={kind,src,plain};
  $('cfTitle').textContent=`「${inputs().title}」 ${src?`${src.title||'고른 곡'}의 멜로디로 다시 부르기`:'새로 만들기'}`;
- $('cfText').textContent=`${VOICES[get('voice')].n}, ${GENRES[get('genre')].n}. Suno 크레딧을 써요. 한 번에 10크레딧쯤이고, 요금제나 모델에 따라 달라요.${credits!=null?` 지금 남은 크레딧은 ${credits}이에요.`:''}`;
+ $('cfText').textContent=`${VOICES[get('voice')].n}, ${GENRES[get('genre')].n}, ${model?'Suno '+model:'Suno 기본'} 모델. 두 곡이 나오고 Suno 크레딧을 써요. 한 번에 10크레딧쯤이고, 요금제나 모델에 따라 달라요.${credits!=null?` 지금 남은 크레딧은 ${credits}이에요.`:''}`;
  $('confirm').hidden=false;$('confirm').scrollIntoView({block:'center'});$('cfYes').focus();
 }
 $('make').onclick=()=>{$('library').hidden=true;ask('new')};
 $('cfNo').onclick=()=>{$('confirm').hidden=true;pending=null};
 $('cfYes').onclick=()=>{const p=pending;if(!p)return;pending=null;$('confirm').hidden=true;$('library').hidden=true;
  const id=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),args={...inputs(),idempotency_key:'kmusic-'+id};
- if(p.src){args.id=p.src.id;if(!p.plain)args.controls={audio_influence:.8,style_influence:.6,weirdness:.35}}
- const s={id,at:Date.now(),tool:p.src?'audio-covers-create':'audio-create',args,set:{...draft(),fix:''},from:p.src?.title||'',state:'sending',takes:[]};
+ if(model&&!p.plain)args.model=model;
+ /* 커버에는 vocal_gender 입력이 없다. 목소리는 스타일 문구로 정한다 */
+ if(p.src){args.id=p.src.id;delete args.vocal_gender;args.controls={audio_influence:.8,style_influence:.6,weirdness:.35,variety:0}}
+ /* 고급 설정이 없는 요금제에서는 이 셋을 보내면 거절된다 */
+ if(p.plain)for(const k of['controls','negative_style','vocal_gender'])delete args[k];
+ const s={id,at:Date.now(),plain:!!p.plain,tool:p.src?'audio-covers-create':'audio-create',args,set:{...draft(),fix:''},from:p.src?.title||'',state:'sending',takes:[]};
  $('songs').scrollIntoView({block:'start'});send(s)};
 const running=new Set();
+/* 주문 번호는 Suno가 24시간만 기억한다. 그 뒤에 다시 보내면 새로 만들어져 크레딧이 또 든다 */
+const stale=s=>Date.now()-s.at>23*36e5;
 async function send(s){
- if(running.has(s.id))return;running.add(s.id);s.state='sending';s.msg='';
+ if(running.has(s.id)||stale(s))return;running.add(s.id);s.state='sending';s.msg='';
  try{
   await put(s);
   const c=clips(await suno(s.tool,s.args));
   if(!c.length){s.state='unsure';s.msg='Suno가 받았지만 곡 번호를 읽지 못했어요. Suno 앱의 내 노래에서 확인해 주세요.'}
-  else{s.takes=c.map(x=>({id:x.id,ready:false}));s.state='making'}
+  else{s.takes=c.map(x=>({id:x.id,ready:false}));c.forEach(x=>learn(s,x));s.state='making'}
  }catch(e){s.state=UNSURE.includes(e?.code)?'unsure':'failed';s.msg=s.state==='unsure'?'답이 늦어 결과를 모르는 상태예요. 다시 확인을 누르면 같은 주문 번호로 물어봐요.':say(e);if(e?.code==='server_not_connected')$('guide').open=true}
  running.delete(s.id);await put(s);if(s.state==='making')wait(s);
 }
+/* 곡 주소, 길이, 안내를 받아 둔다. 길이는 metadata 안에 있다 */
+function learn(s,c){const t=s.takes.find(t=>t.id===c.id);if(!t)return null;
+ if(/^https:\/\/(www\.)?suno\.com\//.test(c.song_url))t.url=c.song_url;
+ const d=secs(c);if(d)t.sec=d;
+ if(c.moderation_warning)s.note='Suno가 스타일의 가수 이름을 장르 말로 바꿨어요.';
+ return t}
+const secs=c=>{const d=c.metadata?.duration??c.duration;return typeof d==='number'&&d>0?Math.round(d):0};
+const mmss=n=>`${Math.floor(n/60)}분 ${n%60}초`;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function wait(s){
  if(running.has(s.id))return;running.add(s.id);s.msg='';render();
  for(let n=0;n<20;n++){
   try{
    const got=clips(await suno('audio-wait',{ids:s.takes.map(t=>t.id),until:'playable'}));
-   for(const c of got){const t=s.takes.find(t=>t.id===c.id);if(!t)continue;const st=String(c.status||c.state||'').toLowerCase();
-    if(/error|fail/.test(st))t.bad=true;else if(/complete|playable|stream|ready|succe/.test(st)||(!st&&(c.audio_url||c.duration)))t.ready=true;
-    if(typeof c.duration==='number')t.sec=c.duration}
+   for(const c of got){const t=learn(s,c);if(!t)continue;
+    /* status 없이 error만 온 곡은 이번에 읽지 못한 것뿐이라 다시 묻는다 */
+    if(c.status==='error'){t.bad=true;if(typeof c.error==='string')t.why=c.error.slice(0,200)}
+    else if(c.status==='streaming'||c.status==='complete')t.ready=true}
    if(s.takes.every(t=>t.ready||t.bad))break;
   }catch(e){if(!e?.retryable||n>2){s.msg=say(e);break}}
   await sleep(8000);
@@ -311,14 +329,15 @@ async function wait(s){
  if(s.takes.every(t=>t.ready||t.bad)){s.state='done';s.msg=''}else if(!s.msg)s.msg='아직 만드는 중이에요. 조금 뒤 다시 확인해 주세요.';
  put(s);
 }
+const NODOWN='이번 기간의 Suno 다운로드 횟수를 다 썼어요. 노래는 그대로 있으니 Suno에서 들을 수 있고, 횟수가 다시 채워지면 받을 수 있어요.';
 async function download(s,t,format,ok,b){
  const label=b.textContent;b.disabled=true;b.textContent='받는 중…';
  try{
-  let r;for(let n=0;n<8;n++){r=await suno('audio-download',{id:t.id,format,confirm:!!ok});if(field(r,/^(status|state|result)$/i,'string')!=='processing')break;await sleep(5000)}
-  let url;walk(r,o=>{for(const k in o)if(!url&&/url|link/i.test(k)&&typeof o[k]==='string'&&o[k].startsWith('https://'))url=o[k]});
+  let r;for(let n=0;n<3;n++){r=await suno('audio-download',{id:t.id,format,confirm:!!ok});if(field(r,/^(status|state|result)$/i,'string')!=='processing')break;await sleep(5000)}
+  s.msg='';let url;walk(r,o=>{for(const k in o)if(!url&&/url|link/i.test(k)&&typeof o[k]==='string'&&o[k].startsWith('https://'))url=o[k]});
   const need=/requires_credit/.test(JSON.stringify(r));
-  if(need&&!ok)t.ask=format;else if(url){t.ask='';t.file=url;t.fmt=format}else s.msg='파일이 아직 준비되지 않았어요. 조금 뒤 다시 눌러 주세요.';
- }catch(e){s.msg=UNSURE.includes(e?.code)?'답이 늦어요. 다운로드 횟수가 쓰였을 수 있으니 Suno 앱에서 먼저 확인해 주세요.':say(e)}
+  if(need&&field(r,/^credits_remaining$/,'number')===0){t.ask='';s.msg=NODOWN}else if(need&&!ok)t.ask=format;else if(url){t.ask='';t.file=url;t.fmt=format}else s.msg='파일이 아직 준비되지 않았어요. 조금 뒤 다시 눌러 주세요.';
+ }catch(e){s.msg=UNSURE.includes(e?.code)?'답이 늦어요. 다운로드 횟수가 쓰였을 수 있으니 Suno 앱에서 먼저 확인해 주세요.':/quota_exhausted|insufficient_credits/.test(e?.message)?NODOWN:/plan_required|feature_not_on_plan/.test(e?.message)?'지금 Suno 요금제에서는 이 형식을 받을 수 없어요.':say(e)}
  b.disabled=false;b.textContent=label;render();
 }
 const link=(t,href)=>el('a',{className:'btn',textContent:t,href,target:'_blank',rel:'noopener'});
@@ -329,11 +348,13 @@ function render(){
   const d=el('article',{className:'song'},el('h3',{textContent:s.args.title}),
    el('p',{className:'note',textContent:`${new Date(s.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${GENRES[s.set.genre]?.n||''} · ${VOICES[s.set.voice]?.n||''}${s.from?` · 「${s.from}」 멜로디`:''}`}));
   if(running.has(s.id))d.append(el('p',{role:'status',textContent:s.state==='sending'?'Suno에 보내고 있어요.':'노래를 만들고 있어요. 보통 몇 분 걸려요.'}));
+  if(s.note)d.append(el('p',{className:'note',textContent:s.note}));
   if(s.msg)d.append(el('p',{className:'err',textContent:s.msg}));
   s.takes.forEach((t,i)=>{
    const r=el('div',{className:'take'},el('b',{textContent:`${i+1}번`}));
-   if(t.bad)r.append('만들지 못했어요.');
-   else{r.append(link('Suno에서 듣기','https://suno.com/song/'+encodeURIComponent(t.id)),
+   if(t.bad)r.append('만들지 못했어요.'+(t.why?' Suno 답변: '+t.why:''));
+   else if(!t.ready&&running.has(s.id))r.append('만들고 있어요.');
+   else{r.append(t.sec?el('span',{textContent:mmss(t.sec)}):'',link('Suno에서 듣기',t.url||'https://suno.com/song/'+encodeURIComponent(t.id)),
      btn('합격',()=>judge(s,t,'pass'),t.v==='pass'?'on':''),btn('불합격',()=>judge(s,t,'fail'),t.v==='fail'?'on':''));
     if(t.v==='pass'){for(const f of['mp3','wav'])r.append(btn(f.toUpperCase()+' 받기',e=>download(s,t,f,false,e.currentTarget)));
      if(t.ask)r.append(el('span',{textContent:'다운로드 횟수를 1번 써요.'}),btn('쓰고 받기',e=>download(s,t,t.ask,true,e.currentTarget),'main'));
@@ -341,9 +362,9 @@ function render(){
    d.append(r)});
   const a=el('div',{className:'row'});
   if(!running.has(s.id)){
-   if(s.state==='unsure'||s.state==='sending')a.append(btn('다시 확인',()=>send(s)));
+   if(s.state==='unsure'||s.state==='sending'){if(stale(s))d.append(el('p',{className:'note',textContent:'하루가 지나 다시 물어볼 수 없어요. 만들어졌는지는 Suno 앱의 내 노래에서 확인해 주세요.'}));else a.append(btn('다시 확인',()=>send(s)))}
    if(s.state==='making')a.append(btn('다시 확인',()=>wait(s)));
-   if(s.state==='failed'&&s.args.controls)a.append(btn('기본 설정으로 다시',()=>{load(s.set);ask('cover',{id:s.args.id,title:s.from},true)}));
+   if(s.state==='failed'&&!s.plain)a.append(btn('기본 설정으로 다시',()=>{load(s.set);ask(s.args.id?'cover':'new',s.args.id?{id:s.args.id,title:s.from}:null,true)}));
    a.append(btn('이 설정 불러오기',()=>{load(s.set);saveDraft();$('title').scrollIntoView({block:'start'})}));
    a.append(s.del?btn('정말 지우기',()=>drop(s),'on'):btn('목록에서 지우기',()=>{s.del=true;render();delete s.del}));
   }
@@ -351,15 +372,23 @@ function render(){
 }
 
 /* ---- 내 곡의 멜로디로 다시 부르기 ---- */
+const cleanName=t=>(t||'').replace(/\.(mp3|wav|m4a|flac|ogg)$/i,'');
+async function page(cursor){const r=await suno('library-list',{limit:50,...(cursor?{cursor}:{})});
+ return{list:clips(r).filter(x=>x.status==='complete'),next:field(r,/^next_cursor$/,'string')||''}}
+const row=x=>el('div',{className:'take'},el('span',{style:'flex:1'},cleanName(x.title)||'제목 없는 곡',el('small',{className:'note',style:'display:block',textContent:[x.created_at&&new Date(x.created_at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}),secs(x)&&mmss(secs(x)),x.metadata?.type==='upload'&&'올린 음원'].filter(Boolean).join(' · ')})),
+ link('듣기','https://suno.com/song/'+encodeURIComponent(x.id)),btn('이 곡으로',()=>cover(x)));
 $('pick').onclick=async e=>{const b=e.currentTarget,L=$('library');$('mkErr').textContent='';$('confirm').hidden=true;b.disabled=true;
- try{const c=clips(await suno('library-list',{}));L.hidden=false;
+ const fail=x=>{$('mkErr').textContent=say(x);if(['server_not_connected','needs_reauth'].includes(x?.code))$('guide').open=true};
+ try{let p=await page();L.hidden=false;
+  const more=btn('더 보기',async()=>{more.disabled=true;try{p=await page(p.next);more.before(...p.list.map(row));more.hidden=!p.next}catch(x){fail(x)}more.disabled=false});
+  more.hidden=!p.next;
   L.replaceChildren(el('h3',{textContent:'어느 곡의 멜로디를 쓸까요?'}),el('p',{className:'note',textContent:'가지고 있는 음원은 Suno 앱에서 “오디오 올리기”를 먼저 하면 여기에 나와요. 위 원고지의 가사와 고른 목소리로 다시 불러요.'}),
-   ...c.slice(0,20).map(x=>el('div',{className:'take'},el('span',{textContent:x.title||'제목 없는 곡',style:'flex:1'}),btn('이 곡으로',()=>cover(x)))),c.length?null:el('p',{textContent:'Suno 보관함에 곡이 없어요.'}))
- }catch(x){$('mkErr').textContent=say(x);if(['server_not_connected','needs_reauth'].includes(x?.code))$('guide').open=true}
+   ...p.list.map(row),p.list.length||p.next?'':el('p',{textContent:'Suno 보관함에 곡이 없어요.'}),more)
+ }catch(x){fail(x)}
  b.disabled=false};
 async function cover(x){
- if(!$('lyrics').value.trim())try{const l=field(await suno('audio-retrieve',{id:x.id}),/^(lyrics|prompt)$/i,'string');if(l){$('lyrics').value=l.slice(0,5000);if(!$('title').value)$('title').value=x.title||'';check();saveDraft()}}catch{/* 가사는 직접 넣으면 된다 */}
- ask('cover',{id:x.id,title:x.title||''})}
+ if(!$('lyrics').value.trim())try{const l=field(await suno('audio-retrieve',{id:x.id}),/^(lyrics|prompt)$/i,'string');if(l){$('lyrics').value=l.slice(0,5000);if(!$('title').value)$('title').value=cleanName(x.title);check();saveDraft()}}catch{/* 가사는 직접 넣으면 된다 */}
+ ask('cover',{id:x.id,title:cleanName(x.title)})}
 
 /* ---- 복사 ---- */
 const copy=async(b,t)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='복사했어요'}catch{b.textContent='길게 눌러 복사해 주세요'}setTimeout(()=>b.textContent=o,1800)};
