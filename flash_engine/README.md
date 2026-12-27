@@ -30,6 +30,10 @@
 `plan_caption`을 비워 두면 엔진이 설명을 새로 씁니다. 합격곡에서는 이 과정에서 `baritone`이 빠지고
 `distorted power-chord guitars` 같은 요청하지 않은 말이 들어갔습니다. 분위기를 지켜야 하면 직접 지정하세요.
 
+단, 설명 전체를 calm, smooth, peaceful, soft 위주로 바꾸면 고음(8kHz 이상)이 줄어 먹먹해지는 경향이 있었습니다.
+`caption`은 합격곡 문구를 유지하고 `plan_caption`에서 거친 기타 표현만 뺀 설정이 고음과 고른 반주를 함께 지켰습니다.
+`streaming`을 `false`로 두면 곡이 일찍 끝나는 경우가 있어 기본값(`true`)을 씁니다.
+
 ## 라이선스 주의
 
 모델 이용 조건은 [ACE Music v1 Flash 저장소](https://github.com/ACE-Music/ACE-Music-V1-Flash)에 있습니다.
