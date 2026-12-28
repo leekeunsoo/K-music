@@ -2,6 +2,7 @@
 
 사용: from melody_select import rate; 점수, 옮길_반음, 특징 = rate(abc, "m" 또는 "f", 가사_글자수, 첫_소절_글자수)
 악보의 노래 음은 남녀 모두 실제보다 한 옥타브 높게 적혀 있어 12를 빼고 본다.
+hook(abc)는 후렴이 1절보다 얼마나 올라가는지(lift, top 반음)와 가락 되풀이(rep)를 잰다.
 점수는 거르는 용도이며, 합격은 사람이 듣고 정한다.
 """
 import re,statistics as st
@@ -35,7 +36,7 @@ def parse(abc):
             nb+=1
     return k,out
 def rate(abc,sex,syl,first_syl):
-    k,n=parse(abc);off,LO,HI,VM=(12,50,67,54) if sex=='m' else (12,56,74,61.5)
+    k,n=parse(abc);off,LO,HI,VM=(12,48,67,53) if sex=='m' else (12,55,72,61)
     a=[e for e in n if e[3] is not None]
     ver=[e for e in a if e[0]=='verse'];cho=[e for e in a if e[0]=='chorus']
     if len(ver)<20 or len(cho)<20:return -99,0,{}
@@ -51,7 +52,19 @@ def rate(abc,sex,syl,first_syl):
     s-=abs(len(a)-syl*1.03)/12+(0 if 'bridge' in secs else 1.5)
     s+=1.5*(ph[0][1]>=4)-min(3,abs(len(ph)-first_syl)*.4)
     best=(-99,0)
-    for t in range(-4,5):
-        lo,hi=min(p(a))+t,max(p(a))+t;q=s-max(0,LO-lo)*2-max(0,hi-HI)*1.5-abs(st.median(pv)+t-VM)*.4-abs(st.median(pc)-st.median(pv)-6)*.3-max(0,LO+3-(st.median(p(ph))+t))*.6-.1*abs(t)
+    for t in range(-6,7):
+        lo,hi=min(p(a))+t,max(p(a))+t;q=s-max(0,LO-lo)*2-max(0,hi-HI)*3-abs(st.median(pv)+t-VM)*.4-abs(st.median(pc)-st.median(pv)-6)*.3-max(0,LO+3-(st.median(p(ph))+t))*.6-.1*abs(t)
         best=max(best,(q,t))
     return round(best[0],2),best[1],dict(key=k,lo=min(p(a)),hi=max(p(a)),vm=st.median(pv),cm=st.median(pc),off=round(f(ver),2),n=len(a),first=[(e[1],e[2],e[3]-off) for e in ph][:12])
+
+import numpy as np
+def hook(abc):
+    k,n=parse(abc);S=[]
+    for e in n:
+        if not S or S[-1][0]!=e[0]:S.append((e[0],[]))
+        S[-1][1].append(e)
+    v=[e for s,x in S if s=='verse' for e in x if e[3]];c=next(x for s,x in S if s=='chorus');cc=[e for e in c if e[3]]
+    pv=np.array([e[3] for e in v]);pc=np.array([e[3] for e in cc]);b0=int(c[0][5]//32);bars={}
+    for e in cc:bars.setdefault(int(e[5]//32)-b0,set()).add((int(e[1]//4),e[3]%12))
+    N=max(bars)+1;J=lambda a,b:len(a&b)/max(1,len(a|b));rep=max([np.mean([J(bars.get(i,set()),bars.get(i+h,set())) for i in range(h)]) for h in(2,4) if N>=h*2] or [0])
+    return dict(lift=float(np.median(pc)-np.median(pv)),top=int(pc.max()-np.median(pv)),long=round(float(np.mean([e[2]>=8 for e in cc])),2),same=round(float(np.mean(np.diff(pc)==0)),2),vsame=round(float(np.mean(np.diff(pv)==0)),2),vrange=int(np.percentile(pv,95)-np.percentile(pv,5)),leap=round(float(np.mean(abs(np.diff(pc))>=5)),2),rep=round(float(rep),2),bars=N)
