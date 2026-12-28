@@ -16,13 +16,14 @@ CODA = dict(zip("ㄱㄴㄷㄹㅁㅂㅇ", "K N T L M P NG".split()))
 
 
 def phones(s, prev_coda=""):
-    """한 음절의 (앞 자음, 모음과 받침). 반모음은 음표가 시작하는 자리에 둔다."""
+    """한 음절의 (앞 자음, 모음과 받침). 음표가 시작하는 자리에 모음이 온다."""
     on = [("l" if s["onset"] == "ㄹ" and prev_coda == "ㄹ" else ONSET[s["onset"]])] if s["onset"] else []
     v = s["nucleus"]
     if v == "ㅢ":
         nu = ["eu", "i"]
     elif v in GLIDE:
-        nu = [GLIDE[v][0], GLIDE[v][1:]]
+        on.append(GLIDE[v][0])       # 이 목소리 규격에서는 반모음도 자음처럼 박자 앞에 온다
+        nu = [GLIDE[v][1:]]
     else:
         nu = [VOWEL[v]]
     return on, nu + ([CODA[s["coda"]]] if s["coda"] else [])
@@ -98,8 +99,6 @@ class Singer:
             q = pr[k:k + n].copy()
             t = tok[k:k + n]
             keep = np.array([x.split("/")[-1] not in VOWEL.values() and x != "SP" for x in t])
-            cap = np.array([.08 if x[3:] in ("y", "w") else .14 if x[3:] in ("N", "M", "NG", "L") else .1 for x in t]) * fps
-            q[keep] = np.clip(q[keep], .03 * fps, cap[keep])
             fixed = q[keep].sum()
             if (~keep).any() and fixed < d * .6:      # 모음과 쉼표가 남는 길이를 받는다
                 q[~keep] *= (d - fixed) / q[~keep].sum()
