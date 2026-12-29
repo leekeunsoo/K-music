@@ -341,6 +341,21 @@ def fix(abc, lyrics, only=None, way="smooth"):
     return write(abc, new), log
 
 
+def lead_in(abc, lyrics, lines, breath=.5):
+    """고른 줄의 첫 글자만 16분음표 하나 일찍 시작해 길게 한다. 나머지 음표는 하나도 건드리지 않는다. (새 악보, 고친 줄)"""
+    P, sec = parse(abc), 60 / tempo(abc) / 8
+    text = lyric_lines(lyrics)
+    A = assign(P["notes"], [len(k_lyric.pronounce(l)["syllables"]) for l in text])
+    done = []
+    for i, (l, (a, _)) in enumerate(zip(text, A)):
+        x = P["notes"][a]
+        gap = x[0] - (sum(P["notes"][a - 1][:2]) if a else 0)
+        if l in lines and x[1] * sec < .2 and (gap - 2) * sec >= breath:
+            x[0], x[1] = x[0] - 2, x[1] + 2
+            done.append(l)
+    return write(abc, P["notes"]), done
+
+
 def midi(notes, syl, bpm, path):
     """가사가 붙은 MIDI 파일(한 마디 1920틱)."""
     def var(n):
