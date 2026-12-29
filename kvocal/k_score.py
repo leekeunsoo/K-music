@@ -1,6 +1,6 @@
 """K-SCORE: 엔진이 쓴 악보의 가락과 화음은 두고, 가사의 말 리듬에 맞게 보컬 음표의 길이와 자리를 다시 정한다.
 
-    python3 k_score.py 원래악보.json 고친악보.json      # json은 job.lyrics와 score를 담은 Flash 결과
+    python3 k_score.py 원래악보.json 고친악보.json [smooth|speech]   # json은 job.lyrics와 score를 담은 Flash 결과
 
 원칙
 - 한 글자에 한 음표. 모자란 음은 나누고 남는 음은 합친다.
@@ -183,6 +183,49 @@ def rhythm(L, mel, end, bpm, step=2, limit=None):
     return out
 
 
+def smooth(L, mel, end, bpm, begin=None):
+    """원래 리듬을 되도록 지키고, 말을 끊거나 뭉개는 곳만 고친다.
+
+    - 어절 안과 이어야 하는 어절 사이의 쉼은 앞 글자를 늘려 메운다.
+    - 받침 글자나 낱말 끝이 너무 짧으면 바로 뒤나 앞 글자에서 16분음표씩 빌린다. 빌려준 글자도 최소 길이는 지킨다.
+    - 받침 있는 첫 글자가 너무 짧으면 뒤 글자와 길이를 바꾸거나, begin(앞 줄이 끝나고 숨 쉰 자리)을 넘지 않게 일찍 시작한다.
+    - 줄 끝 글자는 다음 줄 숨 쉴 자리 앞까지 이어 부른다. 이미 두 박 넘게 끄는 음은 그대로 두고, 세 박까지만 늘린다.
+    """
+    S, sec = L["syllables"], 60 / bpm / 8
+    x = [list(m) for m in mel]
+    for i in range(len(x) - 1):
+        hole = x[i + 1][0] - x[i][0] - x[i][1]
+        free = S[i]["word_last"] and L["gaps"][S[i]["word"]] == 0
+        if hole > 0 and not (free and hole * sec >= .15):
+            x[i][1] += hole
+    need = [(.24 if s["coda"] else .17) + (.06 if s["word_last"] else 0) for s in S]
+    keep = lambda i, to: not S[i]["word_first"] or to % 4 == 0 or x[i][0] % 4      # 낱말 첫 글자를 반 박 자리에서 밀어내지 않는다
+    for _ in range(3):
+        for i in range(len(x) - 1):
+            while x[i][1] * sec < need[i] and keep(i + 1, x[i + 1][0] + 2) and x[i + 1][0] == x[i][0] + x[i][1] and (x[i + 1][1] - 2) * sec >= max(need[i + 1], x[i][1] * sec):
+                x[i][1] += 2
+                x[i + 1][0] += 2
+                x[i + 1][1] -= 2
+        for i in range(1, len(x)):
+            while x[i][1] * sec < need[i] and keep(i, x[i][0] - 2) and x[i][0] == x[i - 1][0] + x[i - 1][1] and (x[i - 1][1] - 2) * sec >= max(need[i - 1], x[i][1] * sec):
+                x[i - 1][1] -= 2
+                x[i][0] -= 2
+                x[i][1] += 2
+    if x[0][1] * sec < need[0] and S[0]["coda"]:
+        if len(x) > 1 and not S[1]["coda"] and not S[1]["word_first"] and x[1][0] == x[0][0] + x[0][1] and (x[1][1] - 2) * sec >= .17:
+            x[0][1] += 2                                       # 짧고 긴 두 음을 길고 짧게
+            x[1][0] += 2
+            x[1][1] -= 2
+        elif begin is not None:
+            d = 2 if x[0][0] % 4 else 4
+            if x[0][0] - d >= begin:
+                x[0][0] -= d
+                x[0][1] += d
+    if x[-1][1] < 16:
+        x[-1][1] = max(x[-1][1], min(end - x[-1][0], x[-1][1] + 16, 24))
+    return x
+
+
 def spell(p, sig, acc):
     """음높이를 ABC 글자로. 조표와 마디 안의 임시표를 따라 필요한 때만 임시표를 붙인다."""
     best = None
@@ -267,8 +310,8 @@ def refine(abc):
     return re.sub(r"^L:1/\d+", "L:1/32", head, flags=re.M) + "K:" + "\n".join(b)
 
 
-def fix(abc, lyrics, only=None):
-    """악보 전체를 고친다. only에 줄 번호를 주면 그 줄만 고친다. (새 악보, 줄마다의 기록)을 돌려준다."""
+def fix(abc, lyrics, only=None, way="smooth"):
+    """악보 전체를 고친다. way가 "smooth"면 원래 리듬을 지키며 끊긴 곳만, "speech"면 말 리듬으로 새로 짠다. only에 줄 번호를 주면 그 줄만 고친다. (새 악보, 줄마다의 기록)을 돌려준다."""
     P, T = parse(abc), tempo(abc)
     lines = lyric_lines(lyrics)
     Ls = [k_lyric.pronounce(l) for l in lines]
@@ -281,11 +324,17 @@ def fix(abc, lyrics, only=None):
             log.append(None)
             continue
         nxt = P["notes"][A[i + 1][0]][0] if i + 1 < len(A) else P["bars"] * BAR
-        end = min(max(ns[-1][0] + ns[-1][1], ns[0][0] + 8), nxt - max(2, math.ceil(.15 / sec)))
+        breath = max(2, math.ceil((.3 if way == "smooth" else .15) / sec / 2) * 2)
+        end = nxt - breath - 2 if way == "smooth" else min(max(ns[-1][0] + ns[-1][1], ns[0][0] + 8), nxt - breath)
         mel = melody(ns, len(L["syllables"]))
         key = (L["text"], tuple((s - ns[0][0], d, p) for s, d, p in ns), ns[0][0] % BAR, end - ns[0][0])
         if key not in same:         # 되풀이되는 줄은 똑같이 고친다
-            same[key] = [[s - ns[0][0], d, p] for s, d, p in rhythm(L, mel, end, T)]
+            if way == "smooth":
+                prev = P["notes"][a - 1] if a else [ns[0][0] - BAR, 0, 0]
+                line = smooth(L, mel, end, T, prev[0] + prev[1] + breath)
+            else:
+                line = rhythm(L, mel, end, T)
+            same[key] = [[s - ns[0][0], d, p] for s, d, p in line]
         r = [[s + ns[0][0], d, p] for s, d, p in same[key]]
         new += r
         log.append(dict(line=L["text"], before=ns, after=r, lyric=L))
@@ -332,7 +381,7 @@ def audit(L, ns, bpm):
 
 if __name__ == "__main__":
     j = json.load(open(sys.argv[1]))
-    score, log = fix(j["score"], j["job"]["lyrics"])
+    score, log = fix(j["score"], j["job"]["lyrics"], way=(sys.argv[3:] or ["smooth"])[0])
     j["job"]["score"], j["score"] = score, score
     json.dump(j, open(sys.argv[2], "w"), ensure_ascii=False, indent=1)
     print(sum(x is not None for x in log), "줄을 고쳤다")
