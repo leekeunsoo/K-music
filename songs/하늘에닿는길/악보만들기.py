@@ -21,21 +21,21 @@ s+=sec('verse',[
  '"Em"G2B4A2G4G4A4G2E6z4',
  '"F"A2A4A2c4A2G2A4G4F4z2E2',
  '"G"F2G4A4G2B4A2G4A2G8-',
- '"G"G8z24'],['Z']*8+['z16G4A4B4d4'])
+ '"G"G8z8"E7"z16'],['Z']*8+['z16G4A4B4d4'])
 s+=sec('pre-chorus',[
  '"Am"A4A2B2c6B2A4B4c4z4',
  '"Em"B4B2d4B2G4A2B6B4z4',
  '"F"A4A4c2A2c4d4e2d4d4z2',
  '"G"B4d4B2d6c2d14-',
- '"G"d12z12G4c4'])
+ '"G7sus4"d12z4"G7"z8G4c4'])
 s+=sec('chorus',[
  '"F"e10d2c4d4e12','"G"B4c4d12z4G4c4',
  '"Em"e6e6d2B4d4e10','"Am"c4d4c12z4A4B4',
  '"F"c8B4c4d8c4d4','"G"e4f12d8z4G4',
- '"C"e8d4c8d4e4d4','"C"c16z8c4d4',
+ '"C"e8d4c8d4e4d4','"C"c16"C7"z8c4d4',
  '"F"f10e2e20','"G"d6d2c4d8z4c4d4',
  '"Em"e10d2e20','"Am"c6c2B4c8z4c4d4',
- '"F"e4f4f12e4d4e4','"G"d4e4f4d12z4G4',
+ '"Dm7"e4f4f12e4d4e4','"G7sus4"d4e4f4d4-"G7"d8z4G4',
  '"F"e6d2c8"G"c4d4e4d4','"C"c24z8'])
 s+=sec('interlude',['"F"z16"G"z16'],['e10d2c4d4G4B4d4'])
 lyr='''[Intro - Electric Guitar Melody, Full Band]
@@ -80,6 +80,10 @@ print('median verse',med(ve)-12,'chorus',med(ch)-12,'max',max(n[2] for n in N)-1
 jobs=[]
 for k in range(3):
     j=copy.deepcopy(base); j.update(lyrics=lyr,duration=110,seed=8100+k,score=s); jobs.append(dict(name=f'하늘에닿는길_A{k+1}',job=j))
+# 목소리만 떼기 쉽게 반주를 피아노 하나로 줄인 설정. 목소리 설명은 합격본과 같다
+i0=base['caption'].index('Deep round bass'); cap=base['caption'][:i0]+'Accompanied only by a sparse, quiet solo piano; no drums, no bass, no guitars, no strings, no backing vocals. Dry, close lead vocal far up front.'
+plan='An intimate Korean ballad for one male singer and a quiet solo piano. A warm, low male voice sings the verse in a firm chest voice, rises through the pre-chorus, and opens into a big, full-voiced, longing chorus with long sustained notes. The piano only holds soft chords; there are no drums, bass, guitars, strings or harmony vocals.'
+plain=re.sub(r'\[(Verse 1|Pre-Chorus|Chorus|Intro)[^\]]*\]',lambda m:{'Intro':'[Intro - Solo Piano]','Verse 1':'[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Solo Piano]','Pre-Chorus':'[Pre-Chorus - Rising Vocal, Solo Piano]','Chorus':'[Chorus - Powerful Chest Voice, Solo Piano]'}[m[1]],lyr)
 for k in range(3):
-    j=copy.deepcopy(base); del j['score'],j['score_semitones']; j.update(lyrics=lyr,duration=110,seed=8200+k,abc=True,bpm=84); jobs.append(dict(name=f'하늘에닿는길_B{k+1}',job=j))
+    j=copy.deepcopy(base); j.update(caption=cap,plan_caption=plan,lyrics=plain,duration=110,seed=8100+k,score=s); jobs.append(dict(name=f'하늘에닿는길_P{k+1}',job=j))
 json.dump(jobs,open('flash_engine/jobs/하늘에닿는길_1절_2026-12-30.json','w'),ensure_ascii=False,indent=1)

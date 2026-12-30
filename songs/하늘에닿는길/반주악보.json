@@ -1,0 +1,39 @@
+{
+  "title": "하늘에 닿는 길 (1절~후렴)", "style": "ballad", "bpm": 72, "key": "C", "mode": "major", "seed": 12,
+  "sections": [
+    {"name": "전주", "energy": [0.35, 0.5], "chords": "F | G | Em | Am G"},
+    {"name": "절", "energy": [0.4, 0.62], "chords": "C | G/B | Am | F G | C | Em | F | G | G E7"},
+    {"name": "올림", "energy": [0.65, 0.88], "chords": "Am | Em | F | G | G7sus4 G7"},
+    {"name": "후렴", "energy": 1.0, "chords": "F | G | Em | Am | F | G | C | C C7"},
+    {"name": "후렴2", "energy": 1.0, "chords": "F | G | Em | Am | Dm7 | G7sus4 G7 | F G | C"},
+    {"name": "맺음", "energy": 0.8, "chords": "C"}
+  ],
+  "lines": [
+    {"tracks": ["piano_lead"], "section": "전주", "vel": 84,
+     "notes": "E5/1.25 D5/.25 C5/.5 D5/.5 E5/1.5 | B4/.5 C5/.5 D5/2 G4/.5 C5/.5 | E5/1.5 D5/.5 B4/.5 D5/.5 E5/1 | C5/1 D5/.5 C5/.5 B4/2"},
+    {"tracks": ["violins", "violins2"], "section": "전주", "vel": 70,
+     "notes": "r/4 | D5/4 | G5/4 | E5/2 D5/.5 E5/.5 G5/1"},
+    {"tracks": ["cello"], "section": "절", "vel": 76,
+     "notes": "r/4 | r/4 | r/2 C4/1 E4/1 | F4/2 D4/2 | E4/3 D4/1 | B3/4 | C4/2 A3/2 | B3/2 D4/2 | G3/2 G#3/2"},
+    {"tracks": ["violins", "violins2"], "section": "절", "bar": 4, "vel": 74,
+     "notes": "E5/4 | G5/4 | A5/4 | B5/4 | D6/2 G#5/.5 B5/.5 D6/.5 E6/.5"},
+    {"tracks": ["violins", "violins2"], "section": "올림", "vel": 88,
+     "notes": "C6/2 E5/2 | G5/4 | A5/2 C6/2 | D6/4 | F6/2 G5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 F6/.25 G6/.25"},
+    {"tracks": ["cello"], "section": "올림", "vel": 84,
+     "notes": "A3/2 C4/2 | B3/2 G3/2 | A3/2 F3/2 | G3/2 B3/2 | C4/2 B3/2"},
+    {"tracks": ["violins", "violins2", "glock"], "section": "후렴", "vel": 102,
+     "notes": "A5/2 C6/2 | D6/1.5 G5/.5 B5/.5 D6/.5 G6/1 | G6/2 E6/2 | C6/1.5 E6/.5 D6/.5 C6/.5 A5/1 | A5/2 C6/1 A5/1 | B5/2 D6/2 | E6/3 D6/1 | C6/2 D6/.5 E6/.5 F6/.5 G6/.5"},
+    {"tracks": ["violins", "violins2", "glock"], "section": "후렴2", "vel": 106,
+     "notes": "F6/3 E6/1 | D6/1.5 G5/.5 B5/.5 D6/.5 G6/1 | G6/3 E6/1 | E6/1.5 C6/.5 D6/.5 E6/.5 A6/1 | F6/2 A6/2 | G6/2 F6/1 D6/1 | C6/2 B5/1 D6/1 | E6/2 G5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 F6/.25 G6/.25"},
+    {"tracks": ["horns"], "section": "후렴", "vel": 92,
+     "notes": "C4/2 F4/2 | D4/2 G4/2 | E4/2 G4/2 | E4/2 C4/2 | F4/2 A4/2 | G4/2 D4/2 | E4/4 | E4/2 Bb3/2"},
+    {"tracks": ["horns"], "section": "후렴2", "vel": 94,
+     "notes": "C4/2 F4/2 | D4/2 G4/2 | E4/2 B3/2 | C4/2 E4/2 | F4/2 D4/2 | C4/2 B3/2 | A3/2 B3/2 | C4/2 E4/2"},
+    {"tracks": ["cello"], "section": "후렴", "vel": 92,
+     "notes": "A3/2 C4/2 | B3/2 D4/2 | G3/2 B3/2 | A3/2 E3/2 | F3/2 A3/2 | G3/2 B3/2 | C4/2 G3/2 | E3/2 Bb3/2"},
+    {"tracks": ["cello"], "section": "후렴2", "vel": 94,
+     "notes": "A3/2 C4/2 | B3/2 D4/2 | G3/2 B3/2 | A3/2 C4/2 | D4/2 F4/2 | C4/2 B3/2 | A3/2 G3/2 | C4/4"},
+    {"tracks": ["violins", "violins2"], "section": "맺음", "vel": 90, "notes": "G6/4"},
+    {"tracks": ["piano_lead"], "section": "맺음", "vel": 70, "notes": "r/.5 G4/.5 C5/.5 E5/.5 G5/2"}
+  ]
+}

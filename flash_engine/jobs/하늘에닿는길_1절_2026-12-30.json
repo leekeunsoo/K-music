@@ -8,7 +8,7 @@
    "duration": 110,
    "language": "ko",
    "seed": 8100,
-   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z24|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d12z12G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"e4f4f12e4d4e4|\"G\"d4e4f4d12z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
+   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z8\"E7\"z16|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G7sus4\"d12z4\"G7\"z8G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16\"C7\"z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"e4f4f12e4d4e4|\"G7sus4\"d4e4f4d4-\"G7\"d8z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
    "score_semitones": 0,
    "sampling": {
     "music": {
@@ -27,7 +27,7 @@
    "duration": 110,
    "language": "ko",
    "seed": 8101,
-   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z24|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d12z12G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"e4f4f12e4d4e4|\"G\"d4e4f4d12z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
+   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z8\"E7\"z16|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G7sus4\"d12z4\"G7\"z8G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16\"C7\"z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"e4f4f12e4d4e4|\"G7sus4\"d4e4f4d4-\"G7\"d8z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
    "score_semitones": 0,
    "sampling": {
     "music": {
@@ -46,7 +46,7 @@
    "duration": 110,
    "language": "ko",
    "seed": 8102,
-   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z24|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d12z12G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"e4f4f12e4d4e4|\"G\"d4e4f4d12z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
+   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z8\"E7\"z16|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G7sus4\"d12z4\"G7\"z8G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16\"C7\"z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"e4f4f12e4d4e4|\"G7sus4\"d4e4f4d4-\"G7\"d8z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
    "score_semitones": 0,
    "sampling": {
     "music": {
@@ -57,60 +57,60 @@
   }
  },
  {
-  "name": "하늘에닿는길_B1",
+  "name": "하늘에닿는길_P1",
   "job": {
-   "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
-   "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Following the first chorus is a melodic lead guitar break featuring tasteful bends and vibrato. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
-   "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n내가 걷는 이 길이\n하늘에 닿아\n먼저 떠난 님과 다시\n만나는 길이 되길\n님과 함께 나누었던\n그날의 약속 한마디\n아직도 귓가에 맴돌아\n그 소리 따라 걷고 있어요\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n지치고 힘이 들 때면\n어디선가 들려오는\n세상에서 가장 따뜻한\n그대의 목소리\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n이 길 끝에 그대가 있나요\n저 하늘 끝에 그대가 있나요\n한 걸음 한 걸음 그대를 향해\n오늘도 걷고 있어요\n길이 멀어도 좋습니다\n조금 늦어도 좋습니다\n다시 그대 손을 잡을 수 있다면\n이 길이면 충분합니다",
+   "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Accompanied only by a sparse, quiet solo piano; no drums, no bass, no guitars, no strings, no backing vocals. Dry, close lead vocal far up front.",
+   "plan_caption": "An intimate Korean ballad for one male singer and a quiet solo piano. A warm, low male voice sings the verse in a firm chest voice, rises through the pre-chorus, and opens into a big, full-voiced, longing chorus with long sustained notes. The piano only holds soft chords; there are no drums, bass, guitars, strings or harmony vocals.",
+   "lyrics": "[Intro - Solo Piano]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Solo Piano]\n내가 걷는 이 길이\n하늘에 닿아\n먼저 떠난 님과 다시\n만나는 길이 되길\n님과 함께 나누었던\n그날의 약속 한마디\n아직도 귓가에 맴돌아\n그 소리 따라 걷고 있어요\n\n[Pre-Chorus - Rising Vocal, Solo Piano]\n지치고 힘이 들 때면\n어디선가 들려오는\n세상에서 가장 따뜻한\n그대의 목소리\n\n[Chorus - Powerful Chest Voice, Solo Piano]\n이 길 끝에 그대가 있나요\n저 하늘 끝에 그대가 있나요\n한 걸음 한 걸음 그대를 향해\n오늘도 걷고 있어요\n길이 멀어도 좋습니다\n조금 늦어도 좋습니다\n다시 그대 손을 잡을 수 있다면\n이 길이면 충분합니다",
    "duration": 110,
    "language": "ko",
-   "seed": 8200,
+   "seed": 8100,
+   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z8\"E7\"z16|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G7sus4\"d12z4\"G7\"z8G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16\"C7\"z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"e4f4f12e4d4e4|\"G7sus4\"d4e4f4d4-\"G7\"d8z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
+   "score_semitones": 0,
    "sampling": {
     "music": {
      "temperature": 0.8,
      "top_k": 50
     }
-   },
-   "abc": true,
-   "bpm": 84
+   }
   }
  },
  {
-  "name": "하늘에닿는길_B2",
+  "name": "하늘에닿는길_P2",
   "job": {
-   "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
-   "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Following the first chorus is a melodic lead guitar break featuring tasteful bends and vibrato. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
-   "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n내가 걷는 이 길이\n하늘에 닿아\n먼저 떠난 님과 다시\n만나는 길이 되길\n님과 함께 나누었던\n그날의 약속 한마디\n아직도 귓가에 맴돌아\n그 소리 따라 걷고 있어요\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n지치고 힘이 들 때면\n어디선가 들려오는\n세상에서 가장 따뜻한\n그대의 목소리\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n이 길 끝에 그대가 있나요\n저 하늘 끝에 그대가 있나요\n한 걸음 한 걸음 그대를 향해\n오늘도 걷고 있어요\n길이 멀어도 좋습니다\n조금 늦어도 좋습니다\n다시 그대 손을 잡을 수 있다면\n이 길이면 충분합니다",
+   "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Accompanied only by a sparse, quiet solo piano; no drums, no bass, no guitars, no strings, no backing vocals. Dry, close lead vocal far up front.",
+   "plan_caption": "An intimate Korean ballad for one male singer and a quiet solo piano. A warm, low male voice sings the verse in a firm chest voice, rises through the pre-chorus, and opens into a big, full-voiced, longing chorus with long sustained notes. The piano only holds soft chords; there are no drums, bass, guitars, strings or harmony vocals.",
+   "lyrics": "[Intro - Solo Piano]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Solo Piano]\n내가 걷는 이 길이\n하늘에 닿아\n먼저 떠난 님과 다시\n만나는 길이 되길\n님과 함께 나누었던\n그날의 약속 한마디\n아직도 귓가에 맴돌아\n그 소리 따라 걷고 있어요\n\n[Pre-Chorus - Rising Vocal, Solo Piano]\n지치고 힘이 들 때면\n어디선가 들려오는\n세상에서 가장 따뜻한\n그대의 목소리\n\n[Chorus - Powerful Chest Voice, Solo Piano]\n이 길 끝에 그대가 있나요\n저 하늘 끝에 그대가 있나요\n한 걸음 한 걸음 그대를 향해\n오늘도 걷고 있어요\n길이 멀어도 좋습니다\n조금 늦어도 좋습니다\n다시 그대 손을 잡을 수 있다면\n이 길이면 충분합니다",
    "duration": 110,
    "language": "ko",
-   "seed": 8201,
+   "seed": 8101,
+   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z8\"E7\"z16|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G7sus4\"d12z4\"G7\"z8G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16\"C7\"z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"e4f4f12e4d4e4|\"G7sus4\"d4e4f4d4-\"G7\"d8z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
+   "score_semitones": 0,
    "sampling": {
     "music": {
      "temperature": 0.8,
      "top_k": 50
     }
-   },
-   "abc": true,
-   "bpm": 84
+   }
   }
  },
  {
-  "name": "하늘에닿는길_B3",
+  "name": "하늘에닿는길_P3",
   "job": {
-   "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
-   "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Following the first chorus is a melodic lead guitar break featuring tasteful bends and vibrato. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
-   "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n내가 걷는 이 길이\n하늘에 닿아\n먼저 떠난 님과 다시\n만나는 길이 되길\n님과 함께 나누었던\n그날의 약속 한마디\n아직도 귓가에 맴돌아\n그 소리 따라 걷고 있어요\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n지치고 힘이 들 때면\n어디선가 들려오는\n세상에서 가장 따뜻한\n그대의 목소리\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n이 길 끝에 그대가 있나요\n저 하늘 끝에 그대가 있나요\n한 걸음 한 걸음 그대를 향해\n오늘도 걷고 있어요\n길이 멀어도 좋습니다\n조금 늦어도 좋습니다\n다시 그대 손을 잡을 수 있다면\n이 길이면 충분합니다",
+   "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Accompanied only by a sparse, quiet solo piano; no drums, no bass, no guitars, no strings, no backing vocals. Dry, close lead vocal far up front.",
+   "plan_caption": "An intimate Korean ballad for one male singer and a quiet solo piano. A warm, low male voice sings the verse in a firm chest voice, rises through the pre-chorus, and opens into a big, full-voiced, longing chorus with long sustained notes. The piano only holds soft chords; there are no drums, bass, guitars, strings or harmony vocals.",
+   "lyrics": "[Intro - Solo Piano]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Solo Piano]\n내가 걷는 이 길이\n하늘에 닿아\n먼저 떠난 님과 다시\n만나는 길이 되길\n님과 함께 나누었던\n그날의 약속 한마디\n아직도 귓가에 맴돌아\n그 소리 따라 걷고 있어요\n\n[Pre-Chorus - Rising Vocal, Solo Piano]\n지치고 힘이 들 때면\n어디선가 들려오는\n세상에서 가장 따뜻한\n그대의 목소리\n\n[Chorus - Powerful Chest Voice, Solo Piano]\n이 길 끝에 그대가 있나요\n저 하늘 끝에 그대가 있나요\n한 걸음 한 걸음 그대를 향해\n오늘도 걷고 있어요\n길이 멀어도 좋습니다\n조금 늦어도 좋습니다\n다시 그대 손을 잡을 수 있다면\n이 길이면 충분합니다",
    "duration": 110,
    "language": "ko",
-   "seed": 8202,
+   "seed": 8102,
+   "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"F\"z32|\"G\"z32|\nV: Ins\ne10d2c4d4e12|d16z16|\n% verse\nV: Vocal\n\"C\"z4E4E2G4G2A4G6E6|\"G/B\"z4D4G6E2D4D8z4|\"Am\"z2C4D2E4E4G4E2A4G4z2|\"F\"F4F2E2F6G2\"G\"A4G8z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z2E4E2G4G2A4G2E4G6z2|\"Em\"G2B4A2G4G4A4G2E6z4|\"F\"A2A4A2c4A2G2A4G4F4z2E2|\"G\"F2G4A4G2B4A2G4A2G8-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G8z8\"E7\"z16|\nV: Ins\nz16G4A4B4d4|\n% pre-chorus\nV: Vocal\n\"Am\"A4A2B2c6B2A4B4c4z4|\"Em\"B4B2d4B2G4A2B6B4z4|\"F\"A4A4c2A2c4d4e2d4d4z2|\"G\"B4d4B2d6c2d14-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G7sus4\"d12z4\"G7\"z8G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"F\"e10d2c4d4e12|\"G\"B4c4d12z4G4c4|\"Em\"e6e6d2B4d4e10|\"Am\"c4d4c12z4A4B4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c8B4c4d8c4d4|\"G\"e4f12d8z4G4|\"C\"e8d4c8d4e4d4|\"C\"c16\"C7\"z8c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f10e2e20|\"G\"d6d2c4d8z4c4d4|\"Em\"e10d2e20|\"Am\"c6c2B4c8z4c4d4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"e4f4f12e4d4e4|\"G7sus4\"d4e4f4d4-\"G7\"d8z4G4|\"F\"e6d2c8\"G\"c4d4e4d4|\"C\"c24z8|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"F\"z16\"G\"z16|\nV: Ins\ne10d2c4d4G4B4d4|\n",
+   "score_semitones": 0,
    "sampling": {
     "music": {
      "temperature": 0.8,
      "top_k": 50
     }
-   },
-   "abc": true,
-   "bpm": 84
+   }
   }
  }
 ]
