@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-LEAD = {"남": (66, "테너 색소폰"), "여": (40, "바이올린")}
+LEAD = {"남": (66, "테너 색소폰"), "여": (40, "바이올린(실제 녹음)")}
 LEVEL = {"trot": -11.5, "ballad": -12.0}
 
 
@@ -46,11 +46,12 @@ def make(tune, folder, band_dir, instruments):
     """instruments는 K-BAND의 get_instruments.sh로 받은 악기 폴더."""
     sys.path.insert(0, str(band_dir.resolve()))
     import soundfile as sf
-    from kband import mix as BM, render as R
+    from kband import mix as BM, render as R, sampler as S
     from kband.arrange import Arranger
     from kband.check import clashes
     from kband.realise import realise
     from kband.song import Song
+    from make import credits
     song = Song(folder / "반주악보.json")
     loud = [s.name for s in tune.secs if s.kind in ("후렴", "맺음")]
     song.edits.append(dict(track="lead", sections=loud, gain=2.5))   # 후렴에서 반주가 커지는 만큼 가락도 키운다
@@ -60,10 +61,18 @@ def make(tune, folder, band_dir, instruments):
     R.PATCH[tune.style]["lead"] = (0, prog)
     BM.MIX[tune.style]["lead"] = (LEVEL[tune.style], 0, .22, 110, [("pk", 2600, 2, .9)], 2)
     work = folder / "tracks"
-    y, dry = BM.mix(song, realise(song, arr.p, instruments, work), arr.fx)
+    stems = realise(song, {k: p for k, p in arr.p.items() if k != "lead" or tune.voice == "남"}, instruments, work)
+    if tune.voice == "여":                                   # 바이올린은 실제 녹음으로, 음 사이를 미끄러지며 잇는다
+        repo = S.cleared_repo("VSCO2_CE", instruments / "vsco" / "r")
+        line = [(t / 4, d / 4, p, {"여리게": 80, "세게": 112}.get(tech, 98)) for t, d, p, _, _, _, tech in tune.notes()]
+        x = S.sing(S.sfz(repo, "SViolinVib.sfz"), line, song.bpm, int((song.seconds + R.TAIL) * R.SR), 1)
+        stems["lead"] = work / "lead_take.npy"
+        np.save(stems["lead"], x.astype("f4"))
+    y, dry = BM.mix(song, stems, arr.fx)
     mp3 = folder / f"{tune.title}.mp3"
     sf.write(folder / "mix.wav", y, R.SR, subtype="PCM_24")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", folder / "mix.wav", "-b:a", "192k", "-metadata", f"title={tune.title}", mp3], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", folder / "mix.wav", "-b:a", "192k", "-metadata", f"title={tune.title}",
+                    "-metadata", "comment=" + credits(tune.style, list(stems) + ["glock"]), mp3], check=True)
     beat = 60 / song.bpm * R.SR
     span = {s.name: (int(s.bar * 4 * beat), int((s.bar + s.bars) * 4 * beat)) for s in tune.secs}
     top, rest = np.load(dry["lead"], mmap_mode="r"), np.zeros((len(y), 2), "f4")

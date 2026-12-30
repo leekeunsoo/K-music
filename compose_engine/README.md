@@ -22,7 +22,7 @@ python3 -m pytest tests
 | `kcompose/critic.py` | 뻔히 나쁜 가락을 거르는 채점 |
 | `kcompose/parts.py` | 전주와 간주, 노래 사이 가락, 현의 대선율, 마지막 후렴 전조 |
 | `kcompose/export.py` | 아래 악보 파일들 |
-| `listen.py` | 가락을 색소폰(남)이나 바이올린(여)으로 연주하고 반주와 섞는다 |
+| `listen.py` | 가락을 색소폰(남, 기존 음색)이나 바이올린(여, 실제 녹음)으로 연주하고 반주와 섞는다 |
 
 ## 나오는 파일
 
