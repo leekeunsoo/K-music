@@ -9,19 +9,23 @@ def sec(name,bars,ins=None):
     for i in range(0,n,4):
         o+='V: Vocal\n'+'|'.join(bars[i:i+4])+'|\nV: Ins\n'+'|'.join(ins[i:i+4])+'|\n'
     return o
-head='X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=72\nV: Vocal clef=treble name="Vocal Melody" snm="Vocal"\nV: Ins clef=treble name="Ins Melody" snm="Inst."\nK:C\n'
+head='X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=76\nV: Vocal clef=treble name="Vocal Melody" snm="Vocal"\nV: Ins clef=treble name="Ins Melody" snm="Inst."\nK:C\n'
 s=head
 s+=sec('intro',['"F"z32','"G"z32'],['e10d2c4d4e12','d16z16'])
 s+=sec('verse',[
- '"C"z4E4E2G4G2A4G6E6',
- '"G/B"z4D4G6E2D4D8z4',
- '"Am"z2C4D2E4E4G4E2A4G4z2',
- '"F"F4F2E2F6G2"G"A4G8z4',
- '"C"z2E4E2G4G2A4G2E4G6z2',
- '"Em"G2B4A2G4G4A4G2E6z4',
- '"F"A2A4A2c4A2G2A4G4F4z2E2',
- '"G"F2G4A4G2B4A2G4A2G8-',
- '"G"G8z8"E7"z16'],['Z']*8+['z16G4A4B4d4'])
+ '"C"E4D4E6G2A16',
+ '"G/B"G6E10z8D4E4',
+ '"Am"G4c12A16',
+ '"Em"z24D4E4',
+ '"F"F6F2A8G4F4A8',
+ '"C/E"z8G4E4G8c8',
+ '"Dm7"A4c12"G"B16',
+ '"G7sus4"z16"G7"z8G4G4',
+ '"Am"c6B2A4G4A4c8G4',
+ '"Em"B6A2G4A4B4G4E4z4',
+ '"F"A4A4c2c4d2c4A4c4A4',
+ '"G"z2G2A4B4d6B2c4d4e4',
+ '"G"d4B12"E7"z16'],['Z']*3+['z8B4d4z16']+['Z']*3+['z4G4B4d4z16']+['Z']*4+['z16^G4B4d4e4'])
 s+=sec('pre-chorus',[
  '"Am"A4A2B2c6B2A4B4c4z4',
  '"Em"B4B2d4B2G4A2B6B4z4',
@@ -29,14 +33,14 @@ s+=sec('pre-chorus',[
  '"G"B4d4B2d6c2d14-',
  '"G7sus4"d12z4"G7"z8G4c4'])
 s+=sec('chorus',[
- '"F"e10d2c4d4e12','"G"B4c4d12z4G4c4',
- '"Em"e6e6d2B4d4e10','"Am"c4d4c12z4A4B4',
- '"F"c8B4c4d8c4d4','"G"e4f12d8z4G4',
+ '"F"f12e4d4c4d8','"G"d4B4d12z4G4c4',
+ '"Em"e10e6d4B4d4d4','"Am"c4d4c12z4A4B4',
+ '"F"c8B4c4d8c4d4','"G"e4f16d4z4G4',
  '"C"e8d4c8d4e4d4','"C"c16"C7"z8c4d4',
- '"F"f10e2e20','"G"d6d2c4d8z4c4d4',
- '"Em"e10d2e20','"Am"c6c2B4c8z4c4d4',
- '"Dm7"e4f4f12e4d4e4','"G7sus4"d4e4f4d4-"G7"d8z4G4',
- '"F"e6d2c8"G"c4d4e4d4','"C"c24z8'])
+ '"F"f12e4c16','"G"d8d4e4d4z4c4d4',
+ '"Em"e12d4B16','"Am"c8c4d4c4z4c4d4',
+ '"Dm7"e4f4f12e4d4e4','"G7sus4"f4e4d4g4-"G7"g8z4G4',
+ '"F"e8d4c4"G"c4d4e4d4','"C"c24z8'])
 s+=sec('interlude',['"F"z16"G"z16'],['e10d2c4d4G4B4d4'])
 lyr='''[Intro - Electric Guitar Melody, Full Band]
 
@@ -65,7 +69,7 @@ lyr='''[Intro - Electric Guitar Melody, Full Band]
 조금 늦어도 좋습니다
 다시 그대 손을 잡을 수 있다면
 이 길이면 충분합니다'''
-P=K.parse(s); N=P['notes']; T=60/72/8; i=0
+P=K.parse(s); N=P['notes']; T=60/76/8; i=0
 print('bars',P['bars'],'sec',P['bars']*32*T, X.check(s,lyr))
 for l in K.lyric_lines(lyr):
     c=re.findall('[가-힣]',l); ns=N[i:i+len(c)]; i+=len(c)
@@ -80,7 +84,7 @@ print('median verse',med(ve)-12,'chorus',med(ch)-12,'max',max(n[2] for n in N)-1
 jobs=[]
 # 목소리 설명과 편곡 설명은 합격한 「그대에게 닿는 날」 그대로. A는 직접 쓴 가락, B는 엔진이 지은 가락
 for k in range(2):
-    j=copy.deepcopy(base); j.update(lyrics=lyr,duration=110,seed=8100+k,score=s); jobs.append(dict(name=f'하늘에닿는길_A{k+1}',job=j))
+    j=copy.deepcopy(base); j.update(lyrics=lyr,duration=117,seed=8100+k,score=s); jobs.append(dict(name=f'하늘에닿는길_A{k+1}',job=j))
 for k in range(4):
-    j=copy.deepcopy(base); del j['score'],j['score_semitones']; j.update(lyrics=lyr,duration=110,seed=8200+k,abc=True,bpm=84); jobs.append(dict(name=f'하늘에닿는길_B{k+1}',job=j))
+    j=copy.deepcopy(base); del j['score'],j['score_semitones']; j.update(lyrics=lyr,duration=117,seed=8200+k,abc=True,bpm=84); jobs.append(dict(name=f'하늘에닿는길_B{k+1}',job=j))
 json.dump(jobs,open('flash_engine/jobs/하늘에닿는길_1절_2026-12-30.json','w'),ensure_ascii=False,indent=1)
