@@ -42,7 +42,7 @@ def move(line, t):
 
 
 @torch.no_grad()
-def render(net, lines, who, seed, vocode, keys=0, steps=16, temp=.6, dev="cpu", loose=.5):
+def render(net, lines, who, seed, vocode, keys=0, steps=16, temp=.25, dev="cpu", loose=.5):
     """한 덩이를 부른다. (소리, 첫 음표보다 앞선 시간)"""
     t0 = lines[0]["notes"][0][0]
     ls = [express.shift(move(ln, HEAD - t0)) for ln in lines]
@@ -66,6 +66,8 @@ def render(net, lines, who, seed, vocode, keys=0, steps=16, temp=.6, dev="cpu", 
     b["who"] = who[None].to(dev)
     h = net.read(b)
     want = net.dur(h)[0, :, 0].clamp(np.log(.02), np.log(.22)).exp().tolist()
+    # 배운 자료는 글자마다 0.55초쯤이다. 그보다 빠른 노래에서는 자음을 줄여야 모음이 들린다
+    want = [w * min(1., max(.5, ((x["b"] - x["a"]) / .55) ** .6)) if S.kind(x) in (1, 3, 4) else w for w, x in zip(want, tok)]
     fr = S.place(tok, want, audio.FPS)
     T = sum(fr)
     b.update(up(data.frame_side(tok, fr, ns)))
