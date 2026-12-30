@@ -1,0 +1,30 @@
+{
+  "instruments": {
+    "MuseScore_General_HQ": {
+      "status": "allowed",
+      "path": "/usr/share/sounds/sf2/MuseScore_General_Full.sf2",
+      "sha256": "59287cbb0f424ec76d1bc269eee40dfe0b02252588d72eb016b5d2382e710a8f",
+      "install": "apt-get install musescore-general-soundfont-lossless",
+      "version": "0.2.1-1 (Ubuntu 24.04 universe)",
+      "license": "MIT (일부 샘플 CC0, 퍼블릭 도메인)",
+      "evidence": "/usr/share/doc/musescore-general-soundfont-lossless/copyright",
+      "checked": "2026-12-30",
+      "commercial_use": "MIT 문구가 사용·수정·배포·판매를 허용. 악기 파일 자체를 배포할 때는 저작권 표시와 MIT 전문을 함께 넣어야 함",
+      "credits": [
+        "FluidR3 GM: Copyright (c) 2000-2002, 2008 Frank Wen",
+        "FluidR3Mono: Copyright (c) 2014-2017 Michael Cowgill",
+        "MuseScore_General: Copyright (c) 2018-2021 S. Christian Collins",
+        "Temple Blocks: Copyright (c) 2002 Ethan Winer",
+        "Drumline Cymbals: Copyright (c) 2016 Michael Schorsch",
+        "MuseScore Drumline (CC0): S. Christian Collins, Amir Oosman",
+        "VSCO 2 CE strings (CC0): Sam Gossner, Simon Dalzell, Elan Hickler",
+        "VCSL cymbals (CC0): Sam Gossner"
+      ],
+      "remaining_risk": "FluidR3 제작자는 일부 샘플을 '퍼블릭 도메인에서 구했다'고만 적었고 샘플별 출처 목록은 확인하지 못함"
+    }
+  },
+  "blocked": {
+    "Slakh2100": "제3자 권리 확인 전 학습 금지 (이 엔진은 학습을 하지 않으며 사용하지도 않음)",
+    "hydrogen-drumkits": "GPL과 CC BY-SA가 섞여 있어 사용하지 않음"
+  }
+}
