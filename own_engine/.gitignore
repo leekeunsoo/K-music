@@ -1,0 +1,6 @@
+__pycache__/
+*.pt
+*.wav
+*.flac
+out/
+.pytest_cache/
