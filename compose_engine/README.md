@@ -5,12 +5,12 @@
 ```bash
 pip install -r requirements.txt
 python3 compose.py songs/첫차가올때까지.txt out/ --style trot --mode minor --seeds 1-8 --keep 3   # 악보만, 10초쯤
-python3 compose.py songs/돌담에기대어.txt out/ --style ballad --voice 여 --seeds 1 --band ../band_engine   # MP3까지, 1분쯤
+python3 compose.py songs/돌담에기대어.txt out/ --style ballad --voice 여 --seeds 1 --band ../band_engine --instruments 악기폴더   # MP3까지
 python3 sheet.py out/돌담에기대어_1        # 가사가 붙은 악보 PDF (abcm2ps, librsvg2-bin, fonts-nanum)
 python3 -m pytest tests
 ```
 
-`--band`에는 자체 반주 엔진 K-BAND(PR 8) 폴더를 줍니다. 220초 곡의 MP3에는 메모리가 10GB쯤 필요하니 한 번에 한 곡만 만듭니다.
+`--band`에는 자체 반주 엔진 K-BAND(PR 8, 커밋 caf481d 이후) 폴더를, `--instruments`에는 그 엔진의 `get_instruments.sh`로 받은 악기 폴더를 줍니다.
 
 | 파일 | 하는 일 |
 |---|---|

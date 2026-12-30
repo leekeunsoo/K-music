@@ -1,12 +1,12 @@
 """가락을 악기로 연주하고 자체 반주 엔진(K-BAND)의 반주와 섞어 MP3로 만든다. 사람 목소리는 내지 않는다."""
 import json
+import shutil
 import subprocess
 import sys
 
 import numpy as np
 
 LEAD = {"남": (66, "테너 색소폰"), "여": (40, "바이올린")}
-KEEP = False                                                 # 시험할 때 가락만 따로 남긴다
 LEVEL = {"trot": -11.5, "ballad": -12.0}
 
 
@@ -42,66 +42,41 @@ def lead(arr, tune):
         end = (t + d, p)
 
 
-def make(tune, folder, band_dir):
+def make(tune, folder, band_dir, instruments):
+    """instruments는 K-BAND의 get_instruments.sh로 받은 악기 폴더."""
     sys.path.insert(0, str(band_dir.resolve()))
     import soundfile as sf
     from kband import mix as BM, render as R
     from kband.arrange import Arranger
     from kband.check import clashes
+    from kband.realise import realise
     from kband.song import Song
-    from kband.theory import pc
-    path = folder / "반주악보.json"
-    spec = json.loads(path.read_text(encoding="utf-8"))
-    song = Song(path)
-    kind = {s["name"]: s["kind"] for s in spec["sections"]}
-    key = {s["name"]: pc(s["key"]) for s in spec["sections"]}
-    names = [b.sec for b in song.bars]
-    for b in song.bars:                                      # K-BAND는 번호 없는 이름으로 편성을 고른다
-        b.sec, b.next_sec = kind[b.sec], kind.get(b.next_sec)
-
-    class Mine(Arranger):
-        def gliss(self, t, *a, **k):                         # 전조한 뒤에는 새 조의 음계로 훑는다
-            keep, self.s.key = self.s.key, key[names[min(len(names) - 1, int(t // 4) + 1)]]
-            super().gliss(t, *a, **k)
-            self.s.key = keep
-
-    arr = Mine(song).run()
-    band = [k for k in arr.p if arr.p[k].notes]
+    song = Song(folder / "반주악보.json")
+    loud = [s.name for s in tune.secs if s.kind in ("후렴", "맺음")]
+    song.edits.append(dict(track="lead", sections=loud, gain=2.5))   # 후렴에서 반주가 커지는 만큼 가락도 키운다
+    arr = Arranger(song).run()
     prog, inst = LEAD[tune.voice]
     lead(arr, tune)
     R.PATCH[tune.style]["lead"] = (0, prog)
     BM.MIX[tune.style]["lead"] = (LEVEL[tune.style], 0, .22, 110, [("pk", 2600, 2, .9)], 2)
-    stems = {}
-    for k in [k for k in arr.p if arr.p[k].notes]:            # 긴 곡은 악기 소리를 디스크에 두고 읽어 메모리를 아낀다
-        np.save(folder / "tracks.npy", R.render(song, {k: arr.p[k]}, folder / "tracks")[k].astype("f4"))
-        (folder / "tracks.npy").rename(folder / "tracks" / f"{k}.npy")
-        stems[k] = np.load(folder / "tracks" / f"{k}.npy", mmap_mode="r")
-    env = np.full(len(stems["lead"]), 1.0)                    # 후렴에서 반주가 커지는 만큼 가락도 키운다
-    for s in tune.secs:
-        if s.kind in ("후렴", "맺음"):
-            a, z = (int(x * 4 * 60 / song.bpm * R.SR) for x in (s.bar, s.bar + s.bars))
-            env[a:z] = 10 ** (2.5 / 20)
-    if KEEP:
-        sf.write(folder / "lead.wav", stems["lead"], R.SR)
-    stems["lead"] = stems["lead"] * env[:, None]
-    y, done = BM.mix(song, stems, arr.fx)
+    work = folder / "tracks"
+    y, dry = BM.mix(song, realise(song, arr.p, instruments, work), arr.fx)
     mp3 = folder / f"{tune.title}.mp3"
     sf.write(folder / "mix.wav", y, R.SR, subtype="PCM_24")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", folder / "mix.wav", "-b:a", "192k", "-metadata", f"title={tune.title}", mp3], check=True)
     beat = 60 / song.bpm * R.SR
-    level = {}
-    for s in tune.secs:
-        level[s.name] = round(BM.loud(y[int(s.bar * 4 * beat):int((s.bar + s.bars) * 4 * beat)]), 1)
-    rest = sum(v for k, v in done.items() if k != "lead")
-    gap = {}
-    for s in tune.secs:
-        if s.lines:
-            a, z = int(s.bar * 4 * beat), int((s.bar + s.bars) * 4 * beat)
-            gap[s.name] = round(BM.loud(done["lead"][a:z]) - BM.loud(rest[a:z]), 1)
+    span = {s.name: (int(s.bar * 4 * beat), int((s.bar + s.bars) * 4 * beat)) for s in tune.secs}
+    top, rest = np.load(dry["lead"], mmap_mode="r"), np.zeros((len(y), 2), "f4")
+    for k, f in dry.items():
+        if k != "lead":
+            rest += np.load(f, mmap_mode="r")
+    level = {k: round(BM.loud(y[a:z]), 1) for k, (a, z) in span.items()}
+    gap = {s.name: round(BM.loud(np.array(top[slice(*span[s.name])], float)) - BM.loud(rest[slice(*span[s.name])].astype(float)), 1)
+           for s in tune.secs if s.lines}
+    hit = clashes(song, arr.p)
     rep = dict(가락악기=inst, 전체크기=round(BM.loud(y), 1), 최고점=round(20 * np.log10(np.abs(y).max()), 2), 부분별크기=level,
-               가락이_반주보다_큰_정도=gap, 화음충돌=[c for c in clashes(song, {k: arr.p[k] for k in band})], 가락충돌=clashes(song, {"lead": arr.p["lead"]}))
+               가락이_반주보다_큰_정도=gap, 화음충돌=[c for c in hit if c[0] != "lead"], 가락충돌=[c for c in hit if c[0] == "lead"])
     (folder / "소리점검.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
-    import shutil
-    shutil.rmtree(folder / "tracks")
+    shutil.rmtree(work)
     (folder / "mix.wav").unlink()
     return rep
