@@ -78,12 +78,9 @@ def med(ns):
     a=sorted(sum([[n[2]]*n[1] for n in ns],[])); return a[len(a)//2]
 print('median verse',med(ve)-12,'chorus',med(ch)-12,'max',max(n[2] for n in N)-12,'min',min(n[2] for n in N)-12)
 jobs=[]
-for k in range(3):
+# 목소리 설명과 편곡 설명은 합격한 「그대에게 닿는 날」 그대로. A는 직접 쓴 가락, B는 엔진이 지은 가락
+for k in range(2):
     j=copy.deepcopy(base); j.update(lyrics=lyr,duration=110,seed=8100+k,score=s); jobs.append(dict(name=f'하늘에닿는길_A{k+1}',job=j))
-# 목소리만 떼기 쉽게 반주를 피아노 하나로 줄인 설정. 목소리 설명은 합격본과 같다
-i0=base['caption'].index('Deep round bass'); cap=base['caption'][:i0]+'Accompanied only by a sparse, quiet solo piano; no drums, no bass, no guitars, no strings, no backing vocals. Dry, close lead vocal far up front.'
-plan='An intimate Korean ballad for one male singer and a quiet solo piano. A warm, low male voice sings the verse in a firm chest voice, rises through the pre-chorus, and opens into a big, full-voiced, longing chorus with long sustained notes. The piano only holds soft chords; there are no drums, bass, guitars, strings or harmony vocals.'
-plain=re.sub(r'\[(Verse 1|Pre-Chorus|Chorus|Intro)[^\]]*\]',lambda m:{'Intro':'[Intro - Solo Piano]','Verse 1':'[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Solo Piano]','Pre-Chorus':'[Pre-Chorus - Rising Vocal, Solo Piano]','Chorus':'[Chorus - Powerful Chest Voice, Solo Piano]'}[m[1]],lyr)
-for k in range(3):
-    j=copy.deepcopy(base); j.update(caption=cap,plan_caption=plan,lyrics=plain,duration=110,seed=8100+k,score=s); jobs.append(dict(name=f'하늘에닿는길_P{k+1}',job=j))
+for k in range(4):
+    j=copy.deepcopy(base); del j['score'],j['score_semitones']; j.update(lyrics=lyr,duration=110,seed=8200+k,abc=True,bpm=84); jobs.append(dict(name=f'하늘에닿는길_B{k+1}',job=j))
 json.dump(jobs,open('flash_engine/jobs/하늘에닿는길_1절_2026-12-30.json','w'),ensure_ascii=False,indent=1)
