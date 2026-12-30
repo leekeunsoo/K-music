@@ -21,7 +21,7 @@ from staged import API, call
 
 
 def folder(i):
-    return next(iter(glob.glob(f"/root/**/versions/{i}", recursive=True)))
+    return next(iter(glob.glob(f"/root/**/versions/{i}", recursive=True, include_hidden=True)))
 
 
 def upload(path):

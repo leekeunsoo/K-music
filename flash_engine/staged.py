@@ -58,7 +58,7 @@ def make(q, out, env):
         open(f + ".flac.part", "wb").write(a)
         os.rename(f + ".flac.part", f + ".flac")
         rec["sha256"] = hashlib.sha256(a).hexdigest()
-        folder = next(iter(glob.glob(f"/root/**/versions/{i}", recursive=True)), None)
+        folder = next(iter(glob.glob(f"/root/**/versions/{i}", recursive=True, include_hidden=True)), None)
         if folder:
             shutil.copytree(folder, f"{out}/sessions/{i}")
             rec["session"] = f"sessions/{i}"
