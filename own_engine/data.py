@@ -1,8 +1,8 @@
 """녹음과 악보를 학습 재료로. 재료 목록(manifest.json)의 한 줄:
 
-    {"wav": "a001.wav", "score": "a001.json", "singer": "S01", "consent": "S01-2027-01", "source": "studio"}
+    {"wav": "a001.wav", "score": "a001.json", "singer": "S01", "rights": "권리 장부의 이름"}
 
-consent(허락서 번호)가 없거나 source가 직접 녹음(studio)이 아니면 읽지 않는다. 남의 엔진이 부른 노래가 섞이는 것을 막기 위해서다.
+권리 장부(rights.json)에서 허락이 확인되지 않은 자료는 읽지 않는다.
 """
 import json
 import math
@@ -12,20 +12,21 @@ import numpy as np
 import torch
 
 import audio
+import rights
 import score as S
 
-ALLOWED = {"studio"}
 
-
-def manifest(path):
-    root, rows = os.path.dirname(os.path.abspath(path)), json.load(open(path, encoding="utf-8"))
-    for r in rows:
-        if not r.get("consent"):
-            raise PermissionError(f"{r['wav']}: 허락서 번호(consent)가 없어 학습에 쓸 수 없습니다")
-        if r.get("source") not in ALLOWED:
-            raise PermissionError(f"{r['wav']}: 직접 녹음(studio)이 아닌 소리는 학습에 쓸 수 없습니다")
+def rows(path):
+    root, out = os.path.dirname(os.path.abspath(path)), json.load(open(path, encoding="utf-8"))
+    for r in out:
         r["wav"], r["score"] = os.path.join(root, r["wav"]), os.path.join(root, r["score"])
-    return rows
+    return out
+
+
+def manifest(path, place, book=None):
+    """학습에 써도 되는 목록과, 자료마다 적어야 할 출처."""
+    out = rows(path)
+    return out, rights.train_ok([r.get("rights") or "" for r in out], place, book)
 
 
 def guide(notes, T, hold=True):

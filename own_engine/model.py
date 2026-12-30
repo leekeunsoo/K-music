@@ -56,10 +56,11 @@ class Flow(nn.Module):
         return y * mask[..., None]
 
     def loss(self, x, c, mask, har=None):
-        t = torch.rand(len(x), device=x.device)
+        n = len(x)
+        t = (torch.randperm(n, device=x.device) + torch.rand(n, device=x.device)) / n      # 0~1을 고르게
         z = torch.randn_like(x)
         y = z + (x - z) * t[:, None, None]
-        w = 1 / (1 - t).clamp(min=.1) ** 2                       # 속도 오차로 바꾼 무게
+        w = 1 / (1 - t).clamp(min=.2) ** 2                       # 속도 오차로 바꾼 무게
         e = ((self(y, t, c, mask, har) - x) ** 2).mean(-1) * mask
         return (e * w[:, None]).sum() / mask.sum()
 
@@ -102,16 +103,21 @@ class Singer(nn.Module):
         s = self.stat[:, :3] if k == "perf" else self.stat[:, 3:]
         return x * s[1] + s[0]
 
+    def singer(self, b):
+        """가수 번호, 또는 여러 가수를 섞는 비율. 섞으면 어느 한 사람도 아닌 새 음색이 된다."""
+        w = b["who"]
+        return (w @ self.who.weight if w.is_floating_point() else self.who(w))[:, None]
+
     def read(self, b):
         pad = b["ph"] == 0
-        h = self.ph(b["ph"]) + self.word(b["word"]) + self.num(b["num"]) + self.who(b["who"])[:, None]
+        h = self.ph(b["ph"]) + self.word(b["word"]) + self.num(b["num"]) + self.singer(b)
         h = h + wave(torch.arange(h.shape[1], device=h.device).float(), self.d)
         return self.enc(h, src_key_padding_mask=pad)
 
     def frames(self, h, b):
         """음소를 프레임으로 펼친다. b[ix]: 프레임마다 음소 번호, b[pos]: 음소 안과 음표 안의 자리."""
         x = torch.gather(h, 1, b["ix"][..., None].expand(-1, -1, self.d))
-        return x + self.pos(b["pos"]) + self.tech(b["tech"]) + self.who(b["who"])[:, None]
+        return x + self.pos(b["pos"]) + self.tech(b["tech"]) + self.singer(b)
 
     def cond_perf(self, x, b):
         return self.pc(x + self.f0(wave(b["note"] * 4, self.d)))

@@ -51,7 +51,7 @@ def one(wav, sc):
 
 
 def main(man, out):
-    rows, res = data.manifest(man), {}
+    rows, res = data.rows(man), {}
     for r in rows:
         res[os.path.basename(r["wav"])] = one(r["wav"], json.load(open(r["score"], encoding="utf-8")))
     json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

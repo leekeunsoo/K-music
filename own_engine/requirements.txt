@@ -1,4 +1,9 @@
-torch
-numpy
+torch==2.16.0
+numpy==2.5.3
 scipy
 soundfile
+pytest
+# 아래는 BigVGAN 코드가 부르는 것
+librosa
+huggingface_hub
+matplotlib

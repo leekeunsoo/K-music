@@ -95,7 +95,7 @@ def make(lines, out, lo, hi, minutes, guides=False, seed=1):
         json.dump(sc, open(os.path.join(out, n + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
         if guides:
             sf.write(os.path.join(out, n + "_안내음.flac"), guide(sc), audio.SR)
-        rows.append(dict(wav=n + ".wav", score=n + ".json", singer="", consent="", source="studio"))
+        rows.append(dict(wav=n + ".wav", score=n + ".json", singer="", rights=""))
         book.append(f"| {n} | {l} | {sc['bpm']} | {tech or '기본'} | {('낮게', '가운데', '높게')[band]} |")
         sec += sum(x[1] for x in S.notes(sc)); i += 1
     json.dump(rows, open(os.path.join(out, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)

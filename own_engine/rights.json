@@ -1,0 +1,122 @@
+{
+ "aihub-465": {
+  "name": "다화자 가창 데이터",
+  "ask": "미디어젠 02-6429-7144 lhs90@mediazen.co.kr / AI 허브 aihub@aihub.kr",
+  "credit": "다화자 가창 데이터, 한국지능정보사회진흥원 AI 허브(aihub.or.kr)",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": null,
+   "train_abroad": null,
+   "service": null,
+   "sell_model": null,
+   "sell_song": null,
+   "voice": null
+  }
+ },
+ "aihub-473": {
+  "name": "다음색 가이드보컬 데이터",
+  "ask": "메타빌드 02-6901-3864 hatemintchoco@metabuild.co.kr / AI 허브 aihub@aihub.kr",
+  "credit": "다음색 가이드보컬 데이터, 한국지능정보사회진흥원 AI 허브(aihub.or.kr)",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": null,
+   "train_abroad": null,
+   "service": null,
+   "sell_model": null,
+   "sell_song": null,
+   "voice": null
+  }
+ },
+ "flash": {
+  "name": "ACE Music v1 Flash가 부른 노래",
+  "why": "다른 모델 학습 금지 (대표 결정)",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "heartmula": {
+  "name": "HeartMuLa가 부른 노래",
+  "why": "다른 엔진이 부른 노래는 배우지 않음",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "suno": {
+  "name": "Suno, 뮤직풀 등 남의 서비스가 부른 노래",
+  "why": "다른 엔진이 부른 노래는 배우지 않음",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "tts": {
+  "name": "말하는 AI 목소리",
+  "why": "2026-12-30 대표 결정으로 사용 금지",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "csd": {
+  "name": "Children's Song Dataset",
+  "why": "CC BY-NC-SA 4.0, 비영리만",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "gtsinger": {
+  "name": "GTSinger",
+  "why": "CC BY-NC-SA 4.0, 비영리만",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ }
+}
