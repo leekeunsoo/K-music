@@ -4,7 +4,9 @@
 
 시험.json: source(합격 음원), sha256, vocal(분리한 보컬 opus), short(합격본 작업), long(긴 악보 작업),
 cuts([[이을 초, 시드], ...]), voice(start, lyrics, job, seeds)
-이미 음원을 토큰으로 바꾸는 인코더가 깔려 있어야 한다(acemusic setup --audio-encoder). 내부 시험용이다.
+source 대신 session(생성 기록 폴더)을 주면 음원을 다시 읽지 않고 그 기록에 바로 이어 부른다. 이때 audio와 sha256이
+있으면 합격한 음원의 해시를 먼저 확인한다. voice는 없어도 된다.
+source를 쓸 때는 이미 음원을 토큰으로 바꾸는 인코더가 깔려 있어야 한다(acemusic setup --audio-encoder). 내부 시험용이다.
 """
 import glob
 import hashlib
@@ -49,21 +51,28 @@ def paused_long(job, limit=150):
 def main(plan, out, most):
     t0, q, env = time.time(), json.load(open(plan)), dict(info=call("/api/info"))
     os.makedirs(out + "/sessions", exist_ok=True)
-    a = open(q["source"], "rb").read()
+    a = open(q.get("source") or q["audio"], "rb").read()
     assert hashlib.sha256(a).hexdigest() == q["sha256"], "합격본의 해시가 다르다"
-    src = upload(q["source"])
-    call(f"/api/sessions/{src}/song", {"caption": q["short"]["caption"], "lyrics": q["short"]["lyrics"]})
-    print("GEN 인코딩", call(f"/api/sessions/{src}/encode", {}), flush=True)
+    if "session" in q:
+        base = q["session"]
+        print("GEN 저장된 생성 기록", carry.newest(base).name, flush=True)
+    else:
+        src = upload(q["source"])
+        call(f"/api/sessions/{src}/song", {"caption": q["short"]["caption"], "lyrics": q["short"]["lyrics"]})
+        print("GEN 인코딩", call(f"/api/sessions/{src}/encode", {}), flush=True)
+        base = folder(src)
     todo = []
     try:
         long = paused_long(q["long"])
         time.sleep(1)
-        print("GEN 옮김", carry.carry(folder(src), folder(long)), flush=True)
+        print("GEN 옮김", carry.carry(base, folder(long)), flush=True)
         todo += [dict(name=f"A{int(c)}_{k + 1}", retake=dict(id=long, seconds=c, seed=s)) for k, (c, s) in enumerate(q["cuts"])]
     except Exception as x:
         print("GEN ERR 이어 부르기 준비", repr(x), flush=True)
-    v = q["voice"]
+    v = q.get("voice")
     try:
+        if not v:
+            raise LookupError
         d = folder(src)
         os.makedirs(d + "/stems", exist_ok=True)
         shutil.copy(q["vocal"], d + "/stems/vocals.opus")
@@ -71,6 +80,8 @@ def main(plan, out, most):
         r = call(f"/api/sessions/{src}/reference", {"kind": "voice", "start": v["start"], "lyrics": v["lyrics"]})
         print("GEN 참조", json.dumps(r, ensure_ascii=False)[:300], flush=True)
         todo += [dict(name=f"B_{k + 1}", job={**v["job"], "voice": src, "seed": s}) for k, s in enumerate(v["seeds"])]
+    except LookupError:
+        pass
     except Exception as x:
         print("GEN ERR 참조", repr(x), flush=True)
     for j in todo:
