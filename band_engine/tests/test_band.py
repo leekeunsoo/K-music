@@ -13,7 +13,7 @@ from kband.render import DRUMS, PATCH
 from kband.song import Song
 from kband.theory import Chord, near, parse_line, voice
 
-SONGS = ["trot", "ballad"]
+SONGS = ["trot", "ballad", "trot_full", "ballad_full"]
 
 
 def arranged(name):
@@ -34,7 +34,7 @@ def test_theory():
 @pytest.mark.parametrize("name", SONGS)
 def test_song(name):
     s, a = arranged(name)
-    assert s.seconds == pytest.approx(60)
+    assert s.seconds == pytest.approx(60) if "full" not in name else 185 < s.seconds < 235
     assert clashes(s, a.p) == []
     assert all(t in DRUMS or t in PATCH[s.style] for t in a.p)
     assert all(t in mix.MIX[s.style] for t in a.p)
@@ -83,4 +83,41 @@ def test_rights_gate(tmp_path):
 
 def test_limiter():
     x = np.random.default_rng(0).standard_normal((48000, 2)) * .5
-    assert np.abs(mix.limit(x)).max() <= 10 ** (-1.8 / 20) * 1.02
+    assert np.abs(mix.limit(x)).max() <= 10 ** (-2.4 / 20) * 1.02
+
+
+def test_guitar_shapes_are_playable():
+    from kband.players import STRINGS, fingering
+    for name in "C C#m D/F# Em Fm F#7 G/B Am7 Bm7 Eb7 D7sus4 Bbm G#7 Am/E".split():
+        for region in (0, 1):
+            c = Chord(name)
+            f = fingering(c, region)
+            on = [(s, p) for s, p in enumerate(f) if p is not None]
+            frets = [p - STRINGS[s] for s, p in on if p != STRINGS[s]]
+            assert len(on) >= 4 and max(frets) - min(frets) <= 3
+            assert c.third in {p % 12 for _, p in on} and {p % 12 for _, p in on} <= {*c.tones, c.bass}
+
+
+def test_form_repeats_and_transposes():
+    s = Song(ROOT / "songs/ballad_full.json")
+    a, b = s.starts["후렴"], s.starts["후렴3"]
+    assert (s.bars[b].chords[0][2].root - s.bars[a].chords[0][2].root) % 12 == 2
+    line = {round(n[0][0] / 4): [p for _, _, p, _ in n if p] for tr, _, n in s.lines if "violins" in tr}
+    assert [p + 2 for p in line[a]] == line[b]
+
+
+def test_edit_touches_only_one_track_and_section():
+    s = Song(ROOT / "songs/ballad.json")
+    s.edits = [{"track": "snare", "sections": ["후렴"], "gain": -6}, {"track": "harp", "mute": True}]
+    n, at = int(60 * 48000), lambda bar: int((bar + .5) * 4 * 60 / 84 * 48000)
+    assert mix.gate(s, "piano", n) is None
+    g = mix.gate(s, "snare", n)[:, 0]
+    assert g[at(6)] == pytest.approx(1) and g[at(14)] == pytest.approx(.501, abs=.01)
+    assert mix.gate(s, "harp", n).max() < 1e-4
+
+
+def test_unlisted_sample_library_is_refused(tmp_path):
+    from kband.sampler import cleared_repo
+    for name in ("없는악기", "AVL_Drumkits", "FSS_SteelStringGuitar"):
+        with pytest.raises(rights.RightsError):
+            cleared_repo(name, tmp_path)

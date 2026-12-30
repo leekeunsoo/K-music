@@ -1,0 +1,50 @@
+{
+  "title": "트로트 반주 완곡",
+  "style": "trot",
+  "bpm": 132,
+  "key": "A",
+  "mode": "minor",
+  "seed": 11,
+  "sections": [
+    {"name": "전주", "energy": 0.87, "chords": "Am | Am | Dm | Am | F | Dm | E7 | Am Am Am E7"},
+    {"name": "절", "energy": [0.35, 0.55], "chords": "Am | Am | Dm | Am | Dm | Am | B7 | E7"},
+    {"name": "절뒤", "energy": [0.5, 0.62], "chords": "Dm | Am | G | C | F | Dm | B7 | E7"},
+    {"name": "올림", "energy": [0.62, 0.84], "chords": "F | G | C | E7"},
+    {"name": "후렴", "energy": 1.0, "chords": "Am | Dm | G | C | F | Dm | E7 | Am | F | G | E7 | Am E7"},
+    {"name": "간주", "energy": 0.88, "chords": "Am | F | G | C | Dm | Am | E7 | Am Am Am E7"},
+    {"name": "올림조", "kind": "올림", "energy": [0.62, 0.84], "chords": "Dm | F | G | F7"},
+    {"name": "후렴끝", "kind": "후렴", "energy": 1.0, "chords": "F | G | Em | Am | Dm | E7 | Am | E7"},
+    {"name": "맺음", "energy": 1.0, "chords": "Am"}
+  ],
+  "form": [
+    {"use": "전주"},
+    {"use": "절"},
+    {"use": "절뒤"},
+    {"use": "올림"},
+    {"use": "후렴"},
+    {"use": "간주"},
+    {"use": "절", "name": "절2", "energy": [0.45, 0.6]},
+    {"use": "절뒤", "name": "절뒤2", "energy": [0.55, 0.68]},
+    {"use": "올림", "name": "올림2"},
+    {"use": "후렴", "name": "후렴2"},
+    {"use": "올림조"},
+    {"use": "후렴", "name": "후렴3", "transpose": 1},
+    {"use": "후렴끝", "transpose": 1},
+    {"use": "맺음", "transpose": 1}
+  ],
+  "lines": [
+    {"tracks": ["accordion", "trumpet", "flute"], "section": "전주", "vel": 104, "notes": "E5/.5 A5/.5 A5/.5 B5/.5 C6/1~ B5/.5 A5/.5 | E5/1.5~ D5/.25 C5/.25 D5/.5 E5/1.5 | F5/.5 F5/.5 A5/.5 F5/.5 E5/1~ D5/1 | C5/.5 D5/.5 E5/.5 C5/.5 A4/2 | A4/.5 C5/.5 F5/.5 A5/.5 G5/.5 F5/.5 E5/.5 C5/.5 | D5/.5 E5/.5 F5/.5 A5/.5 D5/2~ | E5/.25 F5/.25 E5/.25 D#5/.25 E5/.5 G#5/.5 B5/.5 A5/.5 G#5/.5 E5/.5 | A5/1~ E5/.5 C5/.5 A4/1 r/1"},
+    {"tracks": ["violins", "violins2"], "section": "전주", "vel": 84, "notes": "r/4 | r/2 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 D6/.25 C6/.25 B5/.25 | A5/4 | r/2 E5/.25 F5/.25 G5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 | F6/4 | D6/2 F6/2 | E6/4 | A5/1 r/3"},
+    {"tracks": ["accordion"], "section": "절", "vel": 88, "notes": "r/4 | r/2 E5/.25 D5/.25 C5/.25 D5/.25 E5/.5 A5/.5 | r/4 | r/2 C6/.25 B5/.25 A5/.5 E5/1~ | r/4 | r/2 A4/.25 C5/.25 D5/.25 E5/.25 G5/.5~ E5/.5 | r/4 | r/1 E5/.5 G#5/.5 B5/.5 D6/.5 C6/.25 B5/.25 G#5/.5"},
+    {"tracks": ["violins", "violins2"], "section": "올림", "vel": 88, "notes": "A5/3 G5/.5 F5/.5 | B5/3 A5/.5 G5/.5 | C6/2 E6/2 | E5/.25 F5/.25 G#5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 B5/.25 C6/.25 D6/.25 E6/.25 F6/.25 G#6/.25 A6/.25 B6/.25"},
+    {"tracks": ["violins", "violins2", "glock"], "section": "후렴", "vel": 100, "notes": "A5/3 B5/.5 C6/.5 | D6/2 A5/2 | B5/3 A5/.5 B5/.5 | C6/2 G5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 F6/.25 G6/.25 | A5/3 G5/.5 A5/.5 | F5/2 A5/1 D6/1 | B5/2 G#5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25 F6/.25 G#6/.25 | A6/2 E6/1 C6/1 | C6/2 A5/1 C6/1 | D6/2 B5/1 D6/1 | E6/3 D6/.5 B5/.5 | A5/1 r/1 E5/.25 F5/.25 G#5/.25 A5/.25 B5/.25 C6/.25 D6/.25 E6/.25"},
+    {"tracks": ["accordion", "flute"], "section": "후렴", "vel": 100, "notes": "r/4 | r/2 D5/.25 E5/.25 F5/.25 G5/.25 A5/1~ | r/4 | r/1 G5/.5 E5/.5 C5/.5 D5/.5 E5/.5 G5/.5 | r/4 | r/2 A5/.25 G5/.25 F5/.25 E5/.25 D5/1~ | r/4 | r/1 E5/.5 A5/.5 C6/.5 B5/.5 A5/.5~ E5/.5 | r/4 | r/2 G5/.25 A5/.25 B5/.25 C6/.25 D6/1~ | r/2 E6/.25 D6/.25 B5/.25 G#5/.25 E5/1 | A5/1~ r/1 E5/.5 G#5/.5 B5/.5 G#5/.5"},
+    {"tracks": ["accordion"], "section": "절뒤", "vel": 90, "notes": "r/4 | r/2 C5/.25 D5/.25 E5/.25 G5/.25 A5/1~ | r/4 | r/2 E5/.25 G5/.25 A5/.25 G5/.25 E5/1 | r/4 | r/2 F5/.25 E5/.25 D5/.25 E5/.25 F5/.5 A5/.5 | r/4 | r/1 E5/.5 G#5/.5 B5/.5 D6/.5 E6/1~"},
+    {"tracks": ["violins", "violins2"], "section": "절뒤", "vel": 78, "notes": "A5/4 | A5/2 E5/2 | B5/4 | G5/4 | A5/4 | F5/2 A5/2 | B5/2 D#5/1 F#5/1 | E5/2 G#5/2"},
+    {"tracks": ["accordion", "trumpet"], "section": "간주", "vel": 104, "notes": "A5/1.5~ G5/.5 E5/1 A5/1 | C6/1~ A5/.5 F5/.5 A5/2 | B5/1.5~ A5/.5 G5/1 B5/1 | C6/.5 B5/.5 C6/.5 D6/.5 E6/2~ | F6/1~ D6/.5 A5/.5 D6/1 F6/1 | E6/1~ C6/.5 A5/.5 E5/2 | G#5/.5 B5/.5 D6/.5 B5/.5 E6/1~ D6/.5 B5/.5 | A5/1~ C6/.5 B5/.5 A5/1 r/1"},
+    {"tracks": ["violins", "violins2"], "section": "간주", "vel": 84, "notes": "C6/4 | A5/2 C6/2 | D6/4 | E6/4 | D6/2 F6/2 | E6/4 | B5/2 E6/2 | C6/2 r/2"},
+    {"tracks": ["violins", "violins2"], "section": "올림조", "vel": 92, "notes": "F5/2 A5/2 | A5/2 C6/2 | B5/2 D6/2 | F5/.25 G5/.25 A5/.25 Bb5/.25 C6/.25 Db6/.25 Eb6/.25 F6/.25 C6/.25 Db6/.25 Eb6/.25 F6/.25 Gb6/.25 A6/.25 Bb6/.25 C7/.25"},
+    {"tracks": ["violins", "violins2", "glock"], "section": "후렴끝", "vel": 102, "notes": "A5/2 C6/2 | D6/3 B5/.5 D6/.5 | E6/2 B5/2 | C6/2 A5/2 | D6/2 F6/2 | E6/2 D6/1 B5/1 | C6/1 E6/1 A6/2 | G#6/2 E6/1 G#6/1"},
+    {"tracks": ["accordion", "flute"], "section": "후렴끝", "vel": 100, "notes": "r/4 | r/2 D5/.25 E5/.25 G5/.25 A5/.25 B5/1~ | r/4 | r/2 C6/.25 B5/.25 A5/.25 G5/.25 E5/1~ | r/4 | r/2 G#5/.25 B5/.25 D6/.25 E6/.25 D6/.5 B5/.5 | r/4 | E5/.5 G#5/.5 B5/.5 D6/.5 E6/2~"}
+  ]
+}

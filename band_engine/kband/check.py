@@ -41,11 +41,11 @@ def report(song, parts, y, mp3):
     return {
         "악보 길이(초)": round(song.seconds, 2), "여운 포함(초)": round(len(dec) / SR, 2),
         "크기 LUFS": round(loud(dec), 1), "최고점 dBTP": round(tp, 2),
-        "구간별 크기": level, "후렴-절 차이 dB": round(level["후렴"] - level["절"], 1),
+        "구간별 크기": level, "후렴-절 차이 dB": round(level["후렴"] - level["절"], 1) if {"후렴", "절"} <= set(level) else None,
         "대역 비중 dB": {n: round(band(a, z), 1) for n, a, z in
                      (("저음 30-120", 30, 120), ("중저 120-500", 120, 500), ("중 500-2k", 500, 2000),
                       ("중고 2k-6k", 2000, 6000), ("고음 6k-16k", 6000, 16000))},
         "좌우 폭(옆/가운데)": round(float(np.sqrt((s ** 2).mean() / (m ** 2).mean())), 2),
         "모노 상관": round(float(np.corrcoef(y.T)[0, 1]), 2),
-        "화음 충돌": clashes(song, parts), "트랙 수": sum(bool(p.notes) for p in parts.values()),
-        "음표 수": sum(len(p.notes) for p in parts.values())}
+        "화음 충돌": clashes(song, parts), "트랙 수": sum(bool(p.notes or p.strokes) for p in parts.values()),
+        "음표 수": sum(len(p.notes) + len(p.strokes) for p in parts.values())}

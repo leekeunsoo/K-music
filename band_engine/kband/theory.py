@@ -22,6 +22,16 @@ class Chord:
         self.third, self.fifth = self.tones[1], self.tones[2]
         self.bass = pc(m[3]) if m[3] else self.root
 
+    def moved(self, k):
+        """k반음 옮긴 코드."""
+        if not k:
+            return self
+        c = Chord.__new__(Chord)
+        c.name = f"{self.name}{k:+d}"
+        c.root, c.bass, c.third, c.fifth = ((x + k) % 12 for x in (self.root, self.bass, self.third, self.fifth))
+        c.tones = [(x + k) % 12 for x in self.tones]
+        return c
+
 
 def near(pitch_class, target):
     """target에 가장 가까운, 그 음이름의 MIDI 번호."""

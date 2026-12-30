@@ -4,8 +4,8 @@ from collections import defaultdict
 from .theory import SCALE, near, voice
 
 # 악기마다 소리가 차오르는 데 걸리는 시간(ms, 단음 측정값 기준). 그만큼 먼저 연주해 박자를 맞춘다
-EARLY = {"violins": 60, "violins2": 50, "violas": 65, "celli": 75, "basses": 70, "cello": 90, "horns": 35,
-         "trombones": 25, "accordion": 8, "brass": 12, "flute": 15}
+EARLY = {"violins": 60, "violins2": 55, "violas": 60, "celli": 25, "basses": 30, "cello": 25, "horns": 22,
+         "trombones": 10, "accordion": 8, "brass": 8, "flute": 15}
 
 KICK, SNARE, STICK, CLAP, HH, PEDAL, OPEN, CRASH, CRASH2, RIDE, TAMB, SHAKER = (
     36, 38, 37, 39, 42, 44, 46, 49, 57, 51, 54, 70)
@@ -18,12 +18,14 @@ DRUM_TRACK = {KICK: "kick", SNARE: "snare", STICK: "snare", CLAP: "clap", HH: "h
 class Part:
     def __init__(self):
         self.notes, self.cc, self.bend = [], [], []   # (박, 길이, 음, 세기) (박, 번호, 값) (박, 반음)
+        self.strokes = []                             # 통기타: (박, 코드, 세기, 내려치기, 죽이기)
 
 
 class Arranger:
     def __init__(self, song):
         self.s, self.r = song, random.Random(song.seed)
         self.p = defaultdict(Part)
+        self.fills = 0
         self.fx = []                                  # (종류, 박, 길이)
         self.ms = song.bpm / 60000                    # 1ms가 몇 박인지
 
@@ -52,17 +54,27 @@ class Arranger:
         for b in self.s.bars:
             if b.energy >= .95 and b.pos == 0 and b.n > 1:
                 self.fx.append(("impact", b.t, 2))
-            if b.next_sec and self.s.bars[b.i + 1].energy >= .95 and self.s.bars[b.i + 1].n > 1:
+            if b.next_sec and b.energy < .95 and self.s.bars[b.i + 1].energy >= .95 and self.s.bars[b.i + 1].n > 1:
                 self.fx.append(("riser", b.t, 4))
         return self
 
     # ---------- 드럼 ----------
     def fill(self, t, beats, v=100):
         """마지막 beats박을 스네어에서 탐으로 내려오며 점점 세게 채운다."""
-        n = int(beats * 4)
-        for i in range(n):
-            k = SNARE if i < n / 3 else TOMS[min(5, int((i - n / 3) / (n * 2 / 3) * 6))]
-            self.drum(t + i * .25, k, v * (.72 + .28 * i / n) * (1 if i % 2 == 0 else .82))
+        n, self.fills = int(beats * 4), self.fills + 1
+        kind = self.fills % 3
+        if kind == 1 and beats >= 1:                  # 셋잇단으로 굴리기
+            m = int(beats * 6)
+            for i in range(m):
+                self.drum(t + i / 6, SNARE if i % 6 < 2 else TOMS[min(5, 1 + i * 5 // m)], v * (.62 + .38 * i / m) * (1 if i % 3 == 0 else .8))
+        elif kind == 2 and beats >= 1:                # 킥과 주고받기
+            for i in range(n):
+                k = (SNARE, SNARE, KICK, TOMS[1 + (i // 4) % 4])[i % 4]
+                self.drum(t + i * .25, k, v * (.75 + .25 * i / n))
+        else:
+          for i in range(n):
+              k = SNARE if i < n / 3 else TOMS[min(5, int((i - n / 3) / (n * 2 / 3) * 6))]
+              self.drum(t + i * .25, k, v * (.72 + .28 * i / n) * (1 if i % 2 == 0 else .82))
         self.drum(t, KICK, v)
         self.drum(t + beats - .5, KICK, v)
 
@@ -107,7 +119,7 @@ class Arranger:
         if b.n == 1:
             self.drum(t, KICK, 112); self.drum(t, CRASH, 104)
             return
-        if b.sec == "전주":
+        if b.kind == "전주":
             if b.pos >= 2:
                 for i in range(8):
                     self.drum(t + i / 2, SHAKER, 50 if i % 2 else 36, 6)
@@ -148,12 +160,13 @@ class Arranger:
 
     def until_break(self, b):
         """후렴 바로 앞 마지막 박은 드럼과 달리는 현만 남기고 비운다."""
-        stop = 3 if b.next_sec == "후렴" and self.s.style == "trot" else 4
+        stop = 3 if b.next_kind == "후렴" and self.s.style == "trot" else 4
         return [(s, min(d, stop - s), c) for s, d, c in b.chords if s < stop]
 
     def gliss(self, t, beats, lo=60, hi=97):
         """하프가 조의 음계를 타고 낮은 데서 높은 데까지 훑는다."""
-        run = [p for p in range(lo, hi) if (p - self.s.key) % 12 in SCALE[self.s.mode]]
+        key = self.s.bars[int(t // 4)].key
+        run = [p for p in range(lo, hi) if (p - key) % 12 in SCALE[self.s.mode]]
         for i, p in enumerate(run):
             self.note("harp", t + beats * i / len(run), .8, p, 62 + 50 * i / len(run), 2)
 
@@ -187,7 +200,7 @@ class Arranger:
 
     def bass_ballad(self, b):
         t, e = b.t, b.energy
-        if b.sec == "전주" and b.pos < 2:
+        if b.kind == "전주" and b.pos < 2:
             return
         for s, d, c in b.chords:
             root = near(c.bass, 34)
@@ -233,12 +246,11 @@ class Arranger:
                             self.note(tr, t + x, d, p, v)
                     self.note("violins", t + x, d, 81, 112); self.note("violins2", t + x, d, 76, 108)
                 continue
-            if b.next_sec == "후렴":
+            if b.next_kind == "후렴":
                 self.gliss(t + 3, 1)
             for s, d, c in self.until_break(b):
                 chop = st["chop"] = voice(c, 64, 4, st.get("chop"))
                 pno = st["pno"] = voice(c, 67, 3, st.get("pno"))
-                strum = voice(c, 69 if big else 64, 4)
                 for k in range(int(d)):
                     x = t + s + k
                     # 쿵-짝: 기타와 피아노는 뒷박에서 짧게 끊는다
@@ -256,15 +268,15 @@ class Arranger:
                     if e > .6:
                         for j, v in enumerate((100, 58, 88, 64)):
                             for side in ("strumL", "strumR"):
-                                self.strum(side, x + j / 4 + self.r.gauss(0, 6) * self.ms, .22, strum,
-                                           v * (.65 + .35 * e), j % 2 == 0, 5)
+                                if j != 1 or self.r.random() < .8:
+                                    self.p[side].strokes.append((x + j / 4, c, v * (.7 + .4 * e), j % 2 == 0, j in (1, 3) and k % 2 == 0))
             self.pads(b, st, e)
             self.swell("violas", t, 4, 84 + 20 * e, 96 + 28 * e)
             self.swell("celli", t, 4, 84 + 20 * e, 96 + 28 * e)
             if e >= .85:
                 self.brass_hits(b, st)
         for b in self.s.bars:
-            if b.sec == "올림" and b.pos < 3:                     # 후렴 앞에서 점점 커지는 금관
+            if b.kind == "올림" and b.pos < 3:                     # 후렴 앞에서 점점 커지는 금관
                 for s, d, c in b.chords:
                     for p in voice(c, 60, 3, st.get("br")):
                         self.note("brass", b.t, 3.8, p, 84 + 8 * b.pos)
@@ -288,8 +300,9 @@ class Arranger:
             t, e, big = b.t, b.energy, b.energy >= .95
             if b.n == 1:
                 c = b.chords[0][2]
-                for tr, ctr, n in (("piano", 60, 5), ("strumL", 57, 5), ("strumR", 57, 5)):
-                    self.strum(tr, t, 3.9, voice(c, ctr, n), 100, True, 22)
+                self.strum("piano", t, 3.9, voice(c, 60, 5), 100, True, 22)
+                for tr in ("strumL", "strumR"):
+                    self.p[tr].strokes.append((t, c, 96, True, False))
                 self.note("piano", t, 3.9, 31, 104); self.note("piano", t, 3.9, 43, 100)
                 self.pads(b, st, .9)
                 for tr in ("violas", "celli", "basses", "violins", "violins2"):
@@ -304,13 +317,21 @@ class Arranger:
                 if not big:
                     for i in range(int(d * 4)):
                         self.note("nylon", t + s + i / 4, .9, order[i % 8], (96, 62, 70, 66)[i % 4] * (.75 + .3 * e), 6)
-                else:
-                    full = voice(c, 66, 4)
-                    for i in range(int(d * 4)):
-                        v = (108, 0, 80, 66, 100, 60, 84, 66)[i % 8]
-                        if v:
+                    if e > .62:                                  # 달아오르면 통기타가 여리게 받쳐 긁는다
+                        for i in range(int(d * 2)):
+                            v = (74, 0, 88, 56)[(int(s * 2) + i) % 4] * (.5 + .55 * e)
                             for side in ("strumL", "strumR"):
-                                self.strum(side, t + s + i / 4 + self.r.gauss(0, 7) * self.ms, .5, full, v, i % 2 == 0, 7)
+                                if v:
+                                    self.p[side].strokes.append((t + s + i / 2, c, v, i % 2 == 0, False))
+                else:
+                    for i in range(int(d * 4)):                  # 쿵 짝짝 짝짝: 센 박을 살리고 사이를 채운다
+                        j = int(s * 4) + i
+                        v = (112, 0, 62, 58, 104, 0, 70, 78, 0, 66, 88, 60, 106, 0, 76, 70)[j]
+                        if i == 0:
+                            v = max(v, 104)
+                        for side in ("strumL", "strumR"):
+                            if v and (v > 65 or self.r.random() < .75):
+                                self.p[side].strokes.append((t + s + i / 4, c, v, j % 2 == 0, j in (3, 11)))
                 if big:                                           # 하프가 세 옥타브를 오른다
                     tones = [p for p in range(60, 100) if p % 12 in c.tones]
                     for i in range(int(d * 4)):
@@ -323,15 +344,15 @@ class Arranger:
                     for i in range(int(d * 2)):
                         for p in hand + [hand[0] + 12]:
                             self.note("piano", t + s + i / 2, .5, p, (104, 80)[i % 2])
-                elif b.sec != "전주":
+                elif b.kind != "전주":
                     for k in range(int(d)):
                         for p in hand:
                             self.note("piano", t + s + k, .95, p, (56 + 30 * e) * (1 if k % 2 == 0 else .88), 7)
                 else:
                     self.strum("piano", t + s, d * .95, hand, 60, True, 18)
-            if b.next_sec and b.n > 1 and not big:
+            if b.next_kind == "후렴" and not big:
                 self.gliss(t + 3, 1)
-            if not (b.sec == "전주" and b.pos == 0):
+            if not (b.kind == "전주" and b.pos == 0):
                 self.pads(b, st, e)
             for tr in ("violas", "celli", "basses"):
                 self.swell(tr, t, 4, 70 + 45 * e, 80 + 47 * e)
@@ -344,7 +365,6 @@ class Arranger:
 
     # ---------- 손으로 쓴 가락 ----------
     def written_lines(self):
-        scale = {(self.s.key + i) % 12 for i in SCALE[self.s.mode]}
         for tracks, vel, notes in self.s.lines:
             for tr in tracks:
                 part, solo = self.p[tr], tr in ("accordion", "trumpet")
@@ -361,7 +381,8 @@ class Arranger:
                         continue
                     accent = 1.06 if t % 1 == 0 else .95
                     if orn and tr == "accordion":                 # 꺾는 꾸밈음: 본음, 윗음, 본음
-                        up = next(p + k for k in (1, 2, 3) if (p + k) % 12 in scale)
+                        key = self.s.bars[int(t // 4)].key
+                        up = next(p + k for k in (1, 2, 3) if (p + k - key) % 12 in SCALE[self.s.mode])
                         self.note(tr, t, .14, p, vel, 2)
                         self.note(tr, t + .125, .14, up, vel * .95, 2)
                         self.note(tr, t + .25, d - .28, p, vel * 1.04, 2)
