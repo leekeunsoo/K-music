@@ -12,7 +12,7 @@ MIX = {
         "clap": (-27, 0, .2, 300, [], 1), "hat": (-28, .25, .03, 350, [("hs", 9000, 2, .7)], 1),
         "cymbal": (-24, 0, .1, 300, [], 1), "perc": (-30, -.35, .06, 500, [], 1),
         "toms": (-21, 0, .18, 60, [("pk", 110, 3, 1), ("pk", 400, -4, 1), ("pk", 4000, 3, 1)], 2.5),
-        "bass": (-17.5, 0, .0, 36, [("pk", 90, 2, 1), ("pk", 260, -2, 1), ("pk", 900, 4, 1)], 4),
+        "bass": (-14, 0, .0, 36, [("pk", 90, 2, 1), ("pk", 260, -2, 1), ("pk", 900, 4, 1)], 4),
         "piano": (-24.5, -.2, .1, 160, [("hs", 5000, 3, .7)], 2.5),
         "chop": (-25, .45, .1, 200, [("pk", 2600, 3, 1)], 2), "mute": (-26, -.5, .1, 150, [("pk", 2000, 3, 1)], 2),
         "strumL": (-27, -.85, .05, 220, [("hs", 6000, 3, .7)], 2), "strumR": (-27, .85, .05, 220, [("hs", 6000, 3, .7)], 2),
@@ -26,7 +26,7 @@ MIX = {
         "snare": (-16.5, 0, .32, 110, [("pk", 190, 3, 1), ("pk", 4500, 3, .8)], 3),
         "hat": (-27, .25, .05, 350, [], 1), "cymbal": (-23, 0, .2, 300, [], 1), "perc": (-30, -.35, .1, 500, [], 1),
         "toms": (-19, 0, .3, 55, [("pk", 100, 3, 1), ("pk", 400, -4, 1), ("pk", 3800, 3, 1)], 2.5),
-        "bass": (-19, 0, .0, 34, [("pk", 85, 2, 1), ("pk", 260, -2, 1), ("pk", 800, 3, 1)], 4),
+        "bass": (-15, 0, .0, 34, [("pk", 85, 2, 1), ("pk", 260, -2, 1), ("pk", 800, 3, 1)], 4),
         "piano": (-22.5, 0, .2, 70, [("pk", 350, -2, 1), ("hs", 5000, 3, .7)], 2),
         "piano_lead": (-21, .05, .3, 150, [("hs", 4500, 3, .7)], 2),
         "nylon": (-23.5, .3, .2, 110, [("pk", 220, -2, 1), ("hs", 4500, 4, .7)], 2),
@@ -139,6 +139,18 @@ def limit(x, ceiling_db=-1.8):
     return x * np.minimum(g, 1)[:, None]
 
 
+def heavy_bass(x):
+    """묵직한 베이스: 낮은 울림은 가운데로 모아 고르게 누르고, 작은 스피커용 배음을 덧댄다."""
+    x = np.repeat(x.mean(1, keepdims=True), 2, 1)
+    low = signal.sosfilt(signal.butter(2, 160, "low", fs=SR, output="sos"), x, axis=0)
+    low = compress(low, 4, 15, 160, 12)
+    k = 3.5 / np.percentile(np.abs(x), 99.5)
+    grit = np.tanh(x * k + .35) - np.tanh(.35)               # 비대칭으로 눌러 짝수·홀수 배음을 만든다
+    grit = signal.sosfilt(signal.butter(2, [130, 1100], "band", fs=SR, output="sos"), grit, axis=0)
+    rms = lambda a: np.sqrt((a ** 2).mean())
+    return x + low * .8 * rms(x) / rms(low) + grit * .75 * rms(x) / rms(grit)
+
+
 RIDE = {"trot": 6.5, "ballad": 8.0}
 
 
@@ -169,15 +181,15 @@ def mix(song, stems, fx):
         if ratio > 1:
             slow = name in STRINGS
             x = compress(x, ratio, 30 if slow else 8 if name != "snare" else 14, 250 if slow else 110)
-        x = pan(x, p)
+        x = heavy_bass(x) if name == "bass" else pan(x, p)
         x *= 10 ** ((lufs - loud(x)) / 20)
-        if name in ("bass", "brass", "snare", "accordion"):  # 따뜻한 배음
+        if name in ("brass", "snare", "accordion"):  # 따뜻한 배음
             k = 2.2 / np.percentile(np.abs(x), 99.9)
             x = .72 * x + .28 * np.tanh(x * k) / k * 1.35
         done[name] = x
         send += x * rv
     duck = envelope(done["kick"], 2, 90)
-    duck = 1 - .3 * np.minimum(1, duck / np.percentile(duck, 99))
+    duck = 1 - .4 * np.minimum(1, duck / np.percentile(duck, 99))
     for name in ("bass", *STRINGS):                          # 킥 자리를 비켜 준다
         if name in done:
             done[name] = done[name] * (duck if name == "bass" else .5 + duck / 2)[:, None]
