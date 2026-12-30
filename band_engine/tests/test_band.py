@@ -41,6 +41,9 @@ def test_song(name):
     end = len(s.bars) * 4
     for part in a.p.values():
         assert all(0 <= t < end and 1 <= v <= 127 and 0 < p < 128 for t, d, p, v in part.notes)
+    chorus = {n[2] for k, p in a.p.items() if k not in DRUMS for b in s.bars if b.sec == "후렴"
+              for n in p.notes if b.t <= n[0] < b.t + 4}
+    assert min(chorus) <= 33 and max(chorus) >= 96          # 후렴은 다섯 옥타브 넘게 벌어진다
     hits = {sec: sum(len([1 for n in p.notes if b.t <= n[0] < b.t + 4]) for p in a.p.values() for b in s.bars if b.sec == sec)
             / sum(b.sec == sec for b in s.bars) for sec in ("절", "후렴")}
     assert hits["후렴"] > 1.5 * hits["절"]              # 후렴이 실제로 더 두껍다

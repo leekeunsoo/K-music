@@ -5,7 +5,7 @@ from .theory import SCALE, near, voice
 
 # 악기마다 소리가 차오르는 데 걸리는 시간(ms, 단음 측정값 기준). 그만큼 먼저 연주해 박자를 맞춘다
 EARLY = {"violins": 60, "violins2": 50, "violas": 65, "celli": 75, "basses": 70, "cello": 90, "horns": 35,
-         "trombones": 25, "accordion": 8, "brass": 12}
+         "trombones": 25, "accordion": 8, "brass": 12, "flute": 15}
 
 KICK, SNARE, STICK, CLAP, HH, PEDAL, OPEN, CRASH, CRASH2, RIDE, TAMB, SHAKER = (
     36, 38, 37, 39, 42, 44, 46, 49, 57, 51, 54, 70)
@@ -146,6 +146,17 @@ class Arranger:
         if end < 4:
             self.fill(t + end, 4 - end, 122 if big else 104)
 
+    def until_break(self, b):
+        """후렴 바로 앞 마지막 박은 드럼과 달리는 현만 남기고 비운다."""
+        stop = 3 if b.next_sec == "후렴" and self.s.style == "trot" else 4
+        return [(s, min(d, stop - s), c) for s, d, c in b.chords if s < stop]
+
+    def gliss(self, t, beats, lo=60, hi=97):
+        """하프가 조의 음계를 타고 낮은 데서 높은 데까지 훑는다."""
+        run = [p for p in range(lo, hi) if (p - self.s.key) % 12 in SCALE[self.s.mode]]
+        for i, p in enumerate(run):
+            self.note("harp", t + beats * i / len(run), .8, p, 62 + 50 * i / len(run), 2)
+
     # ---------- 베이스 ----------
     def bass_trot(self, b):
         t, e = b.t, b.energy
@@ -154,7 +165,7 @@ class Arranger:
                 self.note("bass", t + x, d, near(b.chords[0][2].bass, 34), 120)
             return
         big = e >= .85
-        for s, d, c in b.chords:
+        for s, d, c in self.until_break(b):
             root = near(c.bass, 34)
             fifth = near(c.fifth, root - 5) if root > 33 else near(c.fifth, root + 7)
             beats = int(d)
@@ -200,11 +211,12 @@ class Arranger:
     def pads(self, b, state, level):
         """중·저음 현이 화음을 받친다."""
         for s, d, c in b.chords:
-            v = voice(c, 60, 3, state.get("pad"))
+            v = voice(c, 62, 3, state.get("pad"))
             state["pad"] = v
             self.note("violas", b.t + s, d * 1.01, v[2], 74 + 30 * level, 8)
-            self.note("violas", b.t + s, d * 1.01, v[1], 70 + 30 * level, 8)
-            self.note("celli", b.t + s, d * 1.01, near(c.bass, 45), 74 + 32 * level, 8)
+            if level > .8:                                       # 후렴은 한 옥타브 위까지 벌린다
+                self.note("violas", b.t + s, d * 1.01, v[1] + 12, 86, 8)
+            self.note("celli", b.t + s, d * 1.01, near(c.bass, 40), 74 + 32 * level, 8)
             if level > .8:
                 self.note("basses", b.t + s, d * 1.01, near(c.bass, 33), 84, 8)
 
@@ -221,19 +233,23 @@ class Arranger:
                             self.note(tr, t + x, d, p, v)
                     self.note("violins", t + x, d, 81, 112); self.note("violins2", t + x, d, 76, 108)
                 continue
-            for s, d, c in b.chords:
+            if b.next_sec == "후렴":
+                self.gliss(t + 3, 1)
+            for s, d, c in self.until_break(b):
                 chop = st["chop"] = voice(c, 64, 4, st.get("chop"))
                 pno = st["pno"] = voice(c, 67, 3, st.get("pno"))
-                strum = voice(c, 57, 5)
+                strum = voice(c, 69 if big else 64, 4)
                 for k in range(int(d)):
                     x = t + s + k
                     # 쿵-짝: 기타와 피아노는 뒷박에서 짧게 끊는다
                     self.strum("chop", x + .5, .16, chop, 84 + 26 * e, k % 2 == 0, 6)
-                    for p in pno:
+                    for p in () if big else pno:
                         self.note("piano", x + .5, .22, p, 76 + 28 * e)
                     if big:
-                        self.note("piano", x, .4, near(c.tones[k % 3], 76), 96)
-                        self.note("piano", x, .4, near(c.tones[k % 3], 76) + 12, 100)
+                        for j in (0, .5):                         # 높은 옥타브로 반짝이게 친다
+                            p = near(c.tones[(k + int(j * 2)) % 3], 86)
+                            self.note("piano", x + j, .4, p, 96 - 16 * j)
+                            self.note("piano", x + j, .4, p + 12, 104 - 16 * j)
                     elif e < .65:                                 # 절: 뮤트 기타가 화음을 쪼갠다
                         for j in range(2):
                             self.note("mute", x + j / 2, .3, near(c.tones[(2 * k + j) % 3], 57), 92)
@@ -260,10 +276,10 @@ class Arranger:
         hits = ((0, .35), (1.5, .3)) if b.pos % 2 == 0 else ((0, .35), (2.5, .2), (3, .2), (3.5, .42))
         for x, d in hits:
             c = b.at(x)
-            v = st["br"] = voice(c, 67, 3, st.get("br"))
+            v = st["br"] = voice(c, 72, 3, st.get("br"))
             for p in v:
                 self.note("brass", b.t + x, d, p, 120, 4)
-            for p in voice(c, 52, 2):
+            for p in (near(c.bass, 40), near(c.fifth, 48)):
                 self.note("trombones", b.t + x, d, p, 116, 4)
 
     def harmony_ballad(self):
@@ -281,7 +297,7 @@ class Arranger:
                 continue
             for s, d, c in b.chords:
                 arp = st["arp"] = voice(c, 62, 4, st.get("arp"))
-                hand = st["hand"] = voice(c, 65, 3, st.get("hand"))
+                hand = st["hand"] = voice(c, 77 if big else 69, 3, st.get("hand") if (b.pos or s) else None)
                 low = near(c.bass, 45)
                 # 통기타: 16분음표로 낮은 줄에서 높은 줄로 굴린다
                 order = [low, arp[0], arp[1], arp[2], arp[3], arp[2], arp[1], arp[2]]
@@ -289,12 +305,16 @@ class Arranger:
                     for i in range(int(d * 4)):
                         self.note("nylon", t + s + i / 4, .9, order[i % 8], (96, 62, 70, 66)[i % 4] * (.75 + .3 * e), 6)
                 else:
-                    full = voice(c, 57, 5)
+                    full = voice(c, 66, 4)
                     for i in range(int(d * 4)):
                         v = (108, 0, 80, 66, 100, 60, 84, 66)[i % 8]
                         if v:
                             for side in ("strumL", "strumR"):
                                 self.strum(side, t + s + i / 4 + self.r.gauss(0, 7) * self.ms, .5, full, v, i % 2 == 0, 7)
+                if big:                                           # 하프가 세 옥타브를 오른다
+                    tones = [p for p in range(60, 100) if p % 12 in c.tones]
+                    for i in range(int(d * 4)):
+                        self.note("harp", t + s + i / 4, .7, tones[min(i, len(tones) - 1)], 92 if i % 4 == 0 else 74)
                 # 피아노: 왼손 저음, 오른손 화음. 후렴은 옥타브와 8분음표로 두텁게
                 self.p["piano"].cc += [(t + s + .03, 64, 127), (t + s + d - .04, 64, 0)]
                 self.note("piano", t + s, d * .95, low - 12 if big else low, 74 + 30 * e)
@@ -309,6 +329,8 @@ class Arranger:
                             self.note("piano", t + s + k, .95, p, (56 + 30 * e) * (1 if k % 2 == 0 else .88), 7)
                 else:
                     self.strum("piano", t + s, d * .95, hand, 60, True, 18)
+            if b.next_sec and b.n > 1 and not big:
+                self.gliss(t + 3, 1)
             if not (b.sec == "전주" and b.pos == 0):
                 self.pads(b, st, e)
             for tr in ("violas", "celli", "basses"):
@@ -316,7 +338,7 @@ class Arranger:
             if big:
                 self.p["horns"].cc.append((t, 11, 120))
                 for s, d, c in b.chords:
-                    for p in voice(c, 52, 3):
+                    for p in (near(c.bass, 43), near(c.fifth, 50)):
                         self.note("trombones", t + s, d * .98, p, 84, 8)
                 self.swell("trombones", t, 4, 72, 100)
 
@@ -331,6 +353,12 @@ class Arranger:
                     if p is None:
                         continue
                     p -= down
+                    if tr == "flute" and self.s.style == "trot":  # 피콜로는 한 옥타브 위
+                        p += 12
+                    if tr == "glock":                             # 긴 음의 머리만 높은 데서 찍는다
+                        if d >= 1:
+                            self.note(tr, t, 1, p + 12 if p < 84 else p, 96)
+                        continue
                     accent = 1.06 if t % 1 == 0 else .95
                     if orn and tr == "accordion":                 # 꺾는 꾸밈음: 본음, 윗음, 본음
                         up = next(p + k for k in (1, 2, 3) if (p + k) % 12 in scale)

@@ -8,10 +8,10 @@ from .rights import cleared
 
 SR, TPB, TAIL = 48000, 480, 4.0
 PATCH = {  # 트랙: (뱅크, 프로그램)
-    "trot": dict(bass=(0, 33), piano=(0, 1), chop=(0, 27), mute=(0, 28), strumL=(0, 25), strumR=(0, 25),
+    "trot": dict(glock=(0, 9), flute=(0, 72), harp=(0, 46), bass=(0, 33), piano=(0, 1), chop=(0, 27), mute=(0, 28), strumL=(0, 25), strumR=(0, 25),
                  accordion=(8, 21), trumpet=(0, 56), brass=(0, 61), trombones=(0, 57),
                  violins=(20, 48), violins2=(25, 48), violas=(30, 48), celli=(40, 48), basses=(50, 49), kit=16),
-    "ballad": dict(bass=(0, 33), piano=(0, 0), piano_lead=(0, 0), nylon=(0, 24), strumL=(0, 25), strumR=(0, 25),
+    "ballad": dict(glock=(0, 9), flute=(0, 73), harp=(0, 46), bass=(0, 33), piano=(0, 0), piano_lead=(0, 0), nylon=(0, 24), strumL=(0, 25), strumR=(0, 25),
                    horns=(0, 60), trombones=(0, 57), cello=(0, 42),
                    violins=(20, 48), violins2=(25, 48), violas=(30, 48), celli=(40, 48), basses=(50, 49), kit=8),
 }

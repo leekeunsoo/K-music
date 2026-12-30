@@ -9,10 +9,11 @@ MIX = {
     "trot": {
         "kick": (-18, 0, .0, 32, [("pk", 62, 4, 1), ("pk", 330, -5, 1), ("pk", 3600, 5, 1)], 3),
         "snare": (-18.5, 0, .16, 110, [("pk", 200, 2.5, 1), ("pk", 4800, 4, .8)], 3),
-        "clap": (-27, 0, .2, 300, [], 1), "hat": (-28, .25, .03, 350, [("hs", 9000, 2, .7)], 1),
+        "clap": (-27, 0, .2, 300, [], 1), "hat": (-28, .4, .03, 350, [("hs", 9000, 2, .7)], 1),
         "cymbal": (-24, 0, .1, 300, [], 1), "perc": (-30, -.35, .06, 500, [], 1),
+        "glock": (-27.5, .5, .3, 500, [], 1), "flute": (-26, -.35, .25, 400, [], 1.5), "harp": (-24, .4, .3, 200, [], 1),
         "toms": (-21, 0, .18, 60, [("pk", 110, 3, 1), ("pk", 400, -4, 1), ("pk", 4000, 3, 1)], 2.5),
-        "bass": (-14, 0, .0, 36, [("pk", 90, 2, 1), ("pk", 260, -2, 1), ("pk", 900, 4, 1)], 4),
+        "bass": (-13.6, 0, .0, 36, [("pk", 90, 2, 1), ("pk", 260, -2, 1), ("pk", 900, 4, 1)], 4),
         "piano": (-24.5, -.2, .1, 160, [("hs", 5000, 3, .7)], 2.5),
         "chop": (-25, .45, .1, 200, [("pk", 2600, 3, 1)], 2), "mute": (-26, -.5, .1, 150, [("pk", 2000, 3, 1)], 2),
         "strumL": (-27, -.85, .05, 220, [("hs", 6000, 3, .7)], 2), "strumR": (-27, .85, .05, 220, [("hs", 6000, 3, .7)], 2),
@@ -25,8 +26,9 @@ MIX = {
         "kick": (-17.5, 0, .02, 32, [("pk", 60, 4, 1), ("pk", 330, -5, 1), ("pk", 3200, 4, 1)], 3),
         "snare": (-16.5, 0, .32, 110, [("pk", 190, 3, 1), ("pk", 4500, 3, .8)], 3),
         "hat": (-27, .25, .05, 350, [], 1), "cymbal": (-23, 0, .2, 300, [], 1), "perc": (-30, -.35, .1, 500, [], 1),
+        "glock": (-27.5, .5, .45, 500, [], 1), "flute": (-23, -.35, .45, 400, [], 1.5), "harp": (-24, .55, .35, 180, [("hs", 5000, 3, .7)], 1),
         "toms": (-19, 0, .3, 55, [("pk", 100, 3, 1), ("pk", 400, -4, 1), ("pk", 3800, 3, 1)], 2.5),
-        "bass": (-15, 0, .0, 34, [("pk", 85, 2, 1), ("pk", 260, -2, 1), ("pk", 800, 3, 1)], 4),
+        "bass": (-14, 0, .0, 34, [("pk", 85, 2, 1), ("pk", 260, -2, 1), ("pk", 800, 3, 1)], 4),
         "piano": (-22.5, 0, .2, 70, [("pk", 350, -2, 1), ("hs", 5000, 3, .7)], 2),
         "piano_lead": (-21, .05, .3, 150, [("hs", 4500, 3, .7)], 2),
         "nylon": (-23.5, .3, .2, 110, [("pk", 220, -2, 1), ("hs", 4500, 4, .7)], 2),
@@ -119,7 +121,7 @@ def effects(song, fx, n, rng):
     return out
 
 
-def limit(x, ceiling_db=-1.8):
+def limit(x, ceiling_db=-2.0):
     """4배 촘촘하게 본 최고점으로 미리 눌러 깨짐을 막는다."""
     c = 10 ** (ceiling_db / 20)
     pk = np.abs(signal.resample_poly(x, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)
@@ -151,7 +153,8 @@ def heavy_bass(x):
     return x + low * .8 * rms(x) / rms(low) + grit * .75 * rms(x) / rms(grit)
 
 
-RIDE = {"trot": 6.5, "ballad": 8.0}
+RIDE = {"trot": 8.0, "ballad": 10.0}
+WIDE = {"trot": 1.6, "ballad": 1.35}
 
 
 def ride(song, n):
@@ -198,9 +201,13 @@ def mix(song, stems, fx):
     drums = sum(done[k] for k in ("kick", "snare", "toms", "hat", "cymbal", "clap") if k in done)
     y = sum(done.values()) + 1.5 * wet + effects(song, fx, n, rng)
     y += .35 * compress(drums, 8, 3, 70, 22) * 1.6              # 드럼을 눌러 덧대 힘을 더한다
+    # 250Hz 위쪽만 좌우로 벌린다. 낮은 소리는 가운데에 단단히 둔다
+    side = (y[:, 0] - y[:, 1]) / 2
+    side += (WIDE[song.style] - 1) * signal.sosfilt(signal.butter(1, 250, "high", fs=SR, output="sos"), side)
+    y = np.stack([y.mean(1) + side, y.mean(1) - side], 1)
     # 마스터: 가벼운 묶음 압축 → 밝기 → 부드러운 포화 → 크기 맞춤 → 제한기
     y = signal.sosfilt(signal.butter(2, 28, "high", fs=SR, output="sos"), y, axis=0)
-    y = signal.sosfilt(np.array([biquad("pk", 300, -1.5, .8), biquad("hs", 7000, 2 if song.style == "trot" else 5, .7)]), y, axis=0)
+    y = signal.sosfilt(np.array([biquad("pk", 300, -1.5, .8), biquad("hs", 7000, 2 if song.style == "trot" else 6.5, .7)]), y, axis=0)
     y = compress(y, 1.6, 25, 180, 5) * ride(song, n)
     y *= 10 ** ((target - loud(y)) / 20)
     for _ in range(2):                                       # 누른 뒤 줄어든 크기를 한 번 더 맞춘다
