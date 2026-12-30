@@ -121,3 +121,17 @@ def test_unlisted_sample_library_is_refused(tmp_path):
     for name in ("없는악기", "AVL_Drumkits", "FSS_SteelStringGuitar"):
         with pytest.raises(rights.RightsError):
             cleared_repo(name, tmp_path)
+
+
+def test_numbered_sections_use_kind_and_key(tmp_path):
+    """작곡 엔진이 내보내는 악보: 이름에 번호가 붙고 kind와 key가 따로 있다."""
+    d = {"title": "x", "style": "trot", "bpm": 120, "key": "A", "mode": "minor", "vocal": [[0, 1, 60, "가", ""]],
+         "sections": [{"name": "올림1", "kind": "올림", "key": "A", "energy": .7, "chords": "Am | Dm | E7 | F7"},
+                      {"name": "후렴2", "kind": "후렴", "key": "Bb", "energy": 1.0, "chords": "Bbm | Ebm | F7 | Bbm"}]}
+    f = tmp_path / "x.json"
+    f.write_text(json.dumps(d), encoding="utf-8")
+    s = Song(f)
+    a = Arranger(s).run()
+    assert [s.bars[0].key, s.bars[4].key] == [9, 10] and s.vocal[0][3] == "가"
+    assert a.p["brass"].notes and not [n for n in a.p["bass"].notes if 15.2 < n[0] < 15.9]      # 올림 편성과 후렴 앞 멈춤
+    assert {n[2] % 12 for n in a.p["harp"].notes} <= {(10 + i) % 12 for i in (0, 2, 3, 5, 7, 8, 10)}   # 새 조로 훑는다

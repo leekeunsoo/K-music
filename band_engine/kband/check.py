@@ -35,13 +35,17 @@ def report(song, parts, y, mp3):
         lo, hi = secs.get(b.sec, (b.t, b.t + 4))
         secs[b.sec] = (lo, b.t + 4)
     level = {k: round(loud(y[int(a * beat):int(z * beat)]), 1) for k, (a, z) in secs.items()}
+    first = {}
+    for b in song.bars:
+        first.setdefault(b.kind, b.sec)
+    gap = round(level[first["후렴"]] - level[first["절"]], 1) if {"후렴", "절"} <= set(first) else None
     f, p = signal.welch(y.mean(1), SR, nperseg=8192)
     band = lambda a, z: 10 * np.log10(p[(f >= a) & (f < z)].sum() / p.sum())
     m, s = y.mean(1), (y[:, 0] - y[:, 1]) / 2
     return {
         "악보 길이(초)": round(song.seconds, 2), "여운 포함(초)": round(len(dec) / SR, 2),
         "크기 LUFS": round(loud(dec), 1), "최고점 dBTP": round(tp, 2),
-        "구간별 크기": level, "후렴-절 차이 dB": round(level["후렴"] - level["절"], 1) if {"후렴", "절"} <= set(level) else None,
+        "구간별 크기": level, "후렴-절 차이 dB": gap,
         "대역 비중 dB": {n: round(band(a, z), 1) for n, a, z in
                      (("저음 30-120", 30, 120), ("중저 120-500", 120, 500), ("중 500-2k", 500, 2000),
                       ("중고 2k-6k", 2000, 6000), ("고음 6k-16k", 6000, 16000))},

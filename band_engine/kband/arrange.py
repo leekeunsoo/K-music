@@ -165,7 +165,8 @@ class Arranger:
 
     def gliss(self, t, beats, lo=60, hi=97):
         """하프가 조의 음계를 타고 낮은 데서 높은 데까지 훑는다."""
-        key = self.s.bars[int(t // 4)].key
+        bar = self.s.bars[int(t // 4)]
+        key = self.s.bars[bar.i + 1].key if bar.next_sec else bar.key    # 조가 바뀌는 곳에서는 새 조로 훑는다
         run = [p for p in range(lo, hi) if (p - key) % 12 in SCALE[self.s.mode]]
         for i, p in enumerate(run):
             self.note("harp", t + beats * i / len(run), .8, p, 62 + 50 * i / len(run), 2)

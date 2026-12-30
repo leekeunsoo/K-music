@@ -54,6 +54,7 @@ class Song:
                     raise ValueError(f"{ln['section']} {ln['tracks']} {k + 1}째 마디가 {total}박")
         for f in form:
             sec, tr, first = defs[f["use"]], f.get("transpose", 0), len(self.bars)
+            key = pc(sec["key"]) if "key" in sec else self.key
             rows = [b.split() for b in sec["chords"].split("|")]
             e = f.get("energy", sec["energy"])
             e0, e1 = e if isinstance(e, list) else (e, e)
@@ -67,7 +68,7 @@ class Song:
                     else:
                         ch.append((j * w, w, c))
                 en = e0 + (e1 - e0) * k / max(1, len(rows) - 1)
-                self.bars.append(Bar(len(self.bars), f["name"], sec.get("kind", f["use"]), (self.key + tr) % 12, k, len(rows), en, ch))
+                self.bars.append(Bar(len(self.bars), f["name"], sec.get("kind", f["use"]), (key + tr) % 12, k, len(rows), en, ch))
             self.starts[f["name"]] = first
             for ln in d.get("lines", []):
                 if ln["section"] != f["use"] or f["name"] not in ln.get("only", [f["name"]]):
@@ -80,6 +81,7 @@ class Song:
             if b.pos == 0:
                 a.next_sec, a.next_kind = b.sec, b.kind
         self.edits = d.get("edits", [])
+        self.vocal = d.get("vocal", [])                # 노래 자리: [박, 길이, MIDI 음, 글자, 창법]
 
     @property
     def seconds(self):
