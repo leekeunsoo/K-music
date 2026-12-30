@@ -212,12 +212,18 @@ def line(y, sr, tok, notes, syl, style=None, voc=None, lead=.35, tail=.35, key=0
         mix[fr(a + min(.07, d * .3)):fr(a + d - min(.1, d * .3))] = 1
     mix = np.convolve(mix, np.hanning(9) / np.hanning(9).sum(), "same")[:, None]
     sp = sp * (1 - mix) + even * mix
-    p = curve(notes, cons, t0, T)
+    p = curve(notes, cons, t0, T, st.get("glide", .075))
     p, ten, bre, db = k_expression.apply(p, notes, syl, fr, FPS, st)
     ten, bre = ten + st.get("base_tension", 0.), bre + st.get("base_breath", 0.)
     sp, ap = shape_voice(sp, ap, ten, bre, st.get("body", 0.), st.get("formant", 1.))
     f0 = 440 * 2 ** ((p - 69) / 12)
     x = pw.synthesize(np.where(voiced, f0, 0.), sp.copy(order="C"), ap.copy(order="C"), SR, 5)
+    if st.get("engine") == "psola":            # 합성 대신 실제 파형 조각을 옮겨 붙인다. 크기 곡선만 위의 것을 쓴다
+        import k_psola
+        ref = x
+        x = k_psola.render(A, m, f0, voiced, seg, len(x), marks=k_psola.epochs(ref, np.where(voiced, f0, 0.)))
+        x = k_psola.level_like(k_psola.colour(x, ten, bre, st.get("body", 0.)), ref)
+        x = k_psola.join(k_psola.align(x, ref, f0), ref, notes, t0, syl, st.get("wide", False))
     e = fr(notes[-1][0] + notes[-1][1])
     env = np.interp(np.arange(T), [0, 10, max(11, e - 14), e + 10, T], [1, 1, 1, 0, 0])
     g = np.interp(np.arange(len(x)) / SR * FPS, np.arange(T), 10 ** ((db + st.get("gain", 0.)) / 20) * env)
