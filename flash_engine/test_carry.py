@@ -14,8 +14,8 @@ import carry
 FIRST = 200000
 
 
-def song(root, key, seconds, base, prefix, seed):
-    n = int(seconds * 25)
+def song(root, key, seconds, prefix, seed, made=None):
+    n = int((made or seconds) * 25)
     r = np.random.default_rng(seed)
     o = validate_options(dict(caption=key, lyrics="가", duration=seconds, seed=seed, abc=True))
     c = Computation(root, o, key, "a" + key, lambda _: None)
@@ -29,27 +29,32 @@ def song(root, key, seconds, base, prefix, seed):
     pcm = r.normal(size=(n * 1920, 2)).astype("<f4")
     c.pcm.write_bytes(pcm.tobytes())
     c.timeline.committed = len(pcm)
-    c.status = "complete"
+    if made:                                                       # 첫 소리만 나온 채 멈춘 노래
+        c.state.pop("lm_complete")
+        c.timeline.first_packet_latent, c.timeline.latent = c.timeline.latent, np.empty((0, 128), "f4")
+        c.timeline.pending = pcm[:500]
+    c.status = "paused" if made else "complete"
     c.save()
     return c, pcm
 
 
-with tempfile.TemporaryDirectory() as t:
-    root = Path(t)
-    s, sp = song(root, "short", 66, 0, [1, 2], 1)
-    f, fp = song(root, "full", 90, 0, [3, 4, 5], 2)
-    assert carry.carry(root / "short", root / "full") == 66
-    again = Computation(root, f.options, "full", "afull", lambda _: None)
-    again.load(f.checkpoint.name)
-    again.status = "complete"
-    again.branch_spec = ("new", "anew")
-    b = again.fork(root, 9, 65.0)
-    cut = 65 * 25 // 2 * 2
-    assert b.state["prefix"] == [3, 4, 5]                          # 긴 노래의 가사와 악보
-    assert b.state["music_tokens"] == s.state["music_tokens"][:cut]  # 짧은 노래의 목소리
-    assert b.state["ids"] == s.state["ids"][:cut + 1]
-    assert np.array_equal(b.timeline.latent, s.timeline.latent[:cut])
-    assert b.pcm.read_bytes() == sp[:cut * 1920].tobytes()          # 소리도 한 표본까지 같다
-    assert b.timeline.committed == cut * 1920 and b.options["duration"] == 90
-    assert "lm_complete" not in b.state
-    print("통과: 짧은 노래의 토큰, 잠재 벡터, 소리를 그대로 두고 긴 악보로 이어 부를 상태가 만들어졌다")
+for made in (3, 150):
+    with tempfile.TemporaryDirectory() as t:
+        root = Path(t)
+        s, sp = song(root, "short", 66, [1, 2], 1)
+        f, fp = song(root, "full", 150, [3, 4, 5], 2, made)
+        assert carry.carry(root / "short", root / "full") == 66
+        again = Computation(root, f.options, "full", "afull", lambda _: None)
+        again.load(f.checkpoint.name)
+        again.status = "complete"
+        again.branch_spec = ("new", "anew")
+        b = again.fork(root, 9, 65.0)
+        cut = 65 * 25 // 2 * 2
+        assert b.state["prefix"] == [3, 4, 5]                          # 긴 노래의 가사와 악보
+        assert b.state["music_tokens"] == s.state["music_tokens"][:cut]  # 짧은 노래의 목소리
+        assert b.state["ids"] == s.state["ids"][:cut + 1]
+        assert np.array_equal(b.timeline.latent, s.timeline.latent[:cut])
+        assert b.pcm.read_bytes() == sp[:cut * 1920].tobytes()          # 소리도 한 표본까지 같다
+        assert b.timeline.committed == cut * 1920 and b.options["duration"] == 150
+        assert "lm_complete" not in b.state
+print("통과: 짧은 노래의 토큰, 잠재 벡터, 소리를 그대로 두고 긴 악보로 이어 부를 상태가 만들어졌다")

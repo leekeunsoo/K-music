@@ -3,10 +3,12 @@
     python3 carry.py 짧은노래폴더 긴노래폴더
 
 두 폴더는 Flash가 남긴 생성 기록(versions/<id>)이고, 두 악보는 짧은 노래가 끝나는 곳까지 같아야 한다.
-긴 노래의 지시문(가사, 악보, 계획)은 그대로 두고 앞부분의 음악 토큰, 잠재 벡터, 소리만 짧은 노래의 것으로 바꾼다.
+긴 노래의 지시문(가사, 악보, 계획)은 그대로 두고 음악 토큰, 잠재 벡터, 소리를 짧은 노래의 것으로 바꾼다.
+긴 노래는 소리가 나기 시작한 뒤 바로 멈춰(pause) 두면 되므로 끝까지 부를 필요가 없다.
 그 다음 Flash의 정식 기능인 retake(seconds)를 긴 노래에 부르면, 모델은 짧은 노래를 자기가 방금 부른 것으로 알고 이어 부른다.
 
-바깥 음원을 토큰으로 바꾸는 인코더(연구·개인용 허락뿐)는 쓰지 않는다. 그래서 생성 기록이 없는 음원에는 쓸 수 없다.
+생성 기록이 없는 음원은 Flash에 올려 encode한 폴더를 짧은 노래로 쓸 수 있다. 다만 그 인코더를 만든 사람들은
+연구·학습·개인용이라고 적어 두었으므로, 허락을 확인하기 전에는 내부 시험에만 쓴다.
 """
 import json
 import os
@@ -44,16 +46,15 @@ def carry(short, full):
     if s["stage"] != "music" or f["stage"] != "music" or s["music_id_range"] != f["music_id_range"]:
         raise ValueError("두 노래 모두 같은 모델로 음악 단계까지 만들어져 있어야 한다")
     n = len(s["music_tokens"]) // 2 * 2
-    if not (len(sd["latent"]) >= n and len(f["music_tokens"]) >= n and len(fd["latent"]) >= n):
-        raise ValueError("긴 노래가 짧은 노래보다 짧거나 기록이 모자란다")
-    f["ids"] = s["ids"][:positions(s)[n - 1] + 1] + f["ids"][positions(f)[n - 1] + 1:]
-    f["music_tokens"] = s["music_tokens"][:n] + f["music_tokens"][n:]
-    fd["latent"] = np.concatenate((sd["latent"][:n], fd["latent"][n:]))
-    pcm = np.fromfile(Path(short) / "audio.f32", "<f4", n * SAMPLES * 2)
-    if len(pcm) != n * SAMPLES * 2:
-        raise ValueError("짧은 노래의 소리가 모자란다")
-    with open(Path(full) / "audio.f32", "r+b") as o:
-        o.write(pcm.tobytes())
+    if len(sd["latent"]) < n:
+        raise ValueError("짧은 노래의 잠재 벡터가 모자란다")
+    pcm = np.fromfile(Path(short) / "audio.f32", "<f4")
+    pcm = np.pad(pcm, (0, max(0, n * SAMPLES * 2 - len(pcm))))[:n * SAMPLES * 2]
+    f["ids"], f["music_tokens"] = s["ids"][:positions(s)[n - 1] + 1], s["music_tokens"][:n]
+    f.pop("lm_complete", None)
+    fd.update(latent=sd["latent"][:n], pending=np.empty((0, 2), "f4"), first_packet_latent=np.empty((0, sd["latent"].shape[1]), "f4"))
+    fm.update(committed=n * SAMPLES, retake=False, first_pcm=True)
+    pcm.astype("<f4").tofile(Path(full) / "audio.f32")
     tmp = fp.with_suffix(".new.npz")
     np.savez(tmp, metadata=json.dumps(fm, ensure_ascii=False), **fd)
     os.replace(tmp, fp)
@@ -61,4 +62,4 @@ def carry(short, full):
 
 
 if __name__ == "__main__":
-    print(f"앞 {carry(sys.argv[1], sys.argv[2]):.2f}초를 바꿨다")
+    print(f"앞 {carry(sys.argv[1], sys.argv[2]):.2f}초를 옮겼다")
