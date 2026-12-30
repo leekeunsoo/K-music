@@ -51,7 +51,7 @@ def make(q, out, env):
     ev = [x for x in e["events"] if x["event"] in ("error", "warning", "metadata", "fork", "plan")]
     rec = dict(name=q["name"], id=i, status=e["status"], job=q.get("job"), retake=q.get("retake"), events=ev,
                caption_used=next((x["metadata"].get("caption") for x in ev if x["event"] == "metadata"), None),
-               score=call(f"/api/sessions/{i}/score", {}).get("abc"), environment=env,
+               environment=env,
                made_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t)))
     if e["status"] == "complete":
         a = call(f"/api/sessions/{i}/flac", raw=True)
@@ -63,6 +63,10 @@ def make(q, out, env):
             shutil.copytree(folder, f"{out}/sessions/{i}")
             rec["session"] = f"sessions/{i}"
             rec["seconds"] = os.path.getsize(folder + "/audio.f32") / 8 / 48000
+    try:  # 악보가 없는 노래는 채보기가 없으면 실패한다. 음원을 저장한 뒤에 묻고, 실패해도 음원은 남긴다
+        rec["score"] = call(f"/api/sessions/{i}/score", {}).get("abc")
+    except Exception as x:
+        rec["score"], rec["score_error"] = None, repr(x)[:300]
     rec["took"] = round(time.time() - t, 1)
     rec["cost_usd"] = round(rec["took"] / 3600 * PER_HOUR, 4)
     json.dump(rec, open(f + ".json.part", "w"), ensure_ascii=False, indent=1)
