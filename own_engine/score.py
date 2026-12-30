@@ -17,6 +17,9 @@ BREATH = .25   # 이보다 긴 쉼의 끝에는 숨(AP)을 둔다
 
 
 def kind(p):
+    """0 쉼과 숨, 1 첫소리, 2 모음, 3 받침, 4 모음 앞의 미끄럼소리(ㅑ의 앞부분). 음소 dict를 주면 적힌 값을 먼저 본다."""
+    if isinstance(p, dict):
+        return p["k"] if "k" in p else kind(p["p"])
     return KIND[p] if p in KIND else KIND[p[0]]
 
 
@@ -81,16 +84,18 @@ def place(tok, want, fps, total=None):
     """
     start = []
     for i, x in enumerate(tok):
-        if kind(x["p"]) == 1:
+        if kind(x) == 1:
             room = x["a"] - (tok[i - 1]["a"] if i else 0)       # 앞 소리에서 빌려 올 수 있는 시간
             start.append(x["a"] - min(want[i], max(0., room) * .45))
-        elif kind(x["p"]) == 3:
+        elif kind(x) == 2 and i and kind(tok[i - 1]) == 4:         # 미끄럼소리가 음표를 열고 모음이 잇는다
+            start.append(x["a"] + min(want[i - 1], (x["b"] - x["a"]) * .3))
+        elif kind(x) == 3:
             start.append(x["b"] - min(want[i], (x["b"] - x["a"]) * .4))
         else:
             start.append(x["a"])
     # 받침이 다음 첫소리에 자리를 내준다
     for i in range(len(tok) - 1):
-        if kind(tok[i]["p"]) == 3 and kind(tok[i + 1]["p"]) == 1:
+        if kind(tok[i]) == 3 and kind(tok[i + 1]) == 1:
             start[i] -= tok[i + 1]["a"] - start[i + 1]
         start[i] = max(start[i], start[i - 1] + 1 / fps if i else 0.)
     f = [int(round(s * fps)) for s in start]

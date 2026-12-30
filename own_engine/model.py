@@ -14,7 +14,7 @@ import torch.nn.functional as F
 from audio import MELS, comb
 from score import PHONES, TECH
 
-SIZES = dict(tiny=dict(d=96, enc=2, perf=4, voice=6), base=dict(d=256, enc=4, perf=10, voice=20))
+SIZES = dict(small=dict(d=192, enc=3, perf=4, voice=10), tiny=dict(d=96, enc=2, perf=4, voice=6), base=dict(d=256, enc=4, perf=10, voice=20))
 
 
 def wave(x, d):
@@ -74,12 +74,12 @@ class Flow(nn.Module):
 
 
 class Singer(nn.Module):
-    def __init__(self, size="base", singers=1):
+    def __init__(self, size="base", singers=1, phones=None):
         super().__init__()
         z = SIZES[size]
         d = z["d"]
-        self.cfg, self.d = dict(size=size, singers=singers), d
-        self.ph, self.word = nn.Embedding(len(PHONES), d, padding_idx=0), nn.Embedding(4, d)
+        self.cfg, self.d = dict(size=size, singers=singers, phones=phones), d
+        self.ph, self.word = nn.Embedding(len(phones or PHONES), d, padding_idx=0), nn.Embedding(4, d)
         self.who, self.tech = nn.Embedding(singers, d), nn.Embedding(len(TECH), d)
         self.num = nn.Linear(2, d)
         self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, 4, d * 4, .1, "gelu", batch_first=True, norm_first=True),
@@ -119,14 +119,18 @@ class Singer(nn.Module):
         x = torch.gather(h, 1, b["ix"][..., None].expand(-1, -1, self.d))
         return x + self.pos(b["pos"]) + self.tech(b["tech"]) + self.singer(b)
 
+    def near(self, p):
+        """배울 때는 음높이 이름표를 조금 흐린다. 녹음에 없던 음높이도 부르게 하려는 것이고, 정확한 음은 배음 무늬가 알려 준다."""
+        return p + (torch.rand(len(p), 1, device=p.device) * 2 - 1) if self.training else p
+
     def cond_perf(self, x, b):
-        return self.pc(x + self.f0(wave(b["note"] * 4, self.d)))
+        return self.pc(x + self.f0(wave(self.near(b["note"]) * 4, self.d)))
 
     def cond_voice(self, x, b, perf):
         p = b["note"] + perf[..., 0]
         with torch.autocast(p.device.type, enabled=False):
             har = comb(p.float()) / 3 + 1
-        return self.vc(x + self.f0(wave(p * 4, self.d)) + self.har(har) + self.ctl(self.norm(perf, "perf"))), har
+        return self.vc(x + self.f0(wave(self.near(p) * 4, self.d)) + self.har(har) + self.ctl(self.norm(perf, "perf"))), har
 
     def losses(self, b):
         h = self.read(b)

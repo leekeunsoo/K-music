@@ -53,14 +53,21 @@ def prepare(man, out, place, dev="cpu", book=None, log=print):
 
 
 class Clips(torch.utils.data.Dataset):
-    def __init__(self, d, files):
-        self.d, self.files = d, files
+    """crop을 주면 소절에서 그 길이만큼만 아무 데나 잘라 쓴다. 음소는 다 읽으므로 앞뒤 가사는 그대로 안다."""
+
+    def __init__(self, d, files, crop=0):
+        self.d, self.files, self.crop = d, files, crop
 
     def __len__(self):
         return len(self.files)
 
     def __getitem__(self, i):
-        return torch.load(os.path.join(self.d, self.files[i][0]), weights_only=True)
+        b = torch.load(os.path.join(self.d, self.files[i][0]), weights_only=True)
+        T = len(b["mel"])
+        if self.crop and T > self.crop:
+            a = int(torch.randint(T - self.crop + 1, (1,)))
+            b.update({k: b[k][a:a + self.crop].clone() for k in ("ix", "pos", "note", "tech", "mask", "mel", "perf")})
+        return b
 
 
 class Buckets(torch.utils.data.Sampler):
@@ -82,7 +89,7 @@ class Buckets(torch.utils.data.Sampler):
 
 
 def train(P, out, size="base", steps=200000, batch=16, lr=4e-4, dev="cpu", hours=1e9, every=2000, seed=0, log=print, stop=None,
-          frames=24000, workers=0):
+          frames=24000, workers=0, crop=0):
     torch.manual_seed(seed)
     os.makedirs(out, exist_ok=True)
     files = P["files"]
@@ -90,7 +97,7 @@ def train(P, out, size="base", steps=200000, batch=16, lr=4e-4, dev="cpu", hours
     val = files[::step][:32] if len(files) >= 20 else []           # 학습에 안 쓰고 확인만 하는 소절
     held = {f[0] for f in val}
     tr = [f for f in files if f[0] not in held]
-    net = Singer(size, len(P["who"])).to(dev)
+    net = Singer(size, len(P["who"]), P.get("phones")).to(dev)
     some = [Clips(P["dir"], tr)[i] for i in range(0, len(tr), max(1, len(tr) // 400))]
     net.fit_stat(torch.cat([x["perf"] for x in some]).to(dev), torch.cat([x["mel"] for x in some]).to(dev))
     ema = {k: v.detach().clone() for k, v in net.state_dict().items()}
@@ -108,7 +115,7 @@ def train(P, out, size="base", steps=200000, batch=16, lr=4e-4, dev="cpu", hours
         os.replace(path + ".tmp", path)
 
     last = min(steps, stop or steps)
-    load = torch.utils.data.DataLoader(Clips(P["dir"], tr), batch_sampler=Buckets(tr, batch, frames, seed, i, last),
+    load = torch.utils.data.DataLoader(Clips(P["dir"], tr, crop), batch_sampler=Buckets(tr, batch, frames, seed, i, last),
                                        collate_fn=data.collate, num_workers=workers)
     vb = [data.collate([Clips(P["dir"], val)[j] for j in range(a, min(a + 4, len(val)))]) for a in range(0, len(val), 4)]
     for b in load:

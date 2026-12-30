@@ -103,12 +103,17 @@ def test_mel_shape_and_filter():
 def test_real_book_blocks_everything():
     b, _ = rights.book()
     assert {"aihub-465", "aihub-473", "flash", "tts"} <= set(b)
-    for n in [*b, "처음 보는 자료", ""]:
+    for n in [*(k for k in b if k != "lem-corpus"), "처음 보는 자료", ""]:
         for place in rights.PLACES:
             with pytest.raises(rights.Blocked):
                 rights.train_ok([n], place)
         with pytest.raises(rights.Blocked):
             rights.release_ok([n])
+
+
+def test_open_corpus_is_credited():
+    assert "wik_wav" in rights.train_ok(["lem-corpus"], "abroad")["lem-corpus"]
+    assert "CC BY 4.0" in rights.release_ok(["lem-corpus"])[0]
 
 
 def test_rights_need_place_and_proof(tmp_path):

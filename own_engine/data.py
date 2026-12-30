@@ -43,10 +43,12 @@ def guide(notes, T, hold=True):
     return g, te, pos
 
 
-def text_side(tok, who=0):
-    w = [0 if S.kind(x["p"]) == 0 else 1 + (2 if x["last"] else 1 if x["first"] else 0) for x in tok]
+def text_side(tok, who=0, phones=None):
+    """phones를 주면 남의 말 소리 목록으로 배운 모델용이다. 그때는 낱말 자리를 쓰지 않는다."""
+    pid = {p: i for i, p in enumerate(phones)} if phones else S.PID
+    w = [0 if phones or S.kind(x) == 0 else 1 + (2 if x["last"] else 1 if x["first"] else 0) for x in tok]
     num = [[math.log(x["b"] - x["a"] + .01), (x["b"] - x["a"])] for x in tok]
-    return dict(ph=torch.tensor([S.PID[x["p"]] for x in tok]), word=torch.tensor(w), num=torch.tensor(num, dtype=torch.float32),
+    return dict(ph=torch.tensor([pid[x["p"]] for x in tok]), word=torch.tensor(w), num=torch.tensor(num, dtype=torch.float32),
                 who=torch.tensor(who))
 
 
@@ -69,9 +71,9 @@ def features(wav, sc):
     return m, perf.astype("float32")
 
 
-def item(tok, frames, notes, m, perf, who=0):
-    b = {**text_side(tok, who), **frame_side(tok, frames, notes)}
-    b["cons"] = torch.tensor([S.kind(x["p"]) in (1, 3) for x in tok])
+def item(tok, frames, notes, m, perf, who=0, phones=None):
+    b = {**text_side(tok, who, phones), **frame_side(tok, frames, notes)}
+    b["cons"] = torch.tensor([S.kind(x) in (1, 3, 4) for x in tok])
     b["logd"] = torch.tensor([math.log(n / audio.FPS) for n in frames], dtype=torch.float32)
     b["mel"], b["perf"] = torch.tensor(m), torch.tensor(perf)
     return b
