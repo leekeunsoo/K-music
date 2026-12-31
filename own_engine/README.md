@@ -30,6 +30,8 @@
 | `demo.py` | 새로 쓴 시험용 짧은 노래 |
 | `sing.py` | 악보 부르기. 노래마다 출처 기록을 남김 |
 | `probe.py`, `setup.sh` | 학습할 컴퓨터 준비와 걸릴 시간, 비용 재기 |
+| `chiaki.py` | 공개 가창 음원 CHiAKi로 악보를 부름 (CPU, 음원 파일은 저장소에 넣지 않음, 학습에는 쓰지 않음, 출처 표시 필요) |
+| `sheet.py` | 노래 MIDI를 가수용 오선 악보 PDF로 만듦 (verovio, Chromium, 나눔 글꼴 필요) |
 | `make_script.py`, `check_recording.py` | 가수 녹음 대본과 녹음 검사 (보류) |
 | `score.py`, `audio.py`, `k_lyric.py` | 악보 읽기, 소리 재기, 한국어 발음 (`k_lyric.py`는 kvocal에서 가져옴) |
 | `가창엔진_비교.md` | 다른 가창 엔진의 한국어 지원과 이용 조건 |

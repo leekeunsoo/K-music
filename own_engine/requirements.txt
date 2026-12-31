@@ -7,3 +7,5 @@ pytest
 librosa
 huggingface_hub
 matplotlib
+onnxruntime
+verovio

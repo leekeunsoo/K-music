@@ -150,5 +150,20 @@
    "sell_song": false,
    "voice": false
   }
+ },
+ "chiaki": {
+  "name": "CHiAKi가 부른 노래 (공개 DiffSinger 음원 v1.8.3)",
+  "why": "부른 노래는 팔 수 있지만(출처 표시), 그 소리로 배운 모델의 상업 이용은 제작자 협의가 필요해 학습에 쓰지 않음",
+  "credit": "Vocal: CHiAKi (DiffSinger)",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
  }
 }
