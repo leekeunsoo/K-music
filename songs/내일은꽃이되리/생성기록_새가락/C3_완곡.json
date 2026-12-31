@@ -1,0 +1,96 @@
+{
+ "name": "C3_완곡",
+ "id": "8eff87d346324a638fa85a5b4ebeb293",
+ "status": "complete",
+ "job": null,
+ "retake": {
+  "id": "64a4765c4b48441185a901a2ee4d65ff",
+  "seconds": 88.8,
+  "seed": 9602
+ },
+ "events": [
+  {
+   "event": "plan",
+   "elapsed": 0.05063572200015187,
+   "seq": 2,
+   "id": "8eff87d346324a638fa85a5b4ebeb293"
+  },
+  {
+   "event": "metadata",
+   "elapsed": 0.05070201959460974,
+   "metadata": {
+    "caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Following the first chorus is a melodic lead guitar break featuring tasteful bends and vibrato. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+    "bpm": 92,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 243,
+    "language": "ko"
+   },
+   "id": "8eff87d346324a638fa85a5b4ebeb293",
+   "seq": 3
+  },
+  {
+   "event": "fork",
+   "elapsed": 0.050840495619922876,
+   "source": "64a4765c4b48441185a901a2ee4d65ff",
+   "cut_frame": 2220,
+   "seconds": 88.8,
+   "seed": 9602,
+   "id": "8eff87d346324a638fa85a5b4ebeb293",
+   "seq": 6
+  }
+ ],
+ "caption_used": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Following the first chorus is a melodic lead guitar break featuring tasteful bends and vibrato. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+ "environment": {
+  "info": {
+   "readiness": "ready",
+   "sampling_defaults": {
+    "plan": {
+     "temperature": 1.0,
+     "top_k": 30,
+     "top_p": 0.9,
+     "penalty": 1.0,
+     "window": 0
+    },
+    "abc": {
+     "temperature": 0.7,
+     "top_k": 30,
+     "top_p": 0.9,
+     "penalty": 1.005,
+     "window": 100
+    },
+    "music": {
+     "temperature": 1.0,
+     "top_k": 100,
+     "top_p": 0.95,
+     "penalty": 1.2,
+     "window": 50
+    }
+   },
+   "queued": [],
+   "mode": "live",
+   "playback_gain": 1.0,
+   "output_target_lufs": -16.0,
+   "flash_precision": "BF16",
+   "lm_backend": "vllm",
+   "audio_backend": "pytorch",
+   "audio_device": "cuda",
+   "can_initialize": false,
+   "dit_window_frames": 768,
+   "dit_patch_size": 1,
+   "loop_depth": 2,
+   "warmup_seconds": 227.2,
+   "busy": false,
+   "current": null,
+   "running": []
+  },
+  "acemusic": "acemusic 0.4.4 (ACE Music V1 Flash)"
+ },
+ "made_at": "2026-12-31T04:58:10Z",
+ "sha256": "f92eb234b4f257899b31fe7d45256ccb0b09f43e26991539c3d426a236c89e73",
+ "session": "sessions/8eff87d346324a638fa85a5b4ebeb293",
+ "seconds": 242.2,
+ "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"F\"z32|\"Am\"z32|\"G\"z32|\nV: Ins\ne16z4c4d4e4|f12e4d4c4A8|c12B4A4c4e8|d24z8|\n% verse\nV: Vocal\n\"C\"z8E4F2G6E4D4E4|\"Am\"C4E12z16|\"F\"z8A4A2G4F6E4D4|\"G\"E4D16z12|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z8E2G6A4G4E4D4|\"Am\"E4C14z14|\"Dm\"z8D2F4A6G4F4E4|\"G\"E2D18z12|\nV: Ins\nZ|Z|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"z8A4B2c4c6B4A4|\"Em\"B4G4B12z12|\"F\"z8A2c6d4c4A4c4|\"G\"d4d28-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d8z16G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"C\"e16z8c4d4|\"F\"f12e4d4c6A6|\"G\"z8B4c4d4d4e4d4|\"Am\"c4d4c16z8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"z8A4c6c2d4e4d4|\"Em\"d4e16z12|\"Dm\"z4d4f6e4f8d6|\"G\"e4d12z8G4c4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e16z8c4d4|\"F\"f12e4d4c6A6|\"G\"z8B4c4d4d4e4d4|\"Am\"c4d4c16z8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"z8A4c8c4d4e4|\"Em\"f4e20z8|\"Dm\"z8d4e4f10e6|\"G\"d4e8d8B12|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"C\"c24z8|\"G\"z32|\nV: Ins\nZ|d8e4d4B8G8|\n% verse\nV: Vocal\n\"C\"z8E4F4G4E4D4E4|\"Am\"C4E12z16|\"F\"z8A4A2G6F4E4D4|\"G\"E4D16z12|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z8E2G6A4G4E4D4|\"Am\"E4C14z14|\"Dm\"z8D4F4A4G4F4E4|\"G\"E2D18z12|\nV: Ins\nZ|Z|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"z8A2B2c8c4B4A4|\"Em\"B6B14z12|\"F\"z8A4c4c2d6c4A4|\"G\"c4d4d24-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d8z16G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"C\"e16z8c4d4|\"F\"f12e4d4c6A6|\"G\"z8B4c4d4d4e4d4|\"Am\"c4d4c16z8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"z8A4c6c2d4e4d4|\"Em\"d4e16z12|\"Dm\"z8d4f12e8|\"G\"e8d8B16|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"C\"c24z8|\"F\"z32|\"Am\"z32|\"G\"z32|\nV: Ins\nz24c4d4|f12e4d4c4A8|c12d4e4c4A8|d16B8G8|\n% bridge\nV: Vocal\n\"Am\"z8A2c6B4A4c4d4|\"Em\"B4B16z12|\"F\"z8A2c4d6c4A4c4|\"C\"c4d4c16z8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"z8A2c4e6d4c4d4|\"Em\"e6e14z12|\"F\"z8c2d4e4f6e4d4|\"G\"e4e4d24-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d8z16G4c4|\nV: Ins\nZ|\n% chorus\nV: Vocal\n\"C\"e16z8c4d4|\"F\"f12e4d4c6A6|\"G\"z8B4c2d6d4e4d4|\"Am\"c2d4d4c14z8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"z8A4c6c2d4e4d4|\"Em\"d4e16z12|\"Dm\"z4d4f6e4f8d6|\"G\"e4d12z8G4c4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e16z8c4d4|\"F\"f12e4d4c6A6|\"G\"z8B4c4d4d4e4d4|\"Am\"c4d4c16z8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"z8A4c8c4d4e4|\"Em\"f4e20z8|\"Dm\"z8d4e4f10e6|\"G\"d4e8d8B12|\nV: Ins\nZ|Z|Z|Z|\n% interlude\nV: Vocal\n\"C\"c24z8|\nV: Ins\nZ|\n% outro\nV: Vocal\n\"F\"z8A4c8c4d8|\"G\"d4e8d16z4|\"F\"z8A2c6d4c4e8|\"G\"d12B20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"c32-|\"C\"c16z16|\"C\"z32|\nV: Ins\nz8e4d4c4d4e8|c32|Z|",
+ "took": 88.1,
+ "cost_usd": 0.0144
+}
