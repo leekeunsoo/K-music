@@ -1,0 +1,169 @@
+{
+ "lem-corpus": {
+  "name": "wik_wav 가창 자료 (lem-singing-corpus v1.1.0, utau)",
+  "ask": "https://huggingface.co/datasets/wik-wav/lem-singing-corpus",
+  "credit": "Singing corpus by wik_wav, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://huggingface.co/datasets/wik-wav/lem-singing-corpus. Modified: used to train a singing model.",
+  "note": "실제 사람 한 명이 직접 불러 공개한 10시간. 캐릭터 이름(Lem)은 쓰지 않는다. 같은 사람의 synthetic 자료는 비영리라 받지 않는다.",
+  "proof": "rights_proof/lem-singing-corpus_LICENSE.txt",
+  "proof_sha256": "d710df9f34a6b515890efc87eef2a4b8b83ad891103d819feb5c22361179b089",
+  "ok": {
+   "train_kr": true,
+   "train_abroad": true,
+   "service": true,
+   "sell_model": true,
+   "sell_song": true,
+   "voice": true
+  }
+ },
+ "gugak": {
+  "name": "국립국악원 국악 음원 학습데이터 (Gugak-VocalSet)",
+  "ask": "문화데이터광장 culture.go.kr (사용신청서를 직접 내야 받을 수 있음)",
+  "credit": "국립국악원 국악 음원, 공공누리 제1유형",
+  "note": "공공누리 제1유형과 인공지능 학습용 표시. 공식 화면의 글을 저장해 proof에 넣은 뒤 연다.",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": null,
+   "train_abroad": null,
+   "service": null,
+   "sell_model": null,
+   "sell_song": null,
+   "voice": null
+  }
+ },
+ "aihub-465": {
+  "name": "다화자 가창 데이터",
+  "ask": "미디어젠 02-6429-7144 lhs90@mediazen.co.kr / AI 허브 aihub@aihub.kr",
+  "credit": "다화자 가창 데이터, 한국지능정보사회진흥원 AI 허브(aihub.or.kr)",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": null,
+   "train_abroad": null,
+   "service": null,
+   "sell_model": null,
+   "sell_song": null,
+   "voice": null
+  }
+ },
+ "aihub-473": {
+  "name": "다음색 가이드보컬 데이터",
+  "ask": "메타빌드 02-6901-3864 hatemintchoco@metabuild.co.kr / AI 허브 aihub@aihub.kr",
+  "credit": "다음색 가이드보컬 데이터, 한국지능정보사회진흥원 AI 허브(aihub.or.kr)",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": null,
+   "train_abroad": null,
+   "service": null,
+   "sell_model": null,
+   "sell_song": null,
+   "voice": null
+  }
+ },
+ "flash": {
+  "name": "ACE Music v1 Flash가 부른 노래",
+  "why": "다른 모델 학습 금지 (대표 결정)",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "heartmula": {
+  "name": "HeartMuLa가 부른 노래",
+  "why": "다른 엔진이 부른 노래는 배우지 않음",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "suno": {
+  "name": "Suno, 뮤직풀 등 남의 서비스가 부른 노래",
+  "why": "다른 엔진이 부른 노래는 배우지 않음",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "tts": {
+  "name": "말하는 AI 목소리",
+  "why": "2026-12-30 대표 결정으로 사용 금지",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "csd": {
+  "name": "Children's Song Dataset",
+  "why": "CC BY-NC-SA 4.0, 비영리만",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "gtsinger": {
+  "name": "GTSinger",
+  "why": "CC BY-NC-SA 4.0, 비영리만",
+  "credit": "",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ },
+ "chiaki": {
+  "name": "CHiAKi가 부른 노래 (공개 DiffSinger 음원 v1.8.3)",
+  "why": "부른 노래는 팔 수 있지만(출처 표시), 그 소리로 배운 모델의 상업 이용은 제작자 협의가 필요해 학습에 쓰지 않음",
+  "credit": "Vocal: CHiAKi (DiffSinger)",
+  "proof": "",
+  "proof_sha256": "",
+  "ok": {
+   "train_kr": false,
+   "train_abroad": false,
+   "service": false,
+   "sell_model": false,
+   "sell_song": false,
+   "voice": false
+  }
+ }
+}

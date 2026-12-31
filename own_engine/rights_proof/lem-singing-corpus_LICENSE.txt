@@ -1,0 +1,123 @@
+LEM THE SHAPESHIFTER - SINGING CORPUS (organic UTAU takes)
+=========================================================
+
+Two layers, and they answer different questions.
+
+  THE DATA is free. Use it for anything - commercial, non-commercial, training, releasing models -
+  under CC BY 4.0 (Part 1). No field-of-use restrictions, no takedown right, no content conditions.
+
+  THE CHARACTER is separate. No CC licence grants rights in the name or the identity "Lem",
+  "澪夢レム" or "Lem the Shapeshifter". You MAY build a representation of Lem from this data -
+  a voice, a model, a release - but doing so is a permission under the Voicebank Terms of Use
+  (Part 2), and those terms then apply to that representation. Decline the character and you owe
+  the bank terms nothing at all.
+
+
+PART 1 - CREATIVE COMMONS ATTRIBUTION 4.0 INTERNATIONAL
+=======================================================
+
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share (copy and redistribute the material in any medium or format) and to adapt
+(remix, transform, and build upon it) for any purpose, even commercially, under one condition:
+
+    Attribution - give appropriate credit to the owner (wik_wav), provide a link to this
+                  licence, and indicate if changes were made. You may do so in any reasonable
+                  manner, but not in any way that suggests the licensor endorses you or your use.
+
+No additional restrictions: you may not apply legal terms or technological measures that legally
+restrict others from doing anything the licence permits. The licence is irrevocable, and covers
+copyright in the recordings and the annotations only - it grants no rights in the character's name
+or identity (see the preamble and Part 2).
+
+The pitch-shifted range extension of these recordings is NOT here: it is in
+`lem-singing-corpus-synthetic` under CC BY-NC-SA 4.0, a stricter licence than this one, chosen out of
+caution. OpenVPI, the vocoder's licensor, states that CC BY-NC-SA 4.0 constrains the model weights and
+not the data that flows through them (https://github.com/openvpi/vocoders/issues/4).
+
+
+PART 2 - THE CHARACTER: THE LEM VOICEBANK TERMS OF USE
+======================================================
+
+These terms govern the character Lem, the voicebanks, and any representation you present as Lem -
+including a voice you train from this corpus and attach the character to. They do NOT govern use of
+the data as data: if you do not present your work as Lem, nothing in this Part applies to you.
+
+The published version at https://wik-wav.neocities.org/lem-voicebank-tos governs; the terms state
+that the most recent version always applies, so the copy below is for convenience.
+
+Lem V4 voicebanks
+by wik_wav
+
+Contact: https://wik-wav.neocities.org/lem-voicebank-tos
+@wik_wav
+https://wik-wav.neocities.org/
+
+Voicebank Terms of Use
+
+Last updated: 2026-10-25. The most recent version of these terms always applies. This file is a copy included with the voicebank for convenience only and may not be fully up to date. The current version is published at https://wik-wav.neocities.org/lem-voicebank-tos.
+
+Lem V4 is a protocolist artwork. This means it is not just a static product, but a creative system (a protocol) designed for you to use. The artwork consists of the voicebank files, these rules, and the network of works created by users. By using this software, you become a participant in this system.
+
+By publishing any work that is wholly or partially made with this software you agree to comply with the Terms Of Use. All users of this product shall be deemed to unconditionally agree and abide by all terms of this agreement after using this library, and meanwhile they are restricted by law.
+
+Attribution
+When publishing work using this voicebank, you are required to state the name of this voicebank.
+It is not necessary to state the name of this voicebank's author.
+When attributing the name or author of this voicebank, you must write the names exactly as written above. You cannot call the voicebank by any other name, nor can you attribute the voicebank to any other author.
+
+Usage:
+The creation, posting, and sharing of content with violent or sexual themes is allowed under the following conditions:&nbsp;
+(1) Legal Compliance: All content must comply with applicable laws in your jurisdiction and any other jurisdiction where the content may be accessed.
+(2) Prohibited Content: Content that includes or promotes any of the following is strictly prohibited:
+Child exploitation or abuse. Non-consensual acts, including but not limited to depictions of sexual violence or revenge pornography. Depictions of extreme violence or sexual content that violate local or international laws. Hate speech, terrorism, or content intended to incite unlawful activities.
+(3) Age Restriction: Content with mature themes must be appropriately labeled to prevent access by users under the age of 18 or the age of majority in their jurisdiction.
+
+Religious Use
+Religious content is allowed, on the same terms as any other content - and so is content that argues with religion, doubts it, parodies it or ignores it. Hymns, worship songs, prayers, choral and folk religious music, covers of religious works, satire, criticism and anti-religious art are ordinary uses of this voicebank.
+
+Three house rules, and only three:
+(1) No manipulation: persuasion, argument and devotion are fine; pressure, deception and targeting people who did not ask for it are not.
+(2) Aim at ideas, not at people: criticising a belief is fine; demeaning people for who they are or who they love is not.
+(3) Don't present a denial of well-established science as fact.
+
+The rest of these terms still apply, and offence is not a breach: rudeness, irreverence and bad taste are allowed. Keep it lawful where you publish it. If a religious use is not clearly covered, you are welcome to ask first, but you do not have to - describe what you want to make and email wik_wav through the contact details at https://wik-wav.neocities.org/lem-voicebank-tos; permission is only needed where the law requires it, and no reply is not a refusal.
+
+Advocacy or Political Use
+Political content is allowed, whatever the ideology, including views wik_wav does not share and may find objectionable. Advocacy, criticism, satire, polemic, protest, campaigning and organising are ordinary uses of this voicebank, including where the result is rude, angry, offensive or in poor taste. wik_wav does not police political opinion and does not endorse the views expressed.
+
+In practice there is one limit, and it is not taste: keep the work lawful where you publish it. Where the law draws a line, that is the edge of what any permission here can cover. Everything short of it is yours, however unpopular, rude or offensive.
+
+If a use sits close to that line and you want certainty, you are welcome to describe it and ask wik_wav through the contact details at https://wik-wav.neocities.org/lem-voicebank-tos before publishing. Asking is optional: lawful political expression needs no prior permission here, and no reply is not a refusal.
+
+The following types of content are unconditionally prohibited:
+- Criminal or illegal content
+- Explicit underage sexual content
+- Bigotry and hateful content
+- Violations of UTAU's Usage Policy
+wik_wav reserves the right to request takedown of published content at any time, and users are expected to comply.
+
+Character and Artwork
+Published work using the voicebank may or may not include visual depictions of the voicebank character.
+Artwork does not need to depict the voicebank character. This voicebank can be used in conjunction with artwork of other characters.
+Existing artwork of the voicebank character cannot be used without prior permission from the individual artists. However, when publishing work featuring the voicebank, you may freely use the file "Illustration.png".
+
+Commercial Use
+You are free to use this voicebank commercially.
+You cannot use this voicebank or any included assets in projects involving non-fungible tokens (NFTs) or cryptocurrency.
+
+Editing
+You are free to edit the audio files of this voicebank in any way.
+You are free to edit any configuration files, such as oto.ini or FRQ files.
+You are free to edit, convert, or reconfigure this voicebank for any singing synthesizer.
+You are permitted to use the contents of this voicebank outside of singing synthesizers, such as for music production or video production.
+
+Redistribution
+Before this voicebank is discontinued, you may only redistribute the entire unedited voicebank. You must correctly attribute the voicebank's name and author.
+After this voicebank is discontinued, you may only redistribute the entire unedited voicebank. You must correctly attribute the voicebank's name and author.
+You are free to share rendered singing vocals created with this voicebank.
+
+Disclaimer
+wik_wav holds no responsibility to any incidents, damage, or loss by the user from downloading or using the voicebank or character.
+wik_wav holds no responsibility to any incidents, damage, or loss that occurs to any third party as a result of usage of the voicebank or voicebank character.
+These terms of use were originally generated with https://tools.tubs.wtf/vbtougen and may or may not include additional edits.
