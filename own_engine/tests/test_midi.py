@@ -56,3 +56,8 @@ def test_tempo_change(tmp_path):
     s, w = M.clock(m)
     assert s(960) == 1 and s(1440) == 2
     assert w(1440) == "2마디 1박" and w(1440 + 1920) == "3마디 1박"
+
+
+def test_headings_and_notes_are_not_lyrics(mid):
+    a = M.convert(mid, "[1절] 2~3마디\n바람 부는 언덕에   # 2마디, 길게\n\n꽃잎이 날리네\n")[0]
+    assert a == M.convert(mid, TXT)[0]

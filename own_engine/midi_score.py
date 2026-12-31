@@ -144,6 +144,8 @@ def convert(path, lyrics=None, track=None):
     sec, where = clock(m)
     tr = pick(m, track)
     ns = tr["notes"]
+    if lyrics is not None:                                       # [Verse 1] 같은 제목 줄과 # 뒤의 메모는 가사가 아니다
+        lyrics = "\n".join("" if x.lstrip("\ufeff ").startswith("[") else x.split("#")[0] for x in lyrics.splitlines())
     text = [x.strip() for x in lyrics.splitlines() if hangul(x)] if lyrics is not None else None
     lab, bad = labels(tr, m, where, text)
     tell, clean = [], []
