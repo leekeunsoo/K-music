@@ -22,7 +22,7 @@ from kband.song import Song
 def credits(style, tracks):
     led = json.load(open(R.S.LEDGER, encoding="utf-8"))
     used = {R.REPO[k][0] for k in (R.kind_of(t, style) for t in tracks) if k}
-    return "; ".join(c for u in sorted(used) for c in led[u]["credits"]) + "; MuseScore General (MIT)"
+    return "; ".join(c for u in sorted(used) for c in led[u]["credits"]) + ("; MuseScore General (MIT)" if None in {R.kind_of(t, style) for t in tracks} else "")
 
 
 def main():

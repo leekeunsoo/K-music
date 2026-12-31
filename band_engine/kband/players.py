@@ -3,7 +3,9 @@ import re
 from functools import lru_cache
 from itertools import product
 import numpy as np
+import soundfile as sf
 from scipy import signal
+from .mix import biquad
 from .render import SR
 from .sampler import SEMI, read, sample
 
@@ -177,7 +179,7 @@ def electric_zones(repo):
     for p in sorted((repo / "notes").glob("*.wav")):
         m = re.fullmatch(r"([a-g])(b?)(\d)_(p|mp|mf|f)_rr\d", p.stem)
         if m:
-            k = SEMI[m[1].upper()] - bool(m[2]) + 12 * (int(m[3]) + 1)
+            k = SEMI[m[1].upper()] - bool(m[2]) + 12 * (int(m[3]) + 2)
             lo, hi = {"p": (0, 50), "mp": (51, 75), "mf": (76, 100), "f": (101, 127)}[m[4]]
             out.append((k - 2, k + 2, k, lo, hi, 0, p))
     return out
@@ -189,3 +191,165 @@ def amp(y):
     y = np.tanh(y * k) / k
     y = signal.sosfilt(signal.butter(2, [110, 5200], "band", fs=SR, output="sos"), y, axis=0)
     return np.repeat(y.mean(1, keepdims=True), 2, 1)
+
+
+def bright(y, db, hz=1700):
+    """멀리서 부드럽게 녹음한 소리를 앞으로 당긴다: 높은 배음을 키우고 살짝 눌러 거친 결을 더한다."""
+    y = signal.sosfilt([biquad("hs", hz, db, .7)], y, axis=0)
+    k = 2 / (np.percentile(np.abs(y), 99.5) + 1e-9)
+    return .6 * y + .4 * np.tanh(y * k) / k * 1.3
+
+
+# ---------- 색소폰 ----------
+def sax_zones(repo, kind):
+    """kind: Vibrato, Non-Vibrato. 실제로 울리는 음은 파일 이름보다 한 옥타브 높다(이름의 C3 = 건반 60)."""
+    out = []
+    for p in sorted((repo / "Aerophones/Reed Aerophones/Tenor Saxophone" / kind).glob("*.wav")):
+        m = re.search(r"_([A-G])(#?)(\d)_(vl2|vl3|var)", p.stem)
+        k = SEMI[m[1]] + bool(m[2]) + 12 * (int(m[3]) + 2)
+        lo, hi = {"vl2": (0, 88), "vl3": (89, 127), "var": (0, 127)}[m[4]]
+        out.append((k, k, k, lo, hi, 0, p))
+    return out
+
+
+@lru_cache(None)
+def side(path):
+    """가운데에 둘 마이크만의 크기."""
+    x = sample(path)[SR // 10:SR * 2, 1]
+    return float(np.sqrt((x ** 2).mean())) + 1e-9
+
+
+def bends(points, bpm):
+    """연주 표정의 음 굽히기. 점 사이가 멀면 앞의 값을 지키다가 옮긴다."""
+    ts, vs = [], []
+    for t, v in sorted((t * 60 / bpm, v) for t, v in points):
+        if ts and t - ts[-1] > .06:
+            ts.append(t - .004), vs.append(vs[-1])
+        ts.append(t), vs.append(v)
+    return ts or [0], vs or [0]
+
+
+def solo(vib, straight, notes, bend, cc, bpm, n, seed):
+    """부는 악기 하나: 이어진 음은 혀를 대지 않고 잇고, 긴 음과 떨림 표시가 있는 음은 떠는 녹음을 쓴다."""
+    r, y, beat = np.random.default_rng(seed), np.zeros((n, 2)), 60 / bpm
+    bt, bv = bends(bend, bpm)
+    shake = [t for t, c, v in cc if c == 1 and v > 0]
+    notes = sorted(notes)
+    for i, (t, d, p, v) in enumerate(notes):
+        prev = notes[i - 1] if i else None
+        tied = prev is not None and t - prev[0] - prev[1] < .07 and prev[2] != p
+        on = i + 1 < len(notes) and notes[i + 1][0] - t - d < .07 and notes[i + 1][2] != p
+        sec = d * beat
+        lead, tail = .035 if tied else .008, .045 if on else .11
+        a, m = int((t * beat - lead) * SR), int((sec + lead + tail) * SR)
+        if a < 0 or a + m > n:
+            continue
+        z = ranked(vib if sec > .85 or any(t <= q < t + d for q in shake) else straight, p, v)[0]
+        s = np.arange(m) / SR
+        drift = signal.sosfilt(signal.butter(1, 3, fs=SR, output="sos"), r.normal(0, 1, m)) * 2.5
+        b = np.interp(a / SR + s, bt, bv) + np.clip(drift, -.12, .12)
+        pos = (.17 * SR if tied else 0) + np.cumsum(2 ** ((p - z[2] + b) / 12))
+        x = read(sample(z[6]), pos)
+        near, far = x[:, 1], x[:, 0]                                   # 마이크 둘이 멀리 떨어진 녹음이라 하나를 가운데에 둔다
+        x = np.stack([near + .18 * far, near - .18 * far], 1) / side(z[6]) * .1
+        e = np.sin(np.pi / 2 * np.minimum(1, s / (.05 if tied else .006)))
+        k = int(tail * SR * (1.6 if on else 1))
+        e[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))
+        if sec > .8:                                                   # 길게 부는 음은 밀었다가 거둔다
+            e *= np.interp(s, [0, .15, sec * .6, sec], [.92, .9, 1.08, .9])
+        y[a:a + m] += x * (e * v / 100)[:, None]
+    g = curve(cc, bpm, n) / 110
+    dark = signal.sosfilt(signal.butter(1, 1500, fs=SR, output="sos"), y, axis=0)
+    y = (dark + (y - dark) * np.clip(g ** 1.5, .4, 1.3)[:, None]) * (g ** 1.4)[:, None]
+    return bright(y, 7)
+
+
+# ---------- 아코디언 ----------
+@lru_cache(None)
+def reed(path, a, b, tune, seconds):
+    """떨리는 리드 녹음을 이음매 없이 되풀이해 늘인다. a, b는 원본의 되풀이 자리."""
+    x, sr = sf.read(path, always_2d=True)
+    b = min(b, len(x) - 1)
+    k = min((b - a) // 3, sr // 12)
+    fade = np.linspace(0, np.pi / 2, k)[:, None]
+    out, body = [x[:b - k]], np.vstack([x[b - k:b] * np.cos(fade) + x[a - k:a] * np.sin(fade), x[a:b - k]])
+    while sum(map(len, out)) < seconds * sr:
+        out.append(body)
+    y = np.vstack(out)
+    y = signal.resample_poly(y, SR // 300, sr // 300, axis=0)
+    return y[int(np.argmax(np.abs(y).max(1) > .03 * np.abs(y).max())):]
+
+
+def accordion(repo, notes, cc, bpm, n, seed):
+    text = next(repo.glob("PRESET*.sfz")).read_text().split("trigger=release")[0]
+    zones = [(int(k), int(t), repo / f, int(a), int(b)) for f, k, t, a, b in
+             re.findall(r"sample=(.+?\.flac) pitch_keycenter=(\d+).*?tune=(-?\d+)\s+loop_start=(\d+) loop_end=(\d+)", text)]
+    r, y, beat = np.random.default_rng(seed), np.zeros((n, 2)), 60 / bpm
+    for t, d, p, v in sorted(notes):
+        k, tune, f, a0, b0 = min(zones, key=lambda z: abs(z[0] - p))
+        x = reed(f, a0, b0, tune, 9)
+        sec = d * beat
+        a, m = int(t * beat * SR), int((sec + .07) * SR)
+        m = min(m, n - a)
+        if m < 500:
+            continue
+        s = np.arange(m) / SR
+        z = read(x, r.uniform(0, 60) + np.arange(m) * 2 ** ((p - k + tune / 100 + r.normal(0, .015)) / 12))
+        e = np.minimum(1, s / r.uniform(.012, .022)) * np.minimum(1, (m - np.arange(m)) / (.06 * SR))
+        if sec > .7:
+            e *= 1 + .05 * np.sin(2 * np.pi * 5.2 * s + r.uniform(0, 6)) * np.clip((s - .3) / .4, 0, 1)      # 바람통을 떠는 손
+        y[a:a + m] += z * (e * (v / 100) ** 1.2 / np.sqrt((x[4800:43200] ** 2).mean()) * .1)[:, None]
+    return bright(y * ((curve(cc, bpm, n) / 110) ** 1.5)[:, None], 5)
+
+
+# ---------- 손뼉, 탬버린, 셰이커 ----------
+HAND = {39: (("Claps/Clap_rr*.wav",), ("Claps/Clap_rr*.wav",)),
+        54: (("Tambourine 5 - Legacy/tamb3_rr*.wav",), ("Tambourine 3 - Legacy/tambourine_*_rr*.wav",)),
+        70: (("Shaker, Small/Mid_ShakerHighFaster_Up_rr*.wav", "Shaker, Small/Mid_ShakerLowFaster_Up_rr*.wav"),) * 2}
+
+
+@lru_cache(None)
+def tap(path):
+    """크기를 고르게 하고, 소리의 힘이 실리는 순간이 앞에서 몇 ms인지 함께 준다."""
+    x, sr = sf.read(path, always_2d=True)
+    if sr != SR:
+        x = signal.resample_poly(x, SR // 300, sr // 300, axis=0)
+    e = np.cumsum((x ** 2).sum(1))
+    return x / np.abs(x).max(), int(np.argmax(e > e[-1] * .1))
+
+
+def hands(repo, notes, bpm, n, seed):
+    """세게 칠 때와 여리게 흔들 때 다른 녹음을 쓰고, 같은 녹음을 잇달아 쓰지 않는다."""
+    r, y, last = np.random.default_rng(seed), np.zeros((n, 2)), {}
+    root = repo / "Idiophones/Struck Idiophones"
+    files = {k: [sorted(f for g in side for f in root.glob(g)) for side in v] for k, v in HAND.items()}
+    for t, _, p, v in sorted(notes):
+        weak = v < 52
+        pool = [f for f in files[p][weak] if f != last.get(p)]
+        f = last[p] = pool[int(r.integers(len(pool)))]
+        x, peak = tap(f)
+        a, step = int(t * 60 / bpm * SR) - peak, 2 ** (r.normal(0, .25) / 12)
+        if a < 0:
+            x, a = x[-a:], 0
+        m = min(int((len(x) - 2) / step), n - a, int(.7 * SR))
+        if m > 100:
+            y[a:a + m] += read(x, np.arange(m) * step) * (v / 100) ** 1.4 * (.6 if weak and p == 54 else 1) * r.uniform(.9, 1.1)
+    return y
+
+
+def body(notes, bpm, n):
+    """실제 드럼 아래에 까는 몸통 울림과 스네어의 쇠줄 소리. 녹음이 아니라 직접 계산한 소리다."""
+    y, r = np.zeros(n), np.random.default_rng(7)
+    wire = signal.sosfilt(signal.butter(2, (1800, 11000), "band", fs=SR, output="sos"), r.normal(0, 1, SR * 4))
+    tone = {36: (47, 75, .15), 38: (182, 60, .055), 50: (165, 30, .13), 48: (148, 30, .14), 47: (128, 25, .16),
+            45: (108, 25, .18), 43: (92, 20, .2), 41: (78, 20, .22)}
+    for t, _, p, v in notes:
+        if p in tone:
+            f, drop, decay = tone[p]
+            a = int(t * 60 / bpm * SR)
+            s = np.arange(min(int(decay * 6 * SR), n - a)) / SR
+            y[a:a + len(s)] += np.sin(2 * np.pi * np.cumsum(f + drop * np.exp(-s / .018)) / SR) * np.exp(-s / decay) * np.minimum(1, s / .0015) * (v / 100) ** 1.4
+            if p == 38:
+                b = int(r.integers(SR * 3))
+                y[a:a + len(s)] += wire[b:b + len(s)] * .45 * np.exp(-s / .06) * (v / 100) ** 1.6
+    return np.stack([y, y], 1)

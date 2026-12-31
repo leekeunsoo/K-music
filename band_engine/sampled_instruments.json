@@ -100,5 +100,27 @@
     "license": "GPL 3.0 이상과 특별 예외",
     "checked": "2026-12-30",
     "reason": "조건 없는 통기타를 구해서 쓰지 않음"
+  },
+  "VCSL": {
+    "status": "allowed",
+    "source": "https://github.com/sgossner/VCSL (Tenor Saxophone, Claps, Tambourine, Shaker만 사용)",
+    "commit": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+    "license": "CC0 1.0 (저장소 LICENSE와 README 확인)",
+    "checked": "2026-12-31",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Versilian Community Sample Library: Versilian Studios"
+    ]
+  },
+  "ButtonAccordionHN": {
+    "status": "allowed",
+    "source": "https://github.com/freepats/button-accordion-HN",
+    "commit": "d70d16456fd99305d1c24c612b205ab38846eb0f",
+    "license": "CC0 1.0 (저장소 LICENSE.txt와 README.txt 확인)",
+    "checked": "2026-12-31",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Button Accordion HN: Jeff Stauffer, FreePats"
+    ]
   }
 }

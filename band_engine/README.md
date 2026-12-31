@@ -33,7 +33,7 @@ python -m pytest tests                                      # 악기 없이도 �
 ## 악기 권리
 
 녹음 악기는 CC0이고, 피아노(Salamander)만 CC BY 3.0이라 **발표할 때 "Salamander Grand Piano V3: Alexander Holm, CC BY 3.0"을 적어야 합니다.**
-아코디언, 박수, 탬버린과 드럼 아래에 옅게 깔린 소리는 MuseScore General(MIT)입니다. 이 악기의 일부 샘플은 샘플별 출처를 확인하지 못했습니다.
+색소폰·박수·탬버린·셰이커는 VCSL, 아코디언은 FreePats Button Accordion HN 녹음이며 둘 다 CC0입니다. 드럼 아래에 옅게 깔린 울림과 스네어 쇠줄 소리는 녹음이 아니라 코드로 계산합니다. 출처를 다 확인하지 못했던 MuseScore General은 이제 곡에 쓰이지 않습니다.
 
 ## 한계
 

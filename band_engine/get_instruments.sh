@@ -16,3 +16,11 @@ get drums sfzinstruments/virtuosity_drums 9f04cf9a734527edfbb0a4eee1f674e45bbf71
 get vsco sgossner/VSCO-2-CE 6dd651d55dde97fd4028699be9d4481f26917891
 get metar facebookincubator/Meta-open-sound a35af6ccc89efbb119778d41d12db03ecafb3889
 get emily sfzinstruments/karoryfer.emilyguitar b4920dc662fd9cad6dcaccdeecffdd91c8725d8c
+get hn freepats/button-accordion-HN d70d16456fd99305d1c24c612b205ab38846eb0f
+if [ ! -d "$DIR/vcsl/r/.git" ]; then                       # 큰 저장소라 쓰는 악기만 받는다
+  git init -q "$DIR/vcsl/r"
+  git -C "$DIR/vcsl/r" remote add origin https://github.com/sgossner/VCSL
+  git -C "$DIR/vcsl/r" sparse-checkout set --no-cone "/LICENSE*" "/README*" "/Aerophones/Reed Aerophones/Tenor Saxophone/" "/Idiophones/Struck Idiophones/Claps/" "/Idiophones/Struck Idiophones/Tambourine*/" "/Idiophones/Struck Idiophones/Shaker*/"
+  git -C "$DIR/vcsl/r" fetch -q --depth 1 --filter=blob:none origin 7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+  git -C "$DIR/vcsl/r" checkout -q FETCH_HEAD
+fi

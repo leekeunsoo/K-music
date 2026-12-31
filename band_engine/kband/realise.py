@@ -9,14 +9,14 @@ from .render import DRUMS, SR, TAIL, render
 
 REPO = {"piano": ("SalamanderGrandPiano", "sal"), "bass": ("FingerBassYR", "ebass"), "nylon": ("SpanishClassicalGuitar", "nylon"),
         "steel": ("MetaSteelGuitar", "metar"), "electric": ("Emilyguitar", "emily"), "drums": ("VirtuosityDrums", "drums"),
-        "vsco": ("VSCO2_CE", "vsco")}
+        "vsco": ("VSCO2_CE", "vsco"), "vcsl": ("VCSL", "vcsl"), "accordion": ("ButtonAccordionHN", "hn")}
 SECTION = {  # 트랙: (긴 소리, 짧은 소리, 자리 수, 금관인지)
     "violins": ("ViolinEnsSusVib", "ViolinEnsSpic", 2, False), "violins2": ("ViolinEnsSusVib", "ViolinEnsSpic", 2, False),
     "violas": ("ViolaEnsSusVib", "ViolaEnsSpic", 2, False), "celli": ("CelloEnsSusVib", "CelloEnsSpic", 2, False),
     "cello": ("CelloEnsSusVib", "CelloEnsSpic", 1, False), "basses": ("ContrabassSusVB", "ContrabassSpic", 2, False),
     "horns": ("FHornSus", "FHornStac", 3, True), "trombones": ("TromboneSus", "TromboneStac", 2, True)}
 CODE = hashlib.sha256(b"".join((Path(__file__).parent / f).read_bytes() for f in ("players.py", "sampler.py", "realise.py", "render.py"))).hexdigest()
-BASE = {"kick", "snare", "toms"}                       # 실제 드럼 아래에 기존 소리를 옅게 깔아 무게를 더한다
+BASE = {"kick", "snare", "toms"}                       # 실제 드럼 아래에 계산한 몸통 울림을 옅게 깔아 무게를 더한다
 
 
 def kind_of(name, style):
@@ -32,7 +32,9 @@ def kind_of(name, style):
         return "drums"
     if name in SECTION or name in ("brass", "trumpet", "flute", "harp", "glock"):
         return "vsco"
-    return None                                            # 아코디언, 박수, 탬버린은 기존 악기
+    if name in ("lead", "clap", "perc"):
+        return "vcsl"
+    return "accordion" if name == "accordion" else None    # None이면 기존 악기(MuseScore General)
 
 
 def norm(x):
@@ -48,7 +50,7 @@ def play(song, name, part, inst, work):
     z = lambda f: S.sfz(r, f + ".sfz")
     if kind == "drums":
         y = S.drums(r, notes, bpm, n, True, seed)
-        return norm(y) + .45 * norm(render(song, {name: part}, work)[name]) if name in BASE else y
+        return norm(y) + .45 * norm(P.body(notes, bpm, n)) if name in BASE else y
     if kind == "piano":
         out = []
         for t, d, p, v in notes:                           # 화음의 맨 위 음은 또렷하게, 안쪽은 여리게
@@ -63,6 +65,12 @@ def play(song, name, part, inst, work):
         return P.strum(P.steel_bank(r), part.strokes, bpm, n, seed, 0 if name == "strumL" else 1)
     if kind == "electric":
         return P.amp(S.pluck(P.electric_zones(r), notes, bpm, n, True, seed, rel=.05, mute=name == "mute"))
+    if kind == "accordion":
+        return P.accordion(r, notes, part.cc, bpm, n, seed)
+    if name == "lead":
+        return P.solo(P.sax_zones(r, "Vibrato"), P.sax_zones(r, "Non-Vibrato"), notes, part.bend, part.cc, bpm, n, seed)
+    if kind == "vcsl":
+        return P.hands(r, notes, bpm, n, seed)
     if name == "glock":                                    # 이 녹음은 적힌 건반보다 한 옥타브 높게 울린다
         notes = [(t, d, p - 12.14, v) for t, d, p, v in notes]
     if name in ("harp", "glock"):

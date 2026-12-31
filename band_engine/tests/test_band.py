@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from kband import mix, rights
+from kband import mix, players, realise, rights
 from kband.arrange import Arranger
 from kband.check import clashes
 from kband.render import DRUMS, PATCH
@@ -135,3 +135,29 @@ def test_numbered_sections_use_kind_and_key(tmp_path):
     assert [s.bars[0].key, s.bars[4].key] == [9, 10] and s.vocal[0][3] == "가"
     assert a.p["brass"].notes and not [n for n in a.p["bass"].notes if 15.2 < n[0] < 15.9]      # 올림 편성과 후렴 앞 멈춤
     assert {n[2] % 12 for n in a.p["harp"].notes} <= {(10 + i) % 12 for i in (0, 2, 3, 5, 7, 8, 10)}   # 새 조로 훑는다
+
+
+def test_every_track_uses_a_cleared_recording():
+    led = json.loads((ROOT / "sampled_instruments.json").read_text(encoding="utf-8"))
+    for name in SONGS:
+        song = Song(ROOT / "songs" / f"{name}.json")
+        for k in Arranger(song).run().p:
+            kind = realise.kind_of(k, song.style)
+            assert kind and led[realise.REPO[kind][0]]["status"] == "allowed", k
+
+
+def test_sax_files_are_named_an_octave_low(tmp_path):
+    d = tmp_path / "Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato"
+    d.mkdir(parents=True)
+    (d / "BrettTenor_Vib_Main_A#3_var1.wav").touch()
+    assert players.sax_zones(tmp_path, "Vibrato")[0][:3] == (70, 70, 70)
+
+
+def test_bend_holds_until_the_next_gesture():
+    t, v = players.bends([(0, -1), (.1, 0), (4, -1), (4.1, 0)], 60)
+    assert abs(np.interp(3.9, t, v)) < 1e-9 and np.interp(4, t, v) == -1
+
+
+def test_drum_body_lands_on_the_beat():
+    y = players.body([(1, .1, 36, 100), (2, .1, 38, 100)], 60, 3 * players.SR)
+    assert np.abs(y[:players.SR]).max() == 0 and np.abs(y[players.SR:players.SR + 2000]).max() > .3
