@@ -26,11 +26,13 @@
 | `lem.py` | wik_wav 자료를 재료로 바꾸고 학습하기, 한국어를 그 소리로 옮기는 표 |
 | `express.py` | 소절마다 감정(담담, 그리움, 슬픔, 속삭임, 벅참, 흥겨움)과 창법을 음높이·세기·숨 곡선으로 |
 | `song.py` | 한 곡을 소절마다 부르고, 고친 소절이나 고른 소절만 다시 부르기 |
+| `midi_score.py` | MIDI와 한글 가사를 음절마다 맞춰 악보로. 형식은 `MIDI_형식.md` |
 | `demo.py` | 새로 쓴 시험용 짧은 노래 |
 | `sing.py` | 악보 부르기. 노래마다 출처 기록을 남김 |
 | `probe.py`, `setup.sh` | 학습할 컴퓨터 준비와 걸릴 시간, 비용 재기 |
 | `make_script.py`, `check_recording.py` | 가수 녹음 대본과 녹음 검사 (보류) |
 | `score.py`, `audio.py`, `k_lyric.py` | 악보 읽기, 소리 재기, 한국어 발음 (`k_lyric.py`는 kvocal에서 가져옴) |
+| `가창엔진_비교.md` | 다른 가창 엔진의 한국어 지원과 이용 조건 |
 | `VOCODER.md` | NVIDIA 부품의 정확한 이름과 이용 조건 |
 
     bash setup.sh

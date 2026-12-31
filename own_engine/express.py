@@ -78,6 +78,7 @@ def curves(line, T, seed=0):
         L = v - u
         if L < 3:
             continue
+        db[u:v] += line["loud"][i] if "loud" in line else 0.            # MIDI의 음표마다 적힌 세기
         db[u:v] += np.clip((m - mid) * .25, -1.2, 1.8)                  # 높은 음은 자연히 더 단단하다
         depth, wait = k["vib"], k["wait"]
         if te == "떨림":
