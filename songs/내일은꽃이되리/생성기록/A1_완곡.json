@@ -1,0 +1,96 @@
+{
+ "name": "A1_완곡",
+ "id": "122aae43950244d8b1cad96d48b9834f",
+ "status": "complete",
+ "job": null,
+ "retake": {
+  "id": "8712d310f240425fb333ac6df5f0f15e",
+  "seconds": 82.0,
+  "seed": 9300
+ },
+ "events": [
+  {
+   "event": "plan",
+   "elapsed": 0.0391009459272027,
+   "seq": 2,
+   "id": "122aae43950244d8b1cad96d48b9834f"
+  },
+  {
+   "event": "metadata",
+   "elapsed": 0.03918281104415655,
+   "metadata": {
+    "caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+    "bpm": 92,
+    "keyscale": "C major",
+    "timesignature": "4",
+    "duration": 224,
+    "language": "ko"
+   },
+   "id": "122aae43950244d8b1cad96d48b9834f",
+   "seq": 3
+  },
+  {
+   "event": "fork",
+   "elapsed": 0.03931954223662615,
+   "source": "8712d310f240425fb333ac6df5f0f15e",
+   "cut_frame": 2050,
+   "seconds": 82.0,
+   "seed": 9300,
+   "id": "122aae43950244d8b1cad96d48b9834f",
+   "seq": 6
+  }
+ ],
+ "caption_used": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+ "environment": {
+  "info": {
+   "readiness": "ready",
+   "sampling_defaults": {
+    "plan": {
+     "temperature": 1.0,
+     "top_k": 30,
+     "top_p": 0.9,
+     "penalty": 1.0,
+     "window": 0
+    },
+    "abc": {
+     "temperature": 0.7,
+     "top_k": 30,
+     "top_p": 0.9,
+     "penalty": 1.005,
+     "window": 100
+    },
+    "music": {
+     "temperature": 1.0,
+     "top_k": 100,
+     "top_p": 0.95,
+     "penalty": 1.2,
+     "window": 50
+    }
+   },
+   "queued": [],
+   "mode": "live",
+   "playback_gain": 1.0,
+   "output_target_lufs": -16.0,
+   "flash_precision": "BF16",
+   "lm_backend": "vllm",
+   "audio_backend": "pytorch",
+   "audio_device": "cuda",
+   "can_initialize": false,
+   "dit_window_frames": 768,
+   "dit_patch_size": 1,
+   "loop_depth": 2,
+   "warmup_seconds": 218.3,
+   "busy": false,
+   "current": null,
+   "running": []
+  },
+  "acemusic": "acemusic 0.4.4 (ACE Music V1 Flash)"
+ },
+ "made_at": "2026-12-31T02:47:04Z",
+ "sha256": "f272bc42008e66826d2cc6134cc098db87d335eba773f726bfbbe37da404e5cb",
+ "session": "sessions/122aae43950244d8b1cad96d48b9834f",
+ "seconds": 223.48,
+ "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"G\"z32|\"Am\"z32|\"F\"z32|\nV: Ins\nG4G4c8c4e12|d12B4G16|c8B4A4e16|c16A4z12|\n% verse\nV: Vocal\n\"F\"C6F6F6A6A8|\"G\"G6D6D8z4D8|\"Em\"E4G4G6G6E6E6|\"Dm\"D12z4D6F4F6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6A6F6F6C8|\"G\"z8D6D6G6G6|\"Em\"G6E6E6E10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"E6E4A4A6A6E6|\"F\"F6C6C8z4C8|\"Dm\"F4F4A6A6F6F6|\"G\"D12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\nV: Ins\nz8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6c6c6|\"F\"A6A4F6F8z4F4|\"G\"G6B6B6d6B8|\"Am\"A6A6E8z4A8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6c6c6c6c8|\"G\"B6G10z4G6G6|\"Em\"B6B6e6B14|\"Am\"A12z4A6A4c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c4c4A6A6F6|\"Dm\"F8z4F6A4A4d6|\"G\"d6B6B6G6G8|\"C\"z8G6G6c6c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e6c10G16|\"F\"z4F6A4c6c6c6|\"G\"B6B6G6G10z4|\"G\"z32|\nV: Ins\nZ|Z|Z|d8e4d4B8z8|\n% verse\nV: Vocal\n\"C\"E6E6G6G6G8|\"G\"G16D16|\"Am\"C8z4C6E6A8|\"F\"A6A10F16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6C14z4C8|\"G\"D6G6G6G6G8|\"Em\"E16E16|\"Dm\"z4D6F6F6A10|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6F10F16|\"G\"D12z4D6D10|\nV: Ins\nZ|Z|\n% pre-chorus\nV: Vocal\n\"Em\"G6G6G6E14|\"Am\"E8E16z4E4|\"F\"F6F6A6A6F8|\"Dm\"F6D10D16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\"G\"z32|\nV: Ins\nZ|z8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6e6c6|\"F\"A6A6F6F10z4|\"G\"G6G6B6B6d8|\"Am\"c6A6A6E10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A6c6c6c8|\"G\"B6B6G16z4|\"Em\"G6G6B6B6e8|\"Am\"c12A16z4|\nV: Ins\nZ|Z|Z|Z|\n% bridge\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G4G8B4G4G12|\"C\"G6G8c4G10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G6c8c6G12|\"F\"A6A8c4A10z4|\"G\"G4B8B4B4G12|\"G\"G6B8B4B10z4|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"Am\"E4E8A4E4E12|\"Dm\"F4F4F4F4D12z4|\"G\"G4G8G4G4D12|\"Em\"E4G4G4G4E12z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G6G8B6G12|\"G\"G6G8B14z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G4c8c4c4G12|\"F\"A4c4c4A4A12z4|\"G\"B4B8d4B4G12|\"Am\"A6c8c4c10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c8c6c12|\"Dm\"A6d8d14z4|\"G\"B4d8d4d4B12|\"G\"B6d8d4d10z4|\nV: Ins\nZ|Z|Z|Z|\n% outro\nV: Vocal\n\"F\"F4A4A4F4F4F4A4z4|\"C\"G6G8c6G12|\"C\"G6G8c4G10z4|\"C\"z32|\nV: Ins\nZ|Z|Z|e8d4c4G16|\nV: Vocal\n\"C\"z32|\"C\"z32|\nV: Ins\nc32|Z|",
+ "took": 81.3,
+ "cost_usd": 0.0133
+}
