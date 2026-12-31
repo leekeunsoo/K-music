@@ -1,0 +1,278 @@
+{
+ "verdict": "2026-12-31 이근수 청취 합격 (1번, 2번 '둘다')",
+ "cut": 82.0,
+ "songs": {
+  "1번": {
+   "source": "A3_완곡",
+   "flac_sha256": "02c902c46be3c918b96ea33c271daf0c18d2924323418a4a761a57f81691b193",
+   "short": {
+    "name": "A3_후렴까지_두반음위",
+    "job": {
+     "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
+     "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+     "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n굽이굽이 돌아온 길\n돌아보니 나의 세월\n바람 앞에 피어난 꽃\n그 모습이 나였구나\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n잃어버린 줄 알았던 꿈\n가슴 깊이 남아 있네\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n피어라 피어라 나의 꿈아\n늦었다고 말하지 마라\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n웃어라 웃어라 나의 인생\n아직 봄은 남아 있단다\n저 넓은 하늘 아래\n나도 한 송이 꽃이 되리",
+     "duration": 83,
+     "language": "ko",
+     "seed": 9202,
+     "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"G\"z32|\"Am\"z32|\"F\"z32|\nV: Ins\nG4G4c8c4e12|d12B4G16|c8B4A4e16|c16A4z12|\n% verse\nV: Vocal\n\"F\"C6F6F6A6A8|\"G\"G6D6D8z4D8|\"Em\"E4G4G6G6E6E6|\"Dm\"D12z4D6F4F6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6A6F6F6C8|\"G\"z8D6D6G6G6|\"Em\"G6E6E6E10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"E6E4A4A6A6E6|\"F\"F6C6C8z4C8|\"Dm\"F4F4A6A6F6F6|\"G\"D12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\nV: Ins\nz8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6c6c6|\"F\"A6A4F6F8z4F4|\"G\"G6B6B6d6B8|\"Am\"A6A6E8z4A8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6c6c6c6c8|\"G\"B6G10z4G6G6|\"Em\"B6B6e6B14|\"Am\"A12z4A6A4c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c4c4A6A6F6|\"Dm\"F8z4F6A4A4d6|\"G\"d6B6B6G6G8|\"C\"z8G6G6c6c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e6c10G16|\"F\"z4F6A4c6c6c6|\"G\"B6B6G6G10z4|\"G\"z32|\nV: Ins\nZ|Z|Z|d8e4d4B8z8|\n",
+     "score_semitones": 2,
+     "sampling": {
+      "music": {
+       "temperature": 0.8,
+       "top_k": 50
+      }
+     }
+    }
+   },
+   "long": {
+    "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
+    "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+    "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n굽이굽이 돌아온 길\n돌아보니 나의 세월\n바람 앞에 피어난 꽃\n그 모습이 나였구나\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n잃어버린 줄 알았던 꿈\n가슴 깊이 남아 있네\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n피어라 피어라 나의 꿈아\n늦었다고 말하지 마라\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n웃어라 웃어라 나의 인생\n아직 봄은 남아 있단다\n저 넓은 하늘 아래\n나도 한 송이 꽃이 되리\n\n[Verse 2 - Confident Male Lead, Full Rhythm Section]\n강물 위에 비친 노을\n저마다의 빛을 품고\n서로 다른 길을 걸어\n같은 바다 품에 드네\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n지나온 모든 계절이\n오늘의 나를 피웠구나\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n피어라 피어라 나의 꿈아\n늦었다고 말하지 마라\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n\n[Bridge - Piano and Strings, Strong Heartfelt Male Vocal, Big Drum Build]\n세상이 내게 준 시간\n그 무엇도 헛되지 않아\n내가 피운 작은 꽃이\n누군가의 봄이 되기를\n\n[Final Chorus - Biggest Belted Male Vocal, Climax, Full Band, Soaring Strings, Brass]\n피어라 피어라 나의 꿈아\n온 세상이 향기로 물들게\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n웃어라 웃어라 나의 인생\n아직 봄은 남아 있단다\n저 넓은 하늘 아래\n나도 한 송이 꽃이 되리\n\n[Outro - Heartfelt Male Vocal, Full Band, Electric Guitar, Big Finish]\n내일은 꽃이 되리\n아름다운 꽃이 되리",
+    "duration": 224,
+    "language": "ko",
+    "seed": 9302,
+    "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"G\"z32|\"Am\"z32|\"F\"z32|\nV: Ins\nG4G4c8c4e12|d12B4G16|c8B4A4e16|c16A4z12|\n% verse\nV: Vocal\n\"F\"C6F6F6A6A8|\"G\"G6D6D8z4D8|\"Em\"E4G4G6G6E6E6|\"Dm\"D12z4D6F4F6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6A6F6F6C8|\"G\"z8D6D6G6G6|\"Em\"G6E6E6E10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"E6E4A4A6A6E6|\"F\"F6C6C8z4C8|\"Dm\"F4F4A6A6F6F6|\"G\"D12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\nV: Ins\nz8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6c6c6|\"F\"A6A4F6F8z4F4|\"G\"G6B6B6d6B8|\"Am\"A6A6E8z4A8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6c6c6c6c8|\"G\"B6G10z4G6G6|\"Em\"B6B6e6B14|\"Am\"A12z4A6A4c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c4c4A6A6F6|\"Dm\"F8z4F6A4A4d6|\"G\"d6B6B6G6G8|\"C\"z8G6G6c6c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e6c10G16|\"F\"z4F6A4c6c6c6|\"G\"B6B6G6G10z4|\"G\"z32|\nV: Ins\nZ|Z|Z|d8e4d4B8z8|\n% verse\nV: Vocal\n\"C\"E6E6G6G6G8|\"G\"G16D16|\"Am\"C8z4C6E6A8|\"F\"A6A10F16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6C14z4C8|\"G\"D6G6G6G6G8|\"Em\"E16E16|\"Dm\"z4D6F6F6A10|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6F10F16|\"G\"D12z4D6D10|\nV: Ins\nZ|Z|\n% pre-chorus\nV: Vocal\n\"Em\"G6G6G6E14|\"Am\"E8E16z4E4|\"F\"F6F6A6A6F8|\"Dm\"F6D10D16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\"G\"z32|\nV: Ins\nZ|z8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6e6c6|\"F\"A6A6F6F10z4|\"G\"G6G6B6B6d8|\"Am\"c6A6A6E10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A6c6c6c8|\"G\"B6B6G16z4|\"Em\"G6G6B6B6e8|\"Am\"c12A16z4|\nV: Ins\nZ|Z|Z|Z|\n% bridge\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G4G8B4G4G12|\"C\"G6G8c4G10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G6c8c6G12|\"F\"A6A8c4A10z4|\"G\"G4B8B4B4G12|\"G\"G6B8B4B10z4|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"Am\"E4E8A4E4E12|\"Dm\"F4F4F4F4D12z4|\"G\"G4G8G4G4D12|\"Em\"E4G4G4G4E12z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G6G8B6G12|\"G\"G6G8B14z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G4c8c4c4G12|\"F\"A4c4c4A4A12z4|\"G\"B4B8d4B4G12|\"Am\"A6c8c4c10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c8c6c12|\"Dm\"A6d8d14z4|\"G\"B4d8d4d4B12|\"G\"B6d8d4d10z4|\nV: Ins\nZ|Z|Z|Z|\n% outro\nV: Vocal\n\"F\"F4A4A4F4F4F4A4z4|\"C\"G6G8c6G12|\"C\"G6G8c4G10z4|\"C\"z32|\nV: Ins\nZ|Z|Z|e8d4c4G16|\nV: Vocal\n\"C\"z32|\"C\"z32|\nV: Ins\nc32|Z|\n",
+    "score_semitones": 2,
+    "sampling": {
+     "music": {
+      "temperature": 0.8,
+      "top_k": 50
+     }
+    }
+   },
+   "record": {
+    "name": "A3_완곡",
+    "id": "ae5c5d987ed04617966a137f29973b66",
+    "status": "complete",
+    "job": null,
+    "retake": {
+     "id": "d67b6bf6ab194a1cb27f7b2ad5f23033",
+     "seconds": 82.0,
+     "seed": 9302
+    },
+    "events": [
+     {
+      "event": "plan",
+      "elapsed": 0.0461567142046988,
+      "seq": 2,
+      "id": "ae5c5d987ed04617966a137f29973b66"
+     },
+     {
+      "event": "metadata",
+      "elapsed": 0.04624837823212147,
+      "metadata": {
+       "caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+       "bpm": 92,
+       "keyscale": "D major",
+       "timesignature": "4",
+       "duration": 224,
+       "language": "ko"
+      },
+      "id": "ae5c5d987ed04617966a137f29973b66",
+      "seq": 3
+     },
+     {
+      "event": "fork",
+      "elapsed": 0.04637718200683594,
+      "source": "d67b6bf6ab194a1cb27f7b2ad5f23033",
+      "cut_frame": 2050,
+      "seconds": 82.0,
+      "seed": 9302,
+      "id": "ae5c5d987ed04617966a137f29973b66",
+      "seq": 6
+     }
+    ],
+    "caption_used": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+    "environment": {
+     "info": {
+      "readiness": "ready",
+      "sampling_defaults": {
+       "plan": {
+        "temperature": 1.0,
+        "top_k": 30,
+        "top_p": 0.9,
+        "penalty": 1.0,
+        "window": 0
+       },
+       "abc": {
+        "temperature": 0.7,
+        "top_k": 30,
+        "top_p": 0.9,
+        "penalty": 1.005,
+        "window": 100
+       },
+       "music": {
+        "temperature": 1.0,
+        "top_k": 100,
+        "top_p": 0.95,
+        "penalty": 1.2,
+        "window": 50
+       }
+      },
+      "queued": [],
+      "mode": "live",
+      "playback_gain": 1.0,
+      "output_target_lufs": -16.0,
+      "flash_precision": "BF16",
+      "lm_backend": "vllm",
+      "audio_backend": "pytorch",
+      "audio_device": "cuda",
+      "can_initialize": false,
+      "dit_window_frames": 768,
+      "dit_patch_size": 1,
+      "loop_depth": 2,
+      "warmup_seconds": 218.3,
+      "busy": false,
+      "current": null,
+      "running": []
+     },
+     "acemusic": "acemusic 0.4.4 (ACE Music V1 Flash)"
+    },
+    "made_at": "2026-12-31T02:50:54Z",
+    "sha256": "02c902c46be3c918b96ea33c271daf0c18d2924323418a4a761a57f81691b193",
+    "session": "sessions/ae5c5d987ed04617966a137f29973b66",
+    "seconds": 223.08,
+    "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:D\n% intro\nV: Vocal\n\"D\"z32|\"A\"z32|\"Bm\"z32|\"G\"z32|\nV: Ins\nA4A4d8d4f12|e12c4A16|d8c4B4f16|d16B4z12|\n% verse\nV: Vocal\n\"G\"D6G6G6B6B8|\"A\"A6E6E8z4E8|\"F#m\"F4A4A6A6F6F6|\"Em\"E12z4E6G4G6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"B6B6G6G6D8|\"A\"z8E6E6A6A6|\"F#m\"A6F6F6F10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Bm\"F6F4B4B6B6F6|\"G\"G6D6D8z4D8|\"Em\"G4G4B6B6G6G6|\"A\"E12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"A\"z32|\nV: Ins\nz8A4c4e4f4g8|\n% chorus\nV: Vocal\n\"D\"A6A4d4d6d6d6|\"G\"B6B4G6G8z4G4|\"A\"A6c6c6e6c8|\"Bm\"B6B6F8z4B8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"B6d6d6d6d8|\"A\"c6A10z4A6A6|\"F#m\"c6c6f6c14|\"Bm\"B12z4B6B4d6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d6d4d4B6B6G6|\"Em\"G8z4G6B4B4e6|\"A\"e6c6c6A6A8|\"D\"z8A6A6d6d6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"D\"f6d10A16|\"G\"z4G6B4d6d6d6|\"A\"c6c6A6A10z4|\"A\"z32|\nV: Ins\nZ|Z|Z|e8f4e4c8z8|\n% verse\nV: Vocal\n\"D\"F6F6A6A6A8|\"A\"A16E16|\"Bm\"D8z4D6F6B8|\"G\"B6B10G16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G6D14z4D8|\"A\"E6A6A6A6A8|\"F#m\"F16F16|\"Em\"z4E6G6G6B10|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"B6G10G16|\"A\"E12z4E6E10|\nV: Ins\nZ|Z|\n% pre-chorus\nV: Vocal\n\"F#m\"A6A6A6F14|\"Bm\"F8F16z4F4|\"G\"G6G6B6B6G8|\"Em\"G6E10E16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"A\"z32|\"A\"z32|\nV: Ins\nZ|z8A4c4e4f4g8|\n% chorus\nV: Vocal\n\"D\"A6A4d4d6f6d6|\"G\"B6B6G6G10z4|\"A\"A6A6c6c6e8|\"Bm\"d6B6B6F10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G6B6d6d6d8|\"A\"c6c6A16z4|\"F#m\"A6A6c6c6f8|\"Bm\"d12B16z4|\nV: Ins\nZ|Z|Z|Z|\n% bridge\nV: Vocal\n\"G\"G6B8B6G12|\"Em\"G6B8B4G10z4|\"A\"A4A8c4A4A12|\"D\"A6A8d4A10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"D\"A6d8d6A12|\"G\"B6B8d4B10z4|\"A\"A4c8c4c4A12|\"A\"A6c8c4c10z4|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"Bm\"F4F8B4F4F12|\"Em\"G4G4G4G4E12z4|\"A\"A4A8A4A4E12|\"F#m\"F4A4A4A4F12z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"G6B8B6G12|\"Em\"G6B8B4G10z4|\"A\"A6A8c6A12|\"A\"A6A8c14z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"D\"A4d8d4d4A12|\"G\"B4d4d4B4B12z4|\"A\"c4c8e4c4A12|\"Bm\"B6d8d4d10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"d6d8d6d12|\"Em\"B6e8e14z4|\"A\"c4e8e4e4c12|\"A\"c6e8e4e10z4|\nV: Ins\nZ|Z|Z|Z|\n% outro\nV: Vocal\n\"G\"G4B4B4G4G4G4B4z4|\"D\"A6A8d6A12|\"D\"A6A8d4A10z4|\"D\"z32|\nV: Ins\nZ|Z|Z|f8e4d4A16|\nV: Vocal\n\"D\"z32|\"D\"z32|\nV: Ins\nd32|Z|",
+    "took": 80.8,
+    "cost_usd": 0.0132
+   },
+   "server_copy": "RunPod 볼륨 riks-ai-models /workspace/outputs/RIKS-kkot-20261231 (sessions 포함)"
+  },
+  "2번": {
+   "source": "A1_완곡",
+   "flac_sha256": "f272bc42008e66826d2cc6134cc098db87d335eba773f726bfbbe37da404e5cb",
+   "short": {
+    "name": "A1_후렴까지",
+    "job": {
+     "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
+     "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+     "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n굽이굽이 돌아온 길\n돌아보니 나의 세월\n바람 앞에 피어난 꽃\n그 모습이 나였구나\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n잃어버린 줄 알았던 꿈\n가슴 깊이 남아 있네\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n피어라 피어라 나의 꿈아\n늦었다고 말하지 마라\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n웃어라 웃어라 나의 인생\n아직 봄은 남아 있단다\n저 넓은 하늘 아래\n나도 한 송이 꽃이 되리",
+     "duration": 83,
+     "language": "ko",
+     "seed": 9200,
+     "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"G\"z32|\"Am\"z32|\"F\"z32|\nV: Ins\nG4G4c8c4e12|d12B4G16|c8B4A4e16|c16A4z12|\n% verse\nV: Vocal\n\"F\"C6F6F6A6A8|\"G\"G6D6D8z4D8|\"Em\"E4G4G6G6E6E6|\"Dm\"D12z4D6F4F6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6A6F6F6C8|\"G\"z8D6D6G6G6|\"Em\"G6E6E6E10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"E6E4A4A6A6E6|\"F\"F6C6C8z4C8|\"Dm\"F4F4A6A6F6F6|\"G\"D12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\nV: Ins\nz8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6c6c6|\"F\"A6A4F6F8z4F4|\"G\"G6B6B6d6B8|\"Am\"A6A6E8z4A8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6c6c6c6c8|\"G\"B6G10z4G6G6|\"Em\"B6B6e6B14|\"Am\"A12z4A6A4c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c4c4A6A6F6|\"Dm\"F8z4F6A4A4d6|\"G\"d6B6B6G6G8|\"C\"z8G6G6c6c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e6c10G16|\"F\"z4F6A4c6c6c6|\"G\"B6B6G6G10z4|\"G\"z32|\nV: Ins\nZ|Z|Z|d8e4d4B8z8|\n",
+     "score_semitones": 0,
+     "sampling": {
+      "music": {
+       "temperature": 0.8,
+       "top_k": 50
+      }
+     }
+    }
+   },
+   "long": {
+    "caption": "Korean 7080 folk rock ballad, heartfelt and uplifting, memorable singalong chorus melody. Solo male singer in his forties with an attractive low, warm baritone and a firm, resonant chest voice; laid-back and close in the verses, opening into a big, free, powerful belt in the choruses; precise Korean diction, natural breaths, tasteful vibrato on long notes. Deep round bass guitar, live drums, strummed acoustic guitar, piano, lush strings, melodic electric guitar fills. Rich, wide, warm, polished studio mix with the vocal up front.",
+    "plan_caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+    "lyrics": "[Intro - Electric Guitar Melody, Full Band]\n\n[Verse 1 - Warm Baritone Male Lead, Steady Full Voice, Acoustic Guitar, Bass]\n굽이굽이 돌아온 길\n돌아보니 나의 세월\n바람 앞에 피어난 꽃\n그 모습이 나였구나\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n잃어버린 줄 알았던 꿈\n가슴 깊이 남아 있네\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n피어라 피어라 나의 꿈아\n늦었다고 말하지 마라\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n웃어라 웃어라 나의 인생\n아직 봄은 남아 있단다\n저 넓은 하늘 아래\n나도 한 송이 꽃이 되리\n\n[Verse 2 - Confident Male Lead, Full Rhythm Section]\n강물 위에 비친 노을\n저마다의 빛을 품고\n서로 다른 길을 걸어\n같은 바다 품에 드네\n\n[Pre-Chorus - Rising Vocal, Strings Build, Drum Fill, Big Build-Up]\n지나온 모든 계절이\n오늘의 나를 피웠구나\n\n[Chorus - Explosive Hook, Powerful Chest Voice, Full Band, Strings, Brass Hits]\n피어라 피어라 나의 꿈아\n늦었다고 말하지 마라\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n\n[Bridge - Piano and Strings, Strong Heartfelt Male Vocal, Big Drum Build]\n세상이 내게 준 시간\n그 무엇도 헛되지 않아\n내가 피운 작은 꽃이\n누군가의 봄이 되기를\n\n[Final Chorus - Biggest Belted Male Vocal, Climax, Full Band, Soaring Strings, Brass]\n피어라 피어라 나의 꿈아\n온 세상이 향기로 물들게\n오늘 내가 뿌린 씨앗\n내일은 꽃이 되리\n웃어라 웃어라 나의 인생\n아직 봄은 남아 있단다\n저 넓은 하늘 아래\n나도 한 송이 꽃이 되리\n\n[Outro - Heartfelt Male Vocal, Full Band, Electric Guitar, Big Finish]\n내일은 꽃이 되리\n아름다운 꽃이 되리",
+    "duration": 224,
+    "language": "ko",
+    "seed": 9300,
+    "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"G\"z32|\"Am\"z32|\"F\"z32|\nV: Ins\nG4G4c8c4e12|d12B4G16|c8B4A4e16|c16A4z12|\n% verse\nV: Vocal\n\"F\"C6F6F6A6A8|\"G\"G6D6D8z4D8|\"Em\"E4G4G6G6E6E6|\"Dm\"D12z4D6F4F6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6A6F6F6C8|\"G\"z8D6D6G6G6|\"Em\"G6E6E6E10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"E6E4A4A6A6E6|\"F\"F6C6C8z4C8|\"Dm\"F4F4A6A6F6F6|\"G\"D12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\nV: Ins\nz8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6c6c6|\"F\"A6A4F6F8z4F4|\"G\"G6B6B6d6B8|\"Am\"A6A6E8z4A8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6c6c6c6c8|\"G\"B6G10z4G6G6|\"Em\"B6B6e6B14|\"Am\"A12z4A6A4c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c4c4A6A6F6|\"Dm\"F8z4F6A4A4d6|\"G\"d6B6B6G6G8|\"C\"z8G6G6c6c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e6c10G16|\"F\"z4F6A4c6c6c6|\"G\"B6B6G6G10z4|\"G\"z32|\nV: Ins\nZ|Z|Z|d8e4d4B8z8|\n% verse\nV: Vocal\n\"C\"E6E6G6G6G8|\"G\"G16D16|\"Am\"C8z4C6E6A8|\"F\"A6A10F16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6C14z4C8|\"G\"D6G6G6G6G8|\"Em\"E16E16|\"Dm\"z4D6F6F6A10|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6F10F16|\"G\"D12z4D6D10|\nV: Ins\nZ|Z|\n% pre-chorus\nV: Vocal\n\"Em\"G6G6G6E14|\"Am\"E8E16z4E4|\"F\"F6F6A6A6F8|\"Dm\"F6D10D16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\"G\"z32|\nV: Ins\nZ|z8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6e6c6|\"F\"A6A6F6F10z4|\"G\"G6G6B6B6d8|\"Am\"c6A6A6E10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A6c6c6c8|\"G\"B6B6G16z4|\"Em\"G6G6B6B6e8|\"Am\"c12A16z4|\nV: Ins\nZ|Z|Z|Z|\n% bridge\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G4G8B4G4G12|\"C\"G6G8c4G10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G6c8c6G12|\"F\"A6A8c4A10z4|\"G\"G4B8B4B4G12|\"G\"G6B8B4B10z4|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"Am\"E4E8A4E4E12|\"Dm\"F4F4F4F4D12z4|\"G\"G4G8G4G4D12|\"Em\"E4G4G4G4E12z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G6G8B6G12|\"G\"G6G8B14z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G4c8c4c4G12|\"F\"A4c4c4A4A12z4|\"G\"B4B8d4B4G12|\"Am\"A6c8c4c10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c8c6c12|\"Dm\"A6d8d14z4|\"G\"B4d8d4d4B12|\"G\"B6d8d4d10z4|\nV: Ins\nZ|Z|Z|Z|\n% outro\nV: Vocal\n\"F\"F4A4A4F4F4F4A4z4|\"C\"G6G8c6G12|\"C\"G6G8c4G10z4|\"C\"z32|\nV: Ins\nZ|Z|Z|e8d4c4G16|\nV: Vocal\n\"C\"z32|\"C\"z32|\nV: Ins\nc32|Z|\n",
+    "score_semitones": 0,
+    "sampling": {
+     "music": {
+      "temperature": 0.8,
+      "top_k": 50
+     }
+    }
+   },
+   "record": {
+    "name": "A1_완곡",
+    "id": "122aae43950244d8b1cad96d48b9834f",
+    "status": "complete",
+    "job": null,
+    "retake": {
+     "id": "8712d310f240425fb333ac6df5f0f15e",
+     "seconds": 82.0,
+     "seed": 9300
+    },
+    "events": [
+     {
+      "event": "plan",
+      "elapsed": 0.0391009459272027,
+      "seq": 2,
+      "id": "122aae43950244d8b1cad96d48b9834f"
+     },
+     {
+      "event": "metadata",
+      "elapsed": 0.03918281104415655,
+      "metadata": {
+       "caption": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+       "bpm": 92,
+       "keyscale": "C major",
+       "timesignature": "4",
+       "duration": 224,
+       "language": "ko"
+      },
+      "id": "122aae43950244d8b1cad96d48b9834f",
+      "seq": 3
+     },
+     {
+      "event": "fork",
+      "elapsed": 0.03931954223662615,
+      "source": "8712d310f240425fb333ac6df5f0f15e",
+      "cut_frame": 2050,
+      "seconds": 82.0,
+      "seed": 9300,
+      "id": "122aae43950244d8b1cad96d48b9834f",
+      "seq": 6
+     }
+    ],
+    "caption_used": "An emotional Korean rock ballad that opens with an expressive electric guitar melody over gentle acoustic strumming. A warm male vocal enters for the verse, supported by piano chords, bass, and clean drums. The arrangement builds into a powerful chorus where distorted power-chord guitars surge forward, accompanied by forceful drumming and soaring vocals filled with longing. Melodic lead guitar fills with tasteful bends and vibrato answer the vocal between sections. The song's dynamics ebb and flow between these softer verses and anthemic choruses, culminating in an emotive bridge and a final passionate chorus before fading out on lingering guitar notes and a sense of hopeful resolution.",
+    "environment": {
+     "info": {
+      "readiness": "ready",
+      "sampling_defaults": {
+       "plan": {
+        "temperature": 1.0,
+        "top_k": 30,
+        "top_p": 0.9,
+        "penalty": 1.0,
+        "window": 0
+       },
+       "abc": {
+        "temperature": 0.7,
+        "top_k": 30,
+        "top_p": 0.9,
+        "penalty": 1.005,
+        "window": 100
+       },
+       "music": {
+        "temperature": 1.0,
+        "top_k": 100,
+        "top_p": 0.95,
+        "penalty": 1.2,
+        "window": 50
+       }
+      },
+      "queued": [],
+      "mode": "live",
+      "playback_gain": 1.0,
+      "output_target_lufs": -16.0,
+      "flash_precision": "BF16",
+      "lm_backend": "vllm",
+      "audio_backend": "pytorch",
+      "audio_device": "cuda",
+      "can_initialize": false,
+      "dit_window_frames": 768,
+      "dit_patch_size": 1,
+      "loop_depth": 2,
+      "warmup_seconds": 218.3,
+      "busy": false,
+      "current": null,
+      "running": []
+     },
+     "acemusic": "acemusic 0.4.4 (ACE Music V1 Flash)"
+    },
+    "made_at": "2026-12-31T02:47:04Z",
+    "sha256": "f272bc42008e66826d2cc6134cc098db87d335eba773f726bfbbe37da404e5cb",
+    "session": "sessions/122aae43950244d8b1cad96d48b9834f",
+    "seconds": 223.48,
+    "score": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=92\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"G\"z32|\"Am\"z32|\"F\"z32|\nV: Ins\nG4G4c8c4e12|d12B4G16|c8B4A4e16|c16A4z12|\n% verse\nV: Vocal\n\"F\"C6F6F6A6A8|\"G\"G6D6D8z4D8|\"Em\"E4G4G6G6E6E6|\"Dm\"D12z4D6F4F6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6A6F6F6C8|\"G\"z8D6D6G6G6|\"Em\"G6E6E6E10z4|\nV: Ins\nZ|Z|Z|\n% pre-chorus\nV: Vocal\n\"Am\"E6E4A4A6A6E6|\"F\"F6C6C8z4C8|\"Dm\"F4F4A6A6F6F6|\"G\"D12z20|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\nV: Ins\nz8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6c6c6|\"F\"A6A4F6F8z4F4|\"G\"G6B6B6d6B8|\"Am\"A6A6E8z4A8|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6c6c6c6c8|\"G\"B6G10z4G6G6|\"Em\"B6B6e6B14|\"Am\"A12z4A6A4c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c4c4A6A6F6|\"Dm\"F8z4F6A4A4d6|\"G\"d6B6B6G6G8|\"C\"z8G6G6c6c6|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"e6c10G16|\"F\"z4F6A4c6c6c6|\"G\"B6B6G6G10z4|\"G\"z32|\nV: Ins\nZ|Z|Z|d8e4d4B8z8|\n% verse\nV: Vocal\n\"C\"E6E6G6G6G8|\"G\"G16D16|\"Am\"C8z4C6E6A8|\"F\"A6A10F16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6C14z4C8|\"G\"D6G6G6G6G8|\"Em\"E16E16|\"Dm\"z4D6F6F6A10|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"A6F10F16|\"G\"D12z4D6D10|\nV: Ins\nZ|Z|\n% pre-chorus\nV: Vocal\n\"Em\"G6G6G6E14|\"Am\"E8E16z4E4|\"F\"F6F6A6A6F8|\"Dm\"F6D10D16|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"z32|\"G\"z32|\nV: Ins\nZ|z8G4B4d4e4f8|\n% chorus\nV: Vocal\n\"C\"G6G4c4c6e6c6|\"F\"A6A6F6F10z4|\"G\"G6G6B6B6d8|\"Am\"c6A6A6E10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A6c6c6c8|\"G\"B6B6G16z4|\"Em\"G6G6B6B6e8|\"Am\"c12A16z4|\nV: Ins\nZ|Z|Z|Z|\n% bridge\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G4G8B4G4G12|\"C\"G6G8c4G10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G6c8c6G12|\"F\"A6A8c4A10z4|\"G\"G4B8B4B4G12|\"G\"G6B8B4B10z4|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"Am\"E4E8A4E4E12|\"Dm\"F4F4F4F4D12z4|\"G\"G4G8G4G4D12|\"Em\"E4G4G4G4E12z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"F6A8A6F12|\"Dm\"F6A8A4F10z4|\"G\"G6G8B6G12|\"G\"G6G8B14z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"G4c8c4c4G12|\"F\"A4c4c4A4A12z4|\"G\"B4B8d4B4G12|\"Am\"A6c8c4c10z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c6c8c6c12|\"Dm\"A6d8d14z4|\"G\"B4d8d4d4B12|\"G\"B6d8d4d10z4|\nV: Ins\nZ|Z|Z|Z|\n% outro\nV: Vocal\n\"F\"F4A4A4F4F4F4A4z4|\"C\"G6G8c6G12|\"C\"G6G8c4G10z4|\"C\"z32|\nV: Ins\nZ|Z|Z|e8d4c4G16|\nV: Vocal\n\"C\"z32|\"C\"z32|\nV: Ins\nc32|Z|",
+    "took": 81.3,
+    "cost_usd": 0.0133
+   },
+   "server_copy": "RunPod 볼륨 riks-ai-models /workspace/outputs/RIKS-kkot-20261231 (sessions 포함)"
+  }
+ }
+}
