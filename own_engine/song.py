@@ -121,11 +121,16 @@ def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
-def perform(model, sc, out, vocode, singer="", keys=0, again=(), seed=None, dev="cpu", log=print):
+def perform(model, sc, out, vocode, singer="", keys=0, again=(), seed=None, dev="cpu", log=print, samples=None):
     """소절을 부르고 곡으로 모은다. 앞서 부른 것과 조건이 같은 소절은 저장된 소리를 그대로 쓴다."""
     bad = S.check(sc)
     if bad:
         raise ValueError("; ".join(bad))
+    first = sc["lines"][0]["notes"][0]
+    if first[0] < .1:                                   # 0초에 시작하는 노래는 첫소리가 잘리므로 아주 조금 늦춘다
+        ln = sc["lines"][0]
+        z = min(.1, first[0] + first[1] * .4)
+        sc = {"lines": [{**ln, "notes": [[z, first[0] + first[1] - z, *first[2:]], *ln["notes"][1:]]}, *sc["lines"][1:]]}
     net, who, credit = load(model, dev)
     w, mid = voice(who, singer), sha(model)
     os.makedirs(out, exist_ok=True)
@@ -151,7 +156,7 @@ def perform(model, sc, out, vocode, singer="", keys=0, again=(), seed=None, dev=
             sf.write(wav + ".tmp", y, audio.SR, subtype="FLOAT", format="WAV"); os.replace(wav + ".tmp", wav)
         takes.append(dict(lines=no, seed=s, start=round(t0, 4), file=os.path.basename(wav), text=" ".join(x["text"] for x in ls)))
     end = sc["lines"][-1]["notes"][-1]
-    mix = np.zeros(int((end[0] + end[1] + 1.5) * audio.SR), "float32")
+    mix = np.zeros(samples or int((end[0] + end[1] + 1.5) * audio.SR), "float32")
     for i, t in enumerate(takes):
         y = sf.read(os.path.join(out, t["file"]), dtype="float32")[0]
         a = int(round((t["start"] - HEAD) * audio.SR))
@@ -173,8 +178,9 @@ if __name__ == "__main__":
     p.add_argument("model"); p.add_argument("score"); p.add_argument("out"); p.add_argument("--bigvgan", required=True)
     p.add_argument("--dev", default="cpu"); p.add_argument("--singer", default=""); p.add_argument("--keys", type=int, default=0)
     p.add_argument("--again", type=int, nargs="*", default=[]); p.add_argument("--seed", type=int)
+    p.add_argument("--samples", type=int, help="반주와 길이를 맞출 때 만들 표본 수")
     p.add_argument("--release", action="store_true", help="발매용. 배운 자료 모두에 판매 허락이 확인돼야 한다")
     a = p.parse_args()
     if a.release:
         rights.release_ok(load(a.model)[2])
-    perform(a.model, json.load(open(a.score, encoding="utf-8")), a.out, bigvgan(a.bigvgan, a.dev), a.singer, a.keys, a.again, a.seed, a.dev)
+    perform(a.model, json.load(open(a.score, encoding="utf-8")), a.out, bigvgan(a.bigvgan, a.dev), a.singer, a.keys, a.again, a.seed, a.dev, samples=a.samples)

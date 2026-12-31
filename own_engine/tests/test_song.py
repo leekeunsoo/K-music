@@ -76,3 +76,9 @@ def test_joined_lines_are_sung_in_one_breath():
     end = ls[0]["notes"][-1][0] + ls[0]["notes"][-1][1]
     assert len(song.blocks({"lines": ls})) == 2
     assert len(song.blocks({"lines": [ls[0], song.move(ls[1], end - ls[1]["notes"][0][0])]})) == 1
+
+
+def test_length_matches_band(model, tmp_path):
+    sc = {"lines": [song.move(demo.score()["lines"][0], -demo.score()["lines"][0]["notes"][0][0])]}      # 0초에 시작
+    x, t = song.perform(model, sc, str(tmp_path), voc, "A", samples=300001)
+    assert len(x) == 300001 and .05 < t[0]["start"] <= .1
