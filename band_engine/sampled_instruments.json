@@ -1,0 +1,126 @@
+{
+  "VSCO2_CE": {
+    "status": "allowed",
+    "source": "https://github.com/sgossner/VSCO-2-CE (SFZ 가지)",
+    "commit": "6dd651d55dde97fd4028699be9d4481f26917891",
+    "license": "CC0 1.0 (저장소 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "VS Chamber Orchestra: Community Edition: Sam Gossner, Simon Dalzell, Elan Hickler"
+    ]
+  },
+  "SalamanderGrandPiano": {
+    "status": "allowed",
+    "source": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+    "commit": "3382bf9496bba2486f5ab0de55a264d1dfc38404",
+    "license": "CC BY 3.0 (저장소 README와 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "가능. 발표할 때 출처를 적어야 함",
+    "credits": [
+      "Salamander Grand Piano V3: Alexander Holm, CC BY 3.0"
+    ]
+  },
+  "UprightPianoKW": {
+    "status": "allowed",
+    "source": "https://github.com/freepats/upright-piano-KW",
+    "commit": "570f6c60ed2eff67accad3b85d5b452e57a3ad28",
+    "license": "CC0 1.0 (저장소 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Upright Piano KW: FreePats"
+    ]
+  },
+  "FingerBassYR": {
+    "status": "allowed",
+    "source": "https://github.com/freepats/electric-bass-YR",
+    "commit": "8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+    "license": "CC0 1.0 (저장소 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Finger Bass YR: FreePats"
+    ]
+  },
+  "SpanishClassicalGuitar": {
+    "status": "allowed",
+    "source": "https://github.com/freepats/spanish-classical-guitar",
+    "commit": "6f4eb1b092acc88f5448cea1a0001bd07b971af8",
+    "license": "CC0 1.0 (저장소 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Spanish classical guitar: FreePats"
+    ]
+  },
+  "VirtuosityDrums": {
+    "status": "allowed",
+    "source": "https://github.com/sfzinstruments/virtuosity_drums",
+    "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+    "license": "CC0 1.0 (저장소 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Virtuosity Drums: Versilian Studios, Austin McMahon"
+    ]
+  },
+  "AVL_Drumkits": {
+    "status": "blocked",
+    "source": "https://www.bandshed.net/avldrumkits/",
+    "license": "CC BY-SA 3.0 (데비안 avldrums.lv2 저작권 문서로 확인)",
+    "checked": "2026-12-30",
+    "reason": "소리를 고쳐 배포하면 같은 조건으로 공개해야 하고, 완성 음악이 그 고친 소리에 드는지 이 문서만으로는 확실하지 않아 쓰지 않음"
+  },
+  "MetaSteelGuitar": {
+    "status": "allowed",
+    "source": "https://github.com/facebookincubator/Meta-open-sound (systems/instruments/meta-steel-guitar)",
+    "commit": "a35af6ccc89efbb119778d41d12db03ecafb3889",
+    "license": "CC0 1.0 (악기 폴더 안 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Meta Steel Guitar: Meta Open Sound"
+    ]
+  },
+  "Emilyguitar": {
+    "status": "allowed",
+    "source": "https://github.com/sfzinstruments/karoryfer.emilyguitar",
+    "commit": "b4920dc662fd9cad6dcaccdeecffdd91c8725d8c",
+    "license": "CC0 1.0 (저장소 LICENSE 확인)",
+    "checked": "2026-12-30",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Emilyguitar: Karoryfer Samples"
+    ]
+  },
+  "FSS_SteelStringGuitar": {
+    "status": "blocked",
+    "source": "https://freepats.zenvoid.org/Guitar/steel-acoustic-guitar.html",
+    "license": "GPL 3.0 이상과 특별 예외",
+    "checked": "2026-12-30",
+    "reason": "조건 없는 통기타를 구해서 쓰지 않음"
+  },
+  "VCSL": {
+    "status": "allowed",
+    "source": "https://github.com/sgossner/VCSL (Tenor Saxophone, Claps, Tambourine, Shaker만 사용)",
+    "commit": "7f9e4b50cf48d03092cbcb8091c77bc67cd81409",
+    "license": "CC0 1.0 (저장소 LICENSE와 README 확인)",
+    "checked": "2026-12-31",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Versilian Community Sample Library: Versilian Studios"
+    ]
+  },
+  "ButtonAccordionHN": {
+    "status": "allowed",
+    "source": "https://github.com/freepats/button-accordion-HN",
+    "commit": "d70d16456fd99305d1c24c612b205ab38846eb0f",
+    "license": "CC0 1.0 (저장소 LICENSE.txt와 README.txt 확인)",
+    "checked": "2026-12-31",
+    "commercial_use": "조건 없음",
+    "credits": [
+      "Button Accordion HN: Jeff Stauffer, FreePats"
+    ]
+  }
+}
